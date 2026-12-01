@@ -2,40 +2,57 @@
 
 "From Concept to Completion."
 
-## How the live site is set up right now (work in progress)
+## Stack
 
-| Address | What visitors see |
+Production site is a **Next.js 15** (App Router) TypeScript app with the Light Gallery theme ported from the HTML draft.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm start
+```
+
+## Routes
+
+| Path | Page |
 |---|---|
-| `/` and `/design-draft/preview/*` (the link sent to the client) | The **under-construction page** (`index.html`), so the client doesn't see changes as we make them. |
-| `/studio-a7k2/` | The **real work-in-progress website** (hidden link, not in search engines, share only with the owner). |
+| `/` | Home (video hero) |
+| `/home-slider` | Home (image slider) |
+| `/projects` | Filterable project gallery |
+| `/commercial` / `/residential` | Audience landings |
+| `/services` / `/services/[slug]` | Services hub + 7 detail pages |
+| `/about` | About |
+| `/quote` | 5-step quote wizard |
+| `/robots.txt` / `/sitemap.xml` | SEO |
 
-- `vercel.json` rewrites `/design-draft/preview/*` to the construction page and tells search engines not to index anything.
-- `404.html` is a copy of the construction page, so any wrong address shows it too.
+## Environment
 
-## Design theme
+Copy `.env.example` to `.env.local`:
 
-The site now uses the **Light Gallery** theme: white ground, charcoal text, one teal accent, heavy sans caps (Archivo) with one light serif word (Cormorant Garamond), Inter for text. Navigation: Home, Projects, Services, About, Get a Quote. A filterable **Projects** gallery (by industry and by service) replaces the separate Commercial and Residential galleries; those two pages remain linked from the footer and the homepage.
+- `NEXT_PUBLIC_SITE_URL` — absolute origin for canonicals, Open Graph, sitemap
+- `NEXT_PUBLIC_FORM_ENDPOINT` — Formspree (or compatible) URL; empty = demo success mode
 
-## Folders
+## SEO / indexing
 
-- `design-draft/`: source of the design: `canvas/` (page source), `media/` (photos, videos, logo), `tools/build.py`, notes.
-- `studio-a7k2/`: the built website (`preview/*.html`), generated from `design-draft/canvas`.
-- `index.html`: the construction page.
+- Pages are **index, follow** by default
+- `app/robots.ts` and `app/sitemap.ts` ship with the build
+- Vercel no longer sends a site-wide `X-Robots-Tag: noindex` (removed from `vercel.json`)
 
-## Rebuild the real site
+## Folder structure
 
+```text
+app/           # App Router pages, robots, sitemap
+components/    # layout, home, projects, quote, shared UI
+content/       # typed copy and gallery data
+hooks/         # scroll-fx, tilt, intro, reduced-motion
+lib/           # SEO helpers
+styles/        # globals.css (ported snm.css)
+public/media/  # images and videos
+design-draft/  # design archive (not served by Next)
+studio-a7k2/   # previous static HTML preview (archive)
 ```
-python3 design-draft/tools/build.py design-draft/canvas studio-a7k2/preview ../../design-draft/media/
-```
 
-## Launch (when the owner says go)
+## Design archive
 
-1. Move the built pages from `studio-a7k2/preview/` to the site root (or point `/` at them), update the media paths.
-2. Remove the `/design-draft/preview/:path*` rewrite and the `X-Robots-Tag` header from `vercel.json`.
-3. Replace `404.html` with the site's own 404 page (`NotFound.html`).
-4. Replace placeholder content and the demo showreel (see `design-draft/MEDIA-CREDITS.md`).
-
-## Going back to the earlier dark version
-
-The Dark Luxury draft is saved as git tag `dark-luxury-v1` and branch `archive/dark-luxury-v1`.
-To restore it: `git checkout dark-luxury-v1 -- design-draft index.html vercel.json 404.html` (then rebuild/redeploy).
+The original HTML draft and build pipeline remain in `design-draft/` and `studio-a7k2/` for reference. They are not part of the Next.js runtime.

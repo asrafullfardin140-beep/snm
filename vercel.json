@@ -1,22 +1,7 @@
 {
-  "rewrites": [
-    {
-      "source": "/design-draft/preview/:path*",
-      "destination": "/index.html"
-    }
-  ],
   "headers": [
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/design-draft/media/(.*)",
+      "source": "/media/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
