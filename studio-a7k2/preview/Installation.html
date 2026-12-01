@@ -94,7 +94,7 @@ class Component extends DCLogic {
 
 <main>
 
-<section class="s bg-ebony" style="padding-top: 96px; padding-bottom: 0">
+<section class="page-hero">
   <div class="w" style="display: flex; flex-direction: column; gap: 28px">
     <nav aria-label="Breadcrumb" style="font-size: 15px"><a href="Services.html" style="color: var(--ink-2)">Services</a> <span aria-hidden="true" style="color: var(--ink-2)">/</span> <span>Installation</span></nav>
     <div class="stk" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
@@ -107,7 +107,7 @@ class Component extends DCLogic {
 
 <section class="s" style="padding-top: 216px">
   <div class="w g" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px">
-    <h2 class="d2" style="grid-column: 1 / span 4">What our crew <span class="sf">installs</span></h2>
+    <h2 class="d2" style="grid-column: 1 / span 4"><span class="wd"><i style="--i:1">What</i></span> <span class="wd"><i style="--i:2">our</i></span> <span class="wd"><i style="--i:3">crew</i></span> <span class="sf"><span class="wd"><i style="--i:4">installs</i></span></span></h2>
     <div class="g" style="grid-column: 6 / span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px">
       <div class="rule-top" style="padding-bottom: 28px"><h3 class="d4">Custom millwork</h3><p class="p" style="font-size: 16px">Fitted, scribed and aligned on site.</p></div>
       <div class="rule-top" style="padding-bottom: 28px"><h3 class="d4">Cabinetry and furniture</h3><p class="p" style="font-size: 16px">Kitchens, vanities, desks and built-ins.</p></div>
@@ -123,7 +123,7 @@ class Component extends DCLogic {
 
 <section class="s bg-sand">
   <div class="w" style="display: flex; flex-direction: column; gap: 56px">
-    <h2 class="d2" style="max-width: 720px">From site measure to <span class="sf">sign-off</span></h2>
+    <h2 class="d2" style="max-width: 720px"><span class="wd"><i style="--i:1">From</i></span> <span class="wd"><i style="--i:2">site</i></span> <span class="wd"><i style="--i:3">measure</i></span> <span class="wd"><i style="--i:4">to</i></span> <span class="sf"><span class="wd"><i style="--i:5">sign-off</i></span></span></h2>
     <ol class="g" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
       <li class="rule-top" style="display: flex; flex-direction: column; gap: 10px"><span class="d3 num" style="color: var(--accent)">1</span><h3 class="d4">Measure</h3><p class="p" style="font-size: 16px">We check the site against the drawings.</p></li>
       <li class="rule-top" style="display: flex; flex-direction: column; gap: 10px"><span class="d3 num" style="color: var(--accent)">2</span><h3 class="d4">Plan</h3><p class="p" style="font-size: 16px">Install dates set around your other trades.</p></li>
@@ -137,7 +137,7 @@ class Component extends DCLogic {
   <div class="w g" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center">
     <img class="cover r-32" src="../../design-draft/media/cmp-before-v2.webp" alt="SnM crew starting the install of a restaurant feature wall" loading="lazy" style="grid-column: 1 / span 7; height: auto">
     <div style="grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 20px">
-      <h2 class="d3">Recent install: a resin river feature <span class="sf">wall</span></h2>
+      <h2 class="d3"><span class="wd"><i style="--i:1">Recent</i></span> <span class="wd"><i style="--i:2">install:</i></span> <span class="wd"><i style="--i:3">a</i></span> <span class="wd"><i style="--i:4">resin</i></span> <span class="wd"><i style="--i:5">river</i></span> <span class="wd"><i style="--i:6">feature</i></span> <span class="sf"><span class="wd"><i style="--i:7">wall</i></span></span></h2>
       <p class="p">Built in our shop, then fitted panel by panel by the same crew, around a working restaurant schedule.</p>
       <a class="tl" href="Commercial.html" style="align-self: flex-start">More commercial projects</a>
     </div>
@@ -146,7 +146,7 @@ class Component extends DCLogic {
 
 <section class="s" style="padding-top: 0">
   <div class="w g" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px">
-    <h2 class="d2" style="grid-column: 1 / span 4">Questions people <span class="sf">ask</span></h2>
+    <h2 class="d2" style="grid-column: 1 / span 4"><span class="wd"><i style="--i:1">Questions</i></span> <span class="wd"><i style="--i:2">people</i></span> <span class="sf"><span class="wd"><i style="--i:3">ask</i></span></span></h2>
     <div style="grid-column: 6 / span 7; border-bottom: 1px solid var(--line)">
       <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="3">
         <div class="faq">
@@ -169,10 +169,11 @@ class Component extends DCLogic {
   </div>
 </section>
 
-<section class="s bg-sand">
+<section class="s cta-band">
+  <div class="cta-bg" style="background-image: url(../../design-draft/media/install-crew.webp)"></div>
   <div class="w stk" style="display: flex; justify-content: space-between; align-items: center; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 18px; max-width: 640px">
-      <h2 class="d2">Need it installed <span class="sf">right?</span></h2>
+      <h2 class="d2"><span class="wd"><i style="--i:1">Need</i></span> <span class="wd"><i style="--i:2">it</i></span> <span class="wd"><i style="--i:3">installed</i></span> <span class="sf"><span class="wd"><i style="--i:4">right?</i></span></span></h2>
       <p class="p">Tell us the address, scope and target date. We'll book a site measure.</p>
     </div>
     <a class="btn pulse" href="Quote.html">Book a site measure</a>
@@ -199,4 +200,4 @@ class Component extends DCLogic {
 </footer>
 
 </div>
-</template><div id="root"></div></body></html>
+</template><div id="root"></div><a class="callfab" href="tel:[PHONE]" aria-label="Call SnM"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg><span>Call</span></a><script src="scroll-fx.js"></script></body></html>

@@ -121,8 +121,10 @@ for name in PAGES:
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{unblob(head_extra)}'
             f'<link rel="stylesheet" href="snm.css">{helmet}<script src="runtime.js"></script><script>{unblob(script)}</script></head>'
             f'<body><template id="tpl">{unblob(body).replace(".dc.html", ".html")}</template><div id="root"></div></body></html>')
-    if name in ("Main", "Home-Slider"):
+    if name not in ("Library", "NotFound"):
         page = split_headings(page)
-        page = page.replace("</body>", '<script src="scroll-fx.js"></script><script src="sound.js"></script></body>')
+        extra = '<script src="scroll-fx.js"></script>' + ('<script src="sound.js"></script>' if name in ("Main", "Home-Slider") else '')
+        call = '<a class="callfab" href="tel:[PHONE]" aria-label="Call SnM"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg><span>Call</span></a>'
+        page = page.replace("</body>", call + extra + "</body>")
     (OUT / f"{name}.html").write_text(page)
     print("built", name)

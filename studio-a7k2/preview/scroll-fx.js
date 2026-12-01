@@ -22,3 +22,35 @@
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
   addEventListener('DOMContentLoaded', () => { scan(); setInterval(() => { scan(); slide(); }, 800); });
 })();
+
+// 3D scenes: set a few numbers from the scroll position; the shapes themselves are plain page elements.
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const sm = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+  let ticking = false;
+  const run = () => {
+    ticking = false;
+    document.querySelectorAll('#root .x3d').forEach((sec) => {
+      const r = sec.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      const kind = sec.getAttribute('data-x3d');
+      const p = reduce ? .6 : clamp(-r.top / Math.max(1, r.height - vh));
+      const set = (k, v) => sec.style.setProperty(k, (+v).toFixed(3));
+      if (kind === 'room') {
+        set('--fit', Math.min(.85, (innerWidth - 24) / 640));
+        set('--kw', sm(.12, .45, p)); set('--kc', sm(.4, .75, p)); set('--w', sm(.45, .7, p));
+        set('--tl', sm(0, .6, p)); set('--sp', sm(.1, .9, p)); set('--ph', sm(.84, .98, p));
+        const step = p < .22 ? 0 : p < .45 ? 1 : p < .8 ? 2 : 3;
+        if (sec.getAttribute('data-step') !== String(step)) sec.setAttribute('data-step', step);
+      } else if (kind === 'slabs') {
+        set('--fit', Math.min(1, (innerWidth - 24) / 720));
+        sec.querySelectorAll('.slab').forEach((s, i) => { const ph = p * 2 - i * .25;
+          s.style.setProperty('--ry', (Math.sin(ph * 3.1) * 38).toFixed(2)); s.style.setProperty('--rx', (Math.cos(ph * 2.2) * 8).toFixed(2)); s.style.setProperty('--mx', (50 + Math.sin(ph * 3.1) * 70).toFixed(1)); });
+      }
+    });
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+  addEventListener('DOMContentLoaded', () => { run(); setInterval(run, 800); });
+})();
