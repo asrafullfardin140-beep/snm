@@ -797,3 +797,24 @@ html:not([data-fx]) .x3d-c.c3{opacity:1;transform:none}
 @media (max-width:768px){.x3d-c{bottom:84px}.x3d-c span{max-width:30ch}}
 /* the section after a page hero no longer needs room for the old overlapping photo */
 .page-hero + *{padding-top:clamp(64px,8vw,112px)!important}
+
+/* ===== second pass: Projects, About, Services, Residential, Design ===== */
+.page-hero-sm{min-height:min(58vh,520px)}
+.page-hero-sm .lede{max-width:34em}
+.bp-hero{padding:150px 0 96px;color:#F5F3EF;background:linear-gradient(rgba(13,153,158,.10) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(13,153,158,.10) 1px,transparent 1px) 0 0/40px 40px,#0B1A21;--bg:#0A0908;--bg-2:#17171A;--bg-3:#0A0908;--ink:#F5F3EF;--ink-2:#CFCBC3;--ink-rgb:245 243 239;--line:rgba(255,255,255,.2);--line-2:rgba(255,255,255,.34);--accent:#8EDADB}
+.bp-hero h1{color:#fff}.bp-hero .sf{color:#8EDADB}.bp-hero .lede{color:#E4E1DB!important}.bp-hero nav a{color:#CFCBC3}
+.bp-hero .paper{--ink:#25262B;--ink-2:#5F5E5B;--ink-rgb:37 38 43;--line:#E4E1DB;box-shadow:0 40px 80px rgba(0,0,0,.5);transform:rotate(1.2deg)}
+@media (max-width:768px){.bp-hero{padding:118px 0 56px}.bp-hero .paper{transform:none}}
+/* About: the three values */
+.val .d4{font-size:clamp(34px,4.4vw,52px);line-height:1.05;color:var(--accent)}
+/* Projects: filters as chips, richer cards */
+.pf{background:var(--bg-2);border-radius:16px;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.pf-list{gap:8px}
+.pf-list button{font:600 14px Inter,system-ui,sans-serif;letter-spacing:0;padding:0 18px;min-height:44px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink);background:#fff;transition:background .25s,color .25s,border-color .25s}
+.pf-list button:hover{border-color:var(--ink)}
+.pf-list button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pg-btn{border-radius:8px;box-shadow:0 1px 2px rgba(37,38,43,.05)}
+.pg-item .d5{font-size:21px}
+.bp-hero .paper{max-width:440px;margin-left:auto!important}
+/* hero photos show at once, no curtain */
+html[data-fx] .page-hero img.cover{clip-path:none!important;transition:none}
