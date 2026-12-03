@@ -54,3 +54,24 @@
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
   addEventListener('DOMContentLoaded', () => { run(); setInterval(run, 800); });
 })();
+
+// Phone quick-action bar and the homepage top bar that stays after the video.
+(function () {
+  const bar = () => document.querySelector('.mbar');
+  const update = () => {
+    const root = document.getElementById('root'); if (!root) return;
+    const hero = root.querySelector('.hero, .hero-slider'), hdr = root.querySelector('.hdr.over');
+    if (hdr && hero) { const solid = hero.getBoundingClientRect().bottom < 70; if (solid !== hdr.hasAttribute('data-solid')) solid ? hdr.setAttribute('data-solid', '') : hdr.removeAttribute('data-solid'); }
+    const b = bar(); if (!b) return;
+    let hide = false;
+    if (hero && hero.getBoundingClientRect().bottom > innerHeight * 0.8) hide = true;
+    if (root.querySelector('.mnav, .lb, .intro')) hide = true;
+    const ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) hide = true;
+    const band = root.querySelector('.cta-band');
+    if (band) { const r = band.getBoundingClientRect(); if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.4) hide = true; }
+    if (hide !== b.hasAttribute('data-hide')) hide ? b.setAttribute('data-hide', '') : b.removeAttribute('data-hide');
+  };
+  let t = false; const req = () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; update(); }); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); addEventListener('focusin', req); addEventListener('focusout', () => setTimeout(req, 50)); addEventListener('click', () => setTimeout(req, 60));
+  addEventListener('DOMContentLoaded', () => { update(); setInterval(update, 500); });
+})();
