@@ -124,7 +124,7 @@ for name in PAGES:
     if name not in ("Library", "NotFound"):
         page = split_headings(page)
         extra = '<script src="scroll-fx.js"></script>' + ('<script src="sound.js"></script>' if name in ("Main", "Home-Slider") else '')
-        call = '' if name == "Quote" else '<nav class="mbar" aria-label="Quick actions"><a class="btn btn-line mb-call" href="tel:[PHONE]"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg><span>Call</span></a><a class="btn mb-quote" href="Quote.html"><span>Get a Quote</span></a></nav>'
+        call = '' if name == "Quote" else '<nav class="mbar" aria-label="Quick actions"><a class="btn btn-line mb-call" href="tel:+16478326095"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg><span>Call</span></a><a class="btn mb-quote" href="Quote.html"><span>Get a Quote</span></a></nav>'
         page = page.replace("</body>", call + extra + "</body>")
     (OUT / f"{name}.html").write_text(page)
     print("built", name)
