@@ -86,8 +86,8 @@
     started = true; stack.setAttribute('data-js', '');
     const show = (n) => { imgs.forEach((el, k) => { k === n ? el.setAttribute('data-on', '') : el.removeAttribute('data-on'); (k === n || k === (n + 1) % imgs.length) ? el.setAttribute('data-near', '') : el.removeAttribute('data-near'); }); };
     show(0);
-    if (reduce) return;
-    setInterval(() => { if (document.hidden) return; i = (i + 1) % imgs.length; show(i); }, 6500);
+    // keeps going even when the browser says the page is in the background, and also with reduced motion (then the photos swap without a fade)
+    setInterval(() => { i = (i + 1) % imgs.length; show(i); }, reduce ? 8000 : 6500);
   };
   addEventListener('DOMContentLoaded', () => { setTimeout(start, 300); setInterval(start, 1000); });
 })();
