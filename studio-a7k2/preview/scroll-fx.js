@@ -75,3 +75,19 @@
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); addEventListener('focusin', req); addEventListener('focusout', () => setTimeout(req, 50)); addEventListener('click', () => setTimeout(req, 60));
   addEventListener('DOMContentLoaded', () => { update(); setInterval(update, 500); });
 })();
+
+// Homepage hero: slow fade between the photos. Only the next photo is loaded ahead of time.
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, started = false;
+  const start = () => {
+    const stack = document.querySelector('#root .hi-stack'); if (!stack || started) return;
+    const imgs = [...stack.querySelectorAll('.hi')]; if (imgs.length < 2) return;
+    started = true; stack.setAttribute('data-js', '');
+    const show = (n) => { imgs.forEach((el, k) => { k === n ? el.setAttribute('data-on', '') : el.removeAttribute('data-on'); (k === n || k === (n + 1) % imgs.length) ? el.setAttribute('data-near', '') : el.removeAttribute('data-near'); }); };
+    show(0);
+    if (reduce) return;
+    setInterval(() => { if (document.hidden) return; i = (i + 1) % imgs.length; show(i); }, 6500);
+  };
+  addEventListener('DOMContentLoaded', () => { setTimeout(start, 300); setInterval(start, 1000); });
+})();

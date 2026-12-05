@@ -79,24 +79,17 @@
 
 <main>
 
-<!-- 1. Hero video (after Swan Canada) -->
-<section class="hero" aria-label="Introduction">
-  <video ref="{{ vidRef }}" poster="/_blob/59092c77a0d8b7d4bc1783b90cd33a83" preload="auto" autoplay muted playsinline aria-hidden="true"></video>
+<!-- 1. Hero: full-screen photos that fade slowly into each other (the video version is kept in _hero-video-backup.html.txt) -->
+<section class="hero hero-img" aria-label="Introduction">
+  <div class="hi-stack" aria-hidden="true"><img class="hi" src="/_blob/964f85bdd0235295d06d8520eedbec68" alt="" fetchpriority="high" decoding="async"><img class="hi" src="/_blob/f26218f642ee206ee8b3c0aea0586f70" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/5e078e43e2b50e6b959516edea992df2" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/dfeb7143e48a691c63ca6193bc05459a" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/4d23f3e6b599607a79ec46ddb96191a8" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/ba60e2f58d2e7de58ed8701e4d855afe" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/c1c99c05abec17be941288a05033be34" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/bb058dba9bdfdc90c9ef04be366e20a1" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/e89aec59f54c3e35358d5f0dacdf67cd" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/834e42011596029ef01ebe3535faee37" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/c9d655bfefbece0697d8211c710fd38f" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/5e214c4d435c5e70ec4ae065b2971a79" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/60c4bb831703a0c764d6384444d84308" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/acc86f51b44b0e011440b8100e5ac4f1" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/cf07dd256d8752f63caca8ebef7ed4bd" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/5ce50a5515ab6cf1d1e515e1a37c4fff" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/bbf5c1318625fd7bbf6fcbffa9c4f184" alt="" loading="lazy" decoding="async"><img class="hi" src="/_blob/d6f7bf5b58545a9100a3b510ea224e99" alt="" loading="lazy" decoding="async"></div>
   <div class="hero-shade"></div>
-  <div class="w hero-c">
-    <h1 class="d1 rot-h" style="max-width: 980px"><span class="sr-only">We design, build and install custom millwork, kitchens and vanities, epoxy river tables, reception desks, feature walls and interior fit-outs.</span><span aria-hidden="true">We design, build &amp; install<span class="rot"><sc-for list="{{ rotWords }}" as="w" hint-placeholder-count="6"><span class="{{ w.cls }}">{{ w.t }}</span></sc-for></span></span></h1>
-    <div class="stk" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
-      <p class="lede" style="color: var(--ink)">Designed, built in our own shop and installed by one team, for commercial interiors and private homes across [service area].</p>
-      <div class="stk" style="display: flex; gap: 14px; flex-wrap: wrap">
-        <a class="btn" href="Quote.dc.html">Get a Quote</a>
-        <a class="btn btn-line" href="#work">See our work</a>
-      </div>
+  <div class="hi-c">
+    <h1 class="hi-h"><span class="sr-only">We design, build and install custom millwork, kitchens and vanities, epoxy river tables, reception desks, feature walls and interior fit-outs.</span><span aria-hidden="true" class="hi-t">Custom Millwork &amp; Cabinetry</span><span aria-hidden="true" class="hi-s">Design &middot; Build &middot; Install</span></h1>
+    <div class="hi-b">
+      <a class="btn" href="Quote.dc.html">Get a Quote</a>
+      <a class="btn btn-line" href="#work">See our work</a>
     </div>
   </div>
-  <button type="button" class="vid-btn" aria-label="{{ vidLabel }}" onClick="{{ toggleVideo }}">
-    <sc-if value="{{ vidPlaying }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></sc-if>
-    <sc-if value="{{ vidPaused }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></sc-if>
-  </button>
 </section>
 
 <!-- Why SnM: four plain facts -->

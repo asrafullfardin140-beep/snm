@@ -86,6 +86,9 @@ BLOBS = {
     "faf9cd1b3c871428ecdd2bf7b9be2641": "../media/ws2.jpg", "9e14a600c1b751ac712fe76f953d8182": "../media/hero.mp4",
     "8f30b34b5892b7bd592280b8b52e80e8": "../media/resin.mp4",
 }
+# Homepage hero slideshow images (design-draft/media/hero)
+HERO_IMAGES = {"964f85bdd0235295d06d8520eedbec68": "../media/hero/hero-01.webp", "f26218f642ee206ee8b3c0aea0586f70": "../media/hero/hero-02.webp", "5e078e43e2b50e6b959516edea992df2": "../media/hero/hero-03.webp", "dfeb7143e48a691c63ca6193bc05459a": "../media/hero/hero-04.webp", "4d23f3e6b599607a79ec46ddb96191a8": "../media/hero/hero-05.webp", "ba60e2f58d2e7de58ed8701e4d855afe": "../media/hero/hero-06.webp", "c1c99c05abec17be941288a05033be34": "../media/hero/hero-07.webp", "bb058dba9bdfdc90c9ef04be366e20a1": "../media/hero/hero-08.webp", "e89aec59f54c3e35358d5f0dacdf67cd": "../media/hero/hero-09.webp", "834e42011596029ef01ebe3535faee37": "../media/hero/hero-10.webp", "c9d655bfefbece0697d8211c710fd38f": "../media/hero/hero-11.webp", "5e214c4d435c5e70ec4ae065b2971a79": "../media/hero/hero-12.webp", "60c4bb831703a0c764d6384444d84308": "../media/hero/hero-13.webp", "acc86f51b44b0e011440b8100e5ac4f1": "../media/hero/hero-14.webp", "cf07dd256d8752f63caca8ebef7ed4bd": "../media/hero/hero-15.webp", "5ce50a5515ab6cf1d1e515e1a37c4fff": "../media/hero/hero-16.webp", "bbf5c1318625fd7bbf6fcbffa9c4f184": "../media/hero/hero-17.webp", "d6f7bf5b58545a9100a3b510ea224e99": "../media/hero/hero-18.webp"}
+BLOBS.update(HERO_IMAGES)
 PAGES = ["Main", "Home-Slider", "Commercial", "Residential", "Services", "Epoxy", "Millwork", "Design", "FitOut", "Fabrication", "Installation", "Trades", "Quote", "About", "Library", "NotFound", "Projects"]
 
 
