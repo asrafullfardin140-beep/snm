@@ -887,3 +887,7 @@ html[data-fx] .x3d{height:240svh}
 @media (prefers-reduced-motion:reduce){.hi{transition:none;transform:none}}
 .hero-img .hero-shade{background:linear-gradient(180deg,rgba(10,9,8,.58) 0%,rgba(10,9,8,.38) 30%,rgba(10,9,8,.42) 62%,rgba(10,9,8,.68) 100%)}
 .hi-s{opacity:1;font-weight:500;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+/* hero slideshow: the previous photo stays underneath while the next one fades in */
+.hi[data-prev]{display:block;opacity:1;transform:none;z-index:1}
+.hi[data-on]{z-index:2}
+.hi-stack[data-instant] .hi{transition:none}

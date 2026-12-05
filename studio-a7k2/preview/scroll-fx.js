@@ -76,18 +76,29 @@
   addEventListener('DOMContentLoaded', () => { update(); setInterval(update, 500); });
 })();
 
-// Homepage hero: slow fade between the photos. Only the next photo is loaded ahead of time.
+// Homepage hero: slow fade between the photos. The next photos are downloaded ahead of time, and a photo only
+// takes over once it has fully arrived, so the hero is never blank. The previous photo stays underneath while the new one fades in.
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, started = false;
+  let started = false;
   const start = () => {
     const stack = document.querySelector('#root .hi-stack'); if (!stack || started) return;
     const imgs = [...stack.querySelectorAll('.hi')]; if (imgs.length < 2) return;
     started = true; stack.setAttribute('data-js', '');
-    const show = (n) => { imgs.forEach((el, k) => { k === n ? el.setAttribute('data-on', '') : el.removeAttribute('data-on'); (k === n || k === (n + 1) % imgs.length) ? el.setAttribute('data-near', '') : el.removeAttribute('data-near'); }); };
-    show(0);
-    // keeps going even when the browser says the page is in the background, and also with reduced motion (then the photos swap without a fade)
-    setInterval(() => { i = (i + 1) % imgs.length; show(i); }, reduce ? 8000 : 6500);
+    const N = imgs.length; let cur = 0;
+    const pre = (n) => { const el = imgs[n % N]; if (!el.__pre) { el.__pre = new Image(); el.__pre.src = el.getAttribute('src'); } return el.__pre; };
+    const ready = (n) => { const p = pre(n); return p.complete && p.naturalWidth > 0; };
+    const show = (n, prev) => { imgs.forEach((el, k) => {
+      k === n ? el.setAttribute('data-on', '') : el.removeAttribute('data-on');
+      k === prev && k !== n ? el.setAttribute('data-prev', '') : el.removeAttribute('data-prev');
+      (k === n || k === prev || k === (n + 1) % N) ? el.setAttribute('data-near', '') : el.removeAttribute('data-near'); }); };
+    show(0, -1); pre(1); pre(2);
+    setInterval(() => {
+      const next = (cur + 1) % N; pre(next + 1);
+      if (!ready(next)) return;                                  // wait for the photo to arrive
+      stack.toggleAttribute('data-instant', document.hidden || reduce);   // no fade if the page is in the background or motion is reduced
+      show(next, cur); cur = next;
+    }, reduce ? 8000 : 6500);
   };
   addEventListener('DOMContentLoaded', () => { setTimeout(start, 300); setInterval(start, 1000); });
 })();
