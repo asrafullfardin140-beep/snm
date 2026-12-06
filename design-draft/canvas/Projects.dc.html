@@ -88,6 +88,34 @@
   </div>
 </section>
 
+<!-- 3. From concept to completion: one real wall, three moments -->
+<section class="s bg-ebony" aria-labelledby="c2c-h">
+  <div class="w" style="display: flex; flex-direction: column; gap: 56px">
+    <div class="g" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: end">
+      <div style="grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 18px">
+        <span class="meta" style="color: var(--accent)">Recent project &middot; Restaurant feature wall</span>
+        <h2 id="c2c-h" class="d2">One wall, start to finish.</h2>
+      </div>
+      <p class="p" style="grid-column: 8 / span 5">A resin river feature wall for a restaurant dining room. Drawn, built in our shop and installed by our own crew.</p>
+    </div>
+    <div class="cmp" ref="{{ cmpRef }}" style="--pos: {{ cmpPos }}%">
+      <img class="cmp-after" src="/_blob/07e0eb46652808a317ff316c01b0cddb" alt="After: the finished resin river feature wall above the dining booths" loading="lazy">
+      <div class="cmp-before"><img src="/_blob/c337d2f2d5033cae7564bf652c1112a8" alt="Before: the bare dining room wall as our crew starts the install" loading="lazy"></div>
+      <span class="cmp-tag cmp-l meta">Before</span>
+      <span class="cmp-tag cmp-r meta">After</span>
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 6l-5 5 5 5M14 6l5 5-5 5"/></svg></span></span>
+      <input class="cmp-range" type="range" min="0" max="100" step="0.5" value="{{ cmpPos }}" aria-label="Before and after: drag to compare" onInput="{{ cmpMove }}">
+    </div>
+    <div class="cmp-foot">
+      <span><span class="meta" style="color: var(--ink-2)">Before</span> The bare wall, install under way</span>
+      <span class="p cmp-hint">Drag the line to compare</span>
+      <span style="text-align: right"><span class="meta" style="color: var(--accent)">After</span> The finished resin river wall</span>
+    </div>
+  </div>
+</section>
+
+
+
 <section style="padding-bottom: 120px">
   <div class="w" style="display: flex; flex-direction: column; gap: 32px">
     <div class="pf" role="group" aria-label="Filter projects">
@@ -212,6 +240,34 @@ class Component extends DCLogic {
     const open = s.lb >= 0 && s.lb < n;
     const cur = open ? shown[s.lb] : shown[0] || all[0];
     return {
+      cmpPos: this.cmpPos == null ? 50 : this.cmpPos,
+      cmpRef: (el) => {
+        if (!el || this.cmpHinted || el.__hint) return;
+        el.__hint = true;
+        if (typeof IntersectionObserver === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        const io = new IntersectionObserver((es) => {
+          if (!es[0].isIntersecting || this.cmpHinted) return;
+          this.cmpHinted = true; io.disconnect();
+          let stop = false;
+          ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => el.addEventListener(ev, () => { stop = true; }, { once: true }));
+          const set = (p) => { this.cmpPos = Math.round(p * 2) / 2; el.style.setProperty('--pos', this.cmpPos + '%'); const r = el.querySelector('.cmp-range'); if (r) r.value = this.cmpPos; };
+          const keys = [[0, 50], [700, 68], [1500, 34], [2200, 50]];
+          const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+          const t0 = Date.now();
+          const step = () => {
+            if (stop) return;
+            const t = Date.now() - t0;
+            const i = keys.findIndex((k) => k[0] > t);
+            if (i === -1) { set(50); return; }
+            const [ta, pa] = keys[i - 1], [tb, pb] = keys[i];
+            set(pa + (pb - pa) * ease((t - ta) / (tb - ta)));
+            setTimeout(step, 16);
+          };
+          setTimeout(step, 350);
+        }, { threshold: 0.6 });
+        io.observe(el);
+      },
+      cmpMove: (e) => { this.cmpPos = Number(e.target.value); const box = e.target.closest('.cmp'); if (box) box.style.setProperty('--pos', this.cmpPos + '%'); },
       year: new Date().getFullYear(),
       menuOpen: s.menuOpen,
       menuOpenStr: s.menuOpen ? 'true' : 'false',

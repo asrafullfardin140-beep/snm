@@ -92,12 +92,13 @@
       k === n ? el.setAttribute('data-on', '') : el.removeAttribute('data-on');
       k === prev && k !== n ? el.setAttribute('data-prev', '') : el.removeAttribute('data-prev');
       (k === n || k === prev || k === (n + 1) % N) ? el.setAttribute('data-near', '') : el.removeAttribute('data-near'); }); };
-    show(0, -1); pre(1); pre(2);
+    const hero = stack.closest('.hero'); const mark = (n) => { if (hero) hero.setAttribute('data-cap', n); };
+    show(0, -1); mark(0); pre(1); pre(2);
     setInterval(() => {
       const next = (cur + 1) % N; pre(next + 1);
       if (!ready(next)) return;                                  // wait for the photo to arrive
       stack.toggleAttribute('data-instant', document.hidden || reduce);   // no fade if the page is in the background or motion is reduced
-      show(next, cur); cur = next;
+      show(next, cur); cur = next; mark(cur);
     }, reduce ? 8000 : 6500);
   };
   addEventListener('DOMContentLoaded', () => { setTimeout(start, 300); setInterval(start, 1000); });

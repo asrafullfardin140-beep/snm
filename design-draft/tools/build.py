@@ -118,7 +118,7 @@ for name in PAGES:
     src = (SRC / f"{name}.dc.html").read_text()
     helmet = re.search(r"<helmet>(.*?)</helmet>", src, re.S).group(1)
     head = re.search(r"<head>(.*?)</head>", src, re.S).group(1)
-    head_extra = "".join(re.findall(r"<title>.*?</title>|<meta name=\"(?:description|robots)\"[^>]*>|<link rel=\"(?:icon|apple-touch-icon)\"[^>]*>", head))
+    head_extra = "".join(re.findall(r"<title>.*?</title>|<meta name=\"(?:description|robots|twitter:card)\"[^>]*>|<meta property=\"og:[^\"]*\"[^>]*>|<script type=\"application/ld\+json\">.*?</script>|<link rel=\"(?:icon|apple-touch-icon)\"[^>]*>", head))
     body = re.search(r"</helmet>(.*?)</x-dc>", src, re.S).group(1)
     script = re.search(r"<script type=\"text/x-dc\"[^>]*>(.*?)</script>", src, re.S).group(1)
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{unblob(head_extra)}'
