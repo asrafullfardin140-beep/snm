@@ -558,6 +558,8 @@ blockquote.d3{font-family:var(--hf);font-weight:700;text-transform:none;letter-s
   .burger{flex:none;width:44px;height:44px}
   .hdr-q{margin-right:0;padding:0 12px}
 }
+/* Homepage on phones: Get a Quote lives in the glass bar, so the top bar keeps only the logo and the menu button */
+@media (max-width:768px){.hdr.over .hdr-q{display:none}.hdr.over .burger{margin-left:auto}}
 
 /* Mobile menu: Services dropdown */
 .mnav-dd{border-bottom:1px solid var(--line)}
