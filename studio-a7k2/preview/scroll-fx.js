@@ -55,21 +55,32 @@
   addEventListener('DOMContentLoaded', () => { run(); setInterval(run, 800); });
 })();
 
-// Phone quick-action bar (glass pill: hidden at the top, pops up after the first scroll, then stays; tucks away at the quote band, menus and forms) and the homepage top bar that stays after the video.
+// Phone quick-action bar (glass pill: hidden at the top, pops up after the first scroll (on the one-screen homepage: a moment after the first photo shows), then stays; tucks away at the quote band, menus and forms) and the homepage top bar that stays after the video.
 (function () {
   const bar = () => document.querySelector('.mbar');
+  let mbarReady = 0;
   const update = () => {
     const root = document.getElementById('root'); if (!root) return;
     const hero = root.querySelector('.hero, .hero-slider'), hdr = root.querySelector('.hdr.over');
     if (hdr && hero) { const solid = hero.getBoundingClientRect().bottom < 70; if (solid !== hdr.hasAttribute('data-solid')) solid ? hdr.setAttribute('data-solid', '') : hdr.removeAttribute('data-solid'); }
     const b = bar(); if (!b) return;
     let hide = false;
-    // hidden at the very top of the page; pops up once the visitor has scrolled down a little, then stays (small gap so it never flickers at the edge)
-    const y = window.scrollY || document.documentElement.scrollTop || 0;
-    if (y < (b.hasAttribute('data-hide') ? 90 : 40)) hide = true;
-    if (root.querySelector('.mnav, .lb')) hide = true;
     const intro = root.querySelector('.intro');                   // the logo intro stays in the page (invisible) after it fades on inner pages, so only count it while it can still be seen
-    if (intro && getComputedStyle(intro).visibility !== 'hidden') hide = true;
+    const introUp = !!intro && getComputedStyle(intro).visibility !== 'hidden';
+    if (document.documentElement.scrollHeight > innerHeight + 8) {
+      // hidden at the very top of the page; pops up once the visitor has scrolled down a little, then stays (small gap so it never flickers at the edge)
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (y < (b.hasAttribute('data-hide') ? 90 : 40)) hide = true;
+    } else if (b.hasAttribute('data-hide')) {
+      // a one-screen page (the homepage) cannot be scrolled, so the bar pops up by itself a moment after the intro is gone and the first photo is showing
+      const ready = !introUp && (!root.querySelector('.hi-stack') || !!root.querySelector('.hi[data-on]'));
+      if (!ready) mbarReady = 0; else if (!mbarReady) { mbarReady = performance.now(); setTimeout(req, 1500); }
+      if (!mbarReady || performance.now() - mbarReady < 1450) hide = true;
+    }
+    if (root.querySelector('.mnav, .lb')) hide = true;
+    if (introUp) hide = true;
+    const dark = !!root.querySelector('.hi-stack');                 // over the dark photo homepage the glass turns dark
+    if (dark !== b.hasAttribute('data-dark')) dark ? b.setAttribute('data-dark', '') : b.removeAttribute('data-dark');
     const ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) hide = true;
     const band = root.querySelector('.cta-band');
     if (band) { const r = band.getBoundingClientRect(); if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.4) hide = true; }
