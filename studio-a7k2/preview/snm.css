@@ -925,3 +925,15 @@ html[data-fx] .x3d{height:240svh}
 .hero-img[data-cap="16"] .hi-cap span:nth-child(17){opacity:1;transform:none}
 .hero-img[data-cap="17"] .hi-cap span:nth-child(18){opacity:1;transform:none}
 .hi-d{color:#fff;font-weight:400;text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 24px rgba(0,0,0,.75)}
+
+/* ===== Homepage hero: darker photos, slow zoom-in ===== */
+.hi-stack{z-index:0;isolation:isolate}
+.hero-img .hero-shade{z-index:1;pointer-events:none;background:
+  radial-gradient(125% 100% at 50% 46%,rgba(10,9,8,.28) 0%,rgba(10,9,8,.46) 100%),
+  linear-gradient(180deg,rgba(10,9,8,.50) 0%,rgba(10,9,8,.24) 26%,rgba(10,9,8,.30) 62%,rgba(10,9,8,.72) 100%)}
+@keyframes hi-zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+.hi{transform:none;transform-origin:50% 50%;transition:opacity 1.6s ease;backface-visibility:hidden}
+.hi:nth-child(3n+2){transform-origin:36% 56%}
+.hi:nth-child(3n){transform-origin:64% 48%}
+.hi[data-on],.hi[data-prev],.hi-stack:not([data-js]) .hi:first-child{animation:hi-zoom 10s cubic-bezier(.3,.12,.4,1) both;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.hi,.hi[data-on],.hi[data-prev]{animation:none!important;transition:none;will-change:auto}}

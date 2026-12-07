@@ -118,12 +118,14 @@ for name in PAGES:
     src = (SRC / f"{name}.dc.html").read_text()
     helmet = re.search(r"<helmet>(.*?)</helmet>", src, re.S).group(1)
     head = re.search(r"<head>(.*?)</head>", src, re.S).group(1)
-    head_extra = "".join(re.findall(r"<title>.*?</title>|<meta name=\"(?:description|robots|twitter:card)\"[^>]*>|<meta property=\"og:[^\"]*\"[^>]*>|<script type=\"application/ld\+json\">.*?</script>|<link rel=\"(?:icon|apple-touch-icon)\"[^>]*>", head))
+    head_extra = "".join(re.findall(r"<title>.*?</title>|<meta name=\"(?:description|robots|twitter:card)\"[^>]*>|<meta property=\"og:[^\"]*\"[^>]*>|<script type=\"application/ld\+json\">.*?</script>|<link rel=\"(?:icon|apple-touch-icon|preload)\"[^>]*>|<script data-early>.*?</script>", head))
     body = re.search(r"</helmet>(.*?)</x-dc>", src, re.S).group(1)
     script = re.search(r"<script type=\"text/x-dc\"[^>]*>(.*?)</script>", src, re.S).group(1)
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{unblob(head_extra)}'
             f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="snm.css">{helmet}<script src="runtime.js"></script><script>{unblob(script)}</script></head>'
             f'<body><template id="tpl">{unblob(body).replace(".dc.html", ".html")}</template><div id="root"></div></body></html>')
+    if name == "Main":
+        page = re.sub(r'(<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet")>', '\\1 media="print" onload="this.media=\'all\'">', page)
     if name not in ("Library", "NotFound"):
         page = split_headings(page)
         extra = '<script src="scroll-fx.js"></script>' + ''  # sound.js (Sounds demo button) is no longer added; the file is kept

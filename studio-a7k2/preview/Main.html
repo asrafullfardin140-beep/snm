@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SnM Millwork Manufacturing | Custom Millwork and Cabinetry</title><meta name="description" content="Custom millwork, cabinetry, kitchens and epoxy river tables, designed, built and installed by one team. SnM Millwork Manufacturing Inc. From Concept to Completion."><link rel="icon" type="image/png" href="../../design-draft/media/favicon-64.png"><link rel="apple-touch-icon" href="../../design-draft/media/favicon-180.png"><meta property="og:type" content="website"><meta property="og:title" content="SnM Millwork Manufacturing | Custom Millwork and Cabinetry"><meta property="og:description" content="Designed, built and installed by one team. From Concept to Completion."><meta property="og:image" content="https://snm-roan.vercel.app/design-draft/media/hero/hero-01.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"SnM Millwork Manufacturing Inc.","description":"Custom millwork, cabinetry, kitchens, epoxy river tables and interior fit-outs, designed, built and installed by one team.","telephone":"+1-647-832-6095","slogan":"From Concept to Completion.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Millwork and Cabinetry"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Epoxy and Resin"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Design and Engineering"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Interior Fit-Out"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom Fabrication"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Installation"}}]}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="snm.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SnM Millwork Manufacturing | Custom Millwork and Cabinetry</title><meta name="description" content="Custom millwork, cabinetry, kitchens and epoxy river tables, designed, built and installed by one team. SnM Millwork Manufacturing Inc. From Concept to Completion."><link rel="icon" type="image/png" href="../../design-draft/media/favicon-64.png"><link rel="apple-touch-icon" href="../../design-draft/media/favicon-180.png"><meta property="og:type" content="website"><meta property="og:title" content="SnM Millwork Manufacturing | Custom Millwork and Cabinetry"><meta property="og:description" content="Designed, built and installed by one team. From Concept to Completion."><meta property="og:image" content="https://snm-roan.vercel.app/design-draft/media/hero/hero-01.webp"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"SnM Millwork Manufacturing Inc.","description":"Custom millwork, cabinetry, kitchens, epoxy river tables and interior fit-outs, designed, built and installed by one team.","telephone":"+1-647-832-6095","slogan":"From Concept to Completion.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Millwork and Cabinetry"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Epoxy and Resin"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Design and Engineering"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Interior Fit-Out"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom Fabrication"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Installation"}}]}}</script><link rel="preload" as="image" href="../../design-draft/media/hero/hero-01.webp" fetchpriority="high"><script data-early>try{document.documentElement.style.background=sessionStorage.getItem('snmIntro')==='1'?'#0A0908':'#F2EFE9'}catch(e){}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="snm.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>body{margin:0;background:#FFFFFF}</style>
 <script src="runtime.js"></script><script>
 class Component extends DCLogic {
@@ -12,8 +12,6 @@ class Component extends DCLogic {
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (this.reduce && this.vid) { this.vid.pause(); this.setState({ vidPlaying: false }); }
     if (this.reduce) return;
-    this.rt = setInterval(() => this.setState({ rot: (this.state.rot || 0) + 1 }), 3200);
-    this.t2 = setInterval(() => { if (!this.state.reviewsPaused) this.setState({ review: (this.state.review + 1) % 5 }); }, 7000);
   }
   componentWillUnmount() { clearInterval(this.t1); clearInterval(this.t2); clearInterval(this.rt); }
   renderVals() {
@@ -35,7 +33,7 @@ class Component extends DCLogic {
     ];
     const pad = (n) => String(n).padStart(2, '0');
     return {
-      showIntro: this._intro === undefined ? (this._intro = (() => { try { if (sessionStorage.getItem('snmIntro') === '1') return false; sessionStorage.setItem('snmIntro', '1'); } catch (e) { return false; } if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; setTimeout(() => { this._intro = false; }, 3200); return true; })()) : this._intro,
+      showIntro: this._intro === undefined ? (this._intro = (() => { try { if (sessionStorage.getItem('snmIntro') === '1') return false; sessionStorage.setItem('snmIntro', '1'); } catch (e) { return false; } if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; setTimeout(() => { this._intro = false; this.setState({}); }, 3000); return true; })()) : this._intro,
       skipIntro: () => { this._intro = false; this.setState({}); },
       year: new Date().getFullYear(),
       rotWords: ['Custom Millwork.', 'Kitchens & Vanities.', 'Epoxy River Tables.', 'Reception Desks.', 'Feature Walls.', 'Interior Fit-Outs.'].map((w, i, a) => { const c = (this.state.rot || 0) % a.length, p = (c + a.length - 1) % a.length; return { t: w, cls: i === c ? 'on' : (i === p && this.state.rot ? 'out' : '') }; }),
@@ -102,7 +100,7 @@ class Component extends DCLogic {
 </script></head><body><template id="tpl">
 <div style="background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; position: relative">
 
-<sc-if value="{{ showIntro }}" hint-placeholder-val="{{ false }}">
+<div class="intro-slot"><sc-if value="{{ showIntro }}" hint-placeholder-val="{{ false }}">
   <div class="intro" aria-hidden="true" onClick="{{ skipIntro }}">
     <div class="intro-stage">
       <div class="intro-logo">
@@ -113,7 +111,7 @@ class Component extends DCLogic {
       <span class="intro-tag meta">From Concept to Completion.</span>
     </div>
   </div>
-</sc-if>
+</sc-if></div>
 
 <header class="hdr over">
   <div class="w hdr-in">

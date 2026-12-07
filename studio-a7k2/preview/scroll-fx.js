@@ -76,30 +76,54 @@
   addEventListener('DOMContentLoaded', () => { update(); setInterval(update, 500); });
 })();
 
-// Homepage hero: slow fade between the photos. The next photos are downloaded ahead of time, and a photo only
-// takes over once it has fully arrived, so the hero is never blank. The previous photo stays underneath while the new one fades in.
+// Homepage hero: full-screen photos that fade into each other while each one slowly zooms in.
+// - the first photo is revealed the moment it has arrived, and its zoom starts right then (nothing sits still)
+// - the other photos are downloaded one after another in the background; a photo only takes over once it is fully loaded and decoded
+// - the slideshow looks up the hero on the page every time, and puts it back in the right state if the page ever redraws it
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let started = false;
-  const start = () => {
-    const stack = document.querySelector('#root .hi-stack'); if (!stack || started) return;
-    const imgs = [...stack.querySelectorAll('.hi')]; if (imgs.length < 2) return;
-    started = true; stack.setAttribute('data-js', '');
-    const N = imgs.length; let cur = 0;
-    const pre = (n) => { const el = imgs[n % N]; if (!el.__pre) { el.__pre = new Image(); el.__pre.src = el.getAttribute('src'); } return el.__pre; };
-    const ready = (n) => { const p = pre(n); return p.complete && p.naturalWidth > 0; };
-    const show = (n, prev) => { imgs.forEach((el, k) => {
+  const stackEl = () => document.querySelector('#root .hi-stack');
+  const list = () => { const s = stackEl(); return s ? [...s.querySelectorAll('.hi')] : []; };
+  let N = 0, cur = -1, begun = false;
+  const pre = (n) => { const el = list()[n % N]; if (!el) return null; if (!el.__pre) { el.__pre = new Image(); el.__pre.src = el.getAttribute('src'); } return el.__pre; };
+  const ready = (n) => { const p = pre(n); return !!p && p.complete && p.naturalWidth > 0; };
+  const apply = (n, prev) => {                                   // set which photo is showing, which one is fading out, which are kept ready
+    const imgs = list(), s = stackEl(); if (!s) return;
+    imgs.forEach((el, k) => {
       k === n ? el.setAttribute('data-on', '') : el.removeAttribute('data-on');
       k === prev && k !== n ? el.setAttribute('data-prev', '') : el.removeAttribute('data-prev');
-      (k === n || k === prev || k === (n + 1) % N) ? el.setAttribute('data-near', '') : el.removeAttribute('data-near'); }); };
-    const hero = stack.closest('.hero'); const mark = (n) => { if (hero) hero.setAttribute('data-cap', n); };
-    show(0, -1); mark(0); pre(1); pre(2);
-    setInterval(() => {
-      const next = (cur + 1) % N; pre(next + 1);
-      if (!ready(next)) return;                                  // wait for the photo to arrive
-      stack.toggleAttribute('data-instant', document.hidden || reduce);   // no fade if the page is in the background or motion is reduced
-      show(next, cur); cur = next; mark(cur);
-    }, reduce ? 8000 : 6500);
+      (k === n || k === prev || k === (n + 1) % N || (n < 0 && k < 2)) ? el.setAttribute('data-near', '') : el.removeAttribute('data-near');
+    });
+    const hero = s.closest('.hero'); if (hero && n >= 0) hero.setAttribute('data-cap', n);
   };
-  addEventListener('DOMContentLoaded', () => { setTimeout(start, 300); setInterval(start, 1000); });
+  const decoded = (n, cb) => {                                   // wait until the browser has decoded the photo, so the fade never stutters
+    const el = list()[n]; let done = false; const fin = () => { if (!done) { done = true; cb(); } };
+    if (el && el.decode) el.decode().then(fin, fin); else fin();
+    setTimeout(fin, 900);
+  };
+  const begin = () => {
+    const s = stackEl(); if (!s || begun) return; const imgs = list(); if (imgs.length < 2) return;
+    begun = true; N = imgs.length; s.setAttribute('data-js', ''); apply(-1, -1);
+    let q = 0, busy = 0;                                         // background download, two photos at a time, in order
+    const pump = () => { while (q < N && busy < 2) { const p = pre(q++); if (!p || p.complete) continue; busy++; const d = () => { busy--; pump(); }; p.addEventListener('load', d, { once: true }); p.addEventListener('error', d, { once: true }); } };
+    pump();
+    const t0 = Date.now(), withIntro = !!document.querySelector('#root .intro');
+    const step = () => {
+      const next = (cur + 1) % N;
+      if (!ready(next)) { setTimeout(step, 120); return; }       // not arrived yet: look again very soon, do not skip a whole turn
+      decoded(next, () => {
+        const sv = stackEl(); if (sv) sv.toggleAttribute('data-instant', document.hidden || reduce);
+        const prev = cur; cur = next; apply(cur, prev);
+        setTimeout(step, reduce ? 7000 : (prev < 0 ? (withIntro ? 6200 : 4500) : 6000));
+      });
+    };
+    const first = () => { if (ready(0) || Date.now() - t0 > 8000) step(); else setTimeout(first, 50); };
+    cur = -1; first();
+  };
+  const watch = () => {                                          // if the page redrew the hero, put the current photo back at once
+    const s = stackEl(); if (!s || !begun || cur < 0) return;
+    if (!s.hasAttribute('data-js')) { s.setAttribute('data-js', ''); s.setAttribute('data-instant', ''); apply(cur, -1); }
+  };
+  const boot = () => { begin(); const t = setInterval(() => { begin(); if (begun) { clearInterval(t); setInterval(watch, 400); } }, 100); };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot); else boot();
 })();
