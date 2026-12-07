@@ -914,7 +914,8 @@ html[data-fx] .x3d{height:240svh}
 .hi-foot p{margin:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:12px}
 .hi-foot p a{letter-spacing:.06em;text-transform:none;font-size:12px;font-weight:600}
 @media (max-width:768px){.hi-cap{bottom:calc(180px + env(safe-area-inset-bottom))}.hi-foot nav{display:none}.hi-foot{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}  /* leaves room for the glass Call / Get a Quote bar */
-@media (max-width:768px) and (max-height:780px){.hi-cap{display:none}}  /* short phones: no room for the photo caption between the button and the bar */
+@media (max-width:768px) and (max-height:620px){.hi-cap{display:none}}  /* very short phones: no room for the photo caption */
+@media (max-width:768px){.hi-b{display:none}}  /* phones: the top bar and the glass bar already carry Get a Quote, so the big middle button goes */
 @media (prefers-reduced-motion:reduce){.hi-cap span{transition:none}}
 .hero-img[data-cap="0"] .hi-cap span:nth-child(1){opacity:1;transform:none}
 .hero-img[data-cap="1"] .hi-cap span:nth-child(2){opacity:1;transform:none}
