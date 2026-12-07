@@ -845,19 +845,26 @@ html[data-fx] .page-hero img.cover{clip-path:none!important;transition:none}
 }
 @media (max-width:768px){.ftr-b{padding-bottom:84px}}
 
-/* ===== Phone quick-action bar: Call and Get a Quote, always in thumb reach ===== */
+/* ===== Phone quick-action bar: a floating frosted-glass pill (Call + Get a Quote) that pops up once the visitor starts scrolling down ===== */
 .callfab{display:none!important}
 .mbar{display:none}
 @media (max-width:768px){
-  .mbar{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #E4E1DB;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-  .mbar[data-hide]{transform:translateY(115%)}
-  .mbar .btn{width:100%;min-width:0;min-height:50px;padding:0 12px;justify-content:center;gap:10px;font-size:12px;letter-spacing:.1em}
-  .mbar .btn::after{display:none!important}
-  .mbar .btn svg{flex:none}
-  .snd-w{bottom:86px!important}
+  .mbar{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;padding:8px;border-radius:34px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(37,38,43,.08),0 12px 32px rgba(20,22,26,.24),inset 0 1px 0 rgba(255,255,255,.6);opacity:1;transform:none;transition:transform .6s cubic-bezier(.34,1.35,.5,1),opacity .35s ease,visibility 0s}
+  .mbar[data-hide]{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(150%) scale(.96);transition:transform .45s cubic-bezier(.4,0,.6,1),opacity .3s ease,visibility 0s .45s}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mbar{background:rgba(255,255,255,.95)}}
+  .mb-call,.mb-quote{display:flex;align-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .2s ease,background .3s ease}
+  .mb-call:active,.mb-quote:active{transform:scale(.97)}
+  .mb-call{flex:none;width:52px;height:52px;justify-content:center;border-radius:50%;background:rgba(37,38,43,.07);border:1px solid rgba(37,38,43,.16);color:#25262B}
+  .mb-quote{flex:1;min-width:0;min-height:52px;justify-content:space-between;padding:0 6px 0 22px;border-radius:26px;background:#0B6E72;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .mb-go{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#0B6E72;display:grid;place-items:center;font-style:normal;font-size:17px;letter-spacing:0;line-height:1}
+  .snd-w{bottom:100px!important}
   .snd-b{min-height:38px!important;padding:0 14px!important;font-size:11px!important}
-  .ftr-b{padding-bottom:104px}
-  .x3d-c{bottom:100px}
+  .ftr-b{padding-bottom:112px}
+  .x3d-c{bottom:104px}
+}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){
+  .mbar,.mbar[data-hide]{transform:none;transition:opacity .2s ease,visibility 0s}
+  .mbar[data-hide]{transition:opacity .2s ease,visibility 0s .2s}
 }
 /* the homepage top bar stays with you once you scroll past the video */
 .hdr.over[data-solid]{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #E4E1DB;--bg:#fff;--bg-2:#F5F3EF;--bg-3:#ECE8E1;--ink:#25262B;--ink-2:#5F5E5B;--ink-rgb:37 38 43;--line:#E4E1DB;--line-2:#CFCBC3;--accent:#0B6E72;color:#25262B;animation:hdrin .45s cubic-bezier(.16,1,.3,1) both}

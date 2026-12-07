@@ -55,7 +55,7 @@
   addEventListener('DOMContentLoaded', () => { run(); setInterval(run, 800); });
 })();
 
-// Phone quick-action bar and the homepage top bar that stays after the video.
+// Phone quick-action bar (glass pill: hidden at the top, pops up after the first scroll, then stays; tucks away at the quote band, menus and forms) and the homepage top bar that stays after the video.
 (function () {
   const bar = () => document.querySelector('.mbar');
   const update = () => {
@@ -64,8 +64,12 @@
     if (hdr && hero) { const solid = hero.getBoundingClientRect().bottom < 70; if (solid !== hdr.hasAttribute('data-solid')) solid ? hdr.setAttribute('data-solid', '') : hdr.removeAttribute('data-solid'); }
     const b = bar(); if (!b) return;
     let hide = false;
-    if (hero && hero.getBoundingClientRect().bottom > innerHeight * 0.8) hide = true;
-    if (root.querySelector('.mnav, .lb, .intro')) hide = true;
+    // hidden at the very top of the page; pops up once the visitor has scrolled down a little, then stays (small gap so it never flickers at the edge)
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (y < (b.hasAttribute('data-hide') ? 90 : 40)) hide = true;
+    if (root.querySelector('.mnav, .lb')) hide = true;
+    const intro = root.querySelector('.intro');                   // the logo intro stays in the page (invisible) after it fades on inner pages, so only count it while it can still be seen
+    if (intro && getComputedStyle(intro).visibility !== 'hidden') hide = true;
     const ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) hide = true;
     const band = root.querySelector('.cta-band');
     if (band) { const r = band.getBoundingClientRect(); if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.4) hide = true; }
