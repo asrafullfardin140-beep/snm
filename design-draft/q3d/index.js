@@ -8,7 +8,7 @@ function init() {
   try { st = createStage(slot); } catch (e) { console.warn('q3d', e); }
   if (!st) { slot.setAttribute('data-fallback', ''); return; }
   slot.setAttribute('data-ready', '');
-  window.addEventListener('snm-quote', (e) => st.set(e.detail));
+  window.addEventListener('snm-quote', (e) => { st.adopt(document.querySelector('.q3d-slot')); st.set(e.detail); });
   if (window.__snmQuote) st.set(window.__snmQuote);
   window.SNMQ3D = st;
 }

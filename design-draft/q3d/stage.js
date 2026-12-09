@@ -342,5 +342,7 @@ export function createStage(slot) {
   const warm = ['walnut', 'marble', 'floorOak', 'plaster', 'brass', 'resin', 'floorStone', 'quartz'], ric = window.requestIdleCallback || ((f) => setTimeout(f, 80));
   const step = () => { const k = warm.shift(); if (!k) return; try { getMat(k); } catch (e) {} ric(step); };
   ric(step);
-  return { set, root, force: (s) => { S = TS = s; dirty = true; }, get S() { return S; } };
+  // If the page re-draws and hands us a fresh empty slot, move the stage into it (the canvas and its context survive the move).
+  function adopt(ns) { if (!ns || root.parentNode === ns) return; slot = ns; ns.appendChild(root); ns.setAttribute('data-ready', ''); shown.label = ''; resize(); dirty = true; }
+  return { set, adopt, root, force: (s) => { S = TS = s; dirty = true; }, get S() { return S; } };
 }

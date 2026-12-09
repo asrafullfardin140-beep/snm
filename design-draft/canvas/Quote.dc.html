@@ -17,6 +17,7 @@
 </helmet>
 <div style="background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif">
 
+<div class="intro-host">
 <sc-if value="{{ showIntro }}" hint-placeholder-val="{{ false }}">
   <div class="intro" aria-hidden="true" onClick="{{ skipIntro }}">
     <div class="intro-stage">
@@ -29,6 +30,7 @@
     </div>
   </div>
 </sc-if>
+</div>
 
 <header class="hdr">
   <div class="w hdr-in">
