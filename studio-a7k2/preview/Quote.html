@@ -7,7 +7,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       menuOpen: false, step: 1, dir: 'fwd', sent: false,
-      who: '', need: '', when: '', budget: '',
+      who: '', need: '', finish: '', extras: [], when: '', budget: '',
       v: { desc: '', name: '', co: '', email: '', phone: '', loc: '' },
       files: [], err: { name: '', email: '' }
     };
@@ -31,81 +31,123 @@ class Component extends DCLogic {
   go(step) {
     clearTimeout(this.timer);
     const s = this.state;
-    this.setState({ v: this.grab(), step, dir: step < s.step ? 'back' : 'fwd', still: false });
+    const to = Math.max(1, Math.min(7, step));
+    this.setState({ v: this.grab(), step: to, dir: to < s.step ? 'back' : 'fwd', still: false });
     this.toForm();
   }
-  // After a screen change, bring the top of the form back under the sticky header (and the phone's sticky 3D stage).
+  // After a screen change, bring the top of the card back under the sticky header (and the phone's sticky 3D stage).
   toForm() {
     if (typeof window === 'undefined') return;
     setTimeout(() => {
-      const head = document.querySelector('.q-head'), hdr = document.querySelector('.hdr'), st = document.querySelector('.q-side');
-      if (!head) return;
+      const card = document.querySelector('.q-card'), hdr = document.querySelector('.hdr'), st = document.querySelector('.q-side');
+      if (!card) return;
       const phone = window.matchMedia('(max-width: 900px)').matches;
-      const off = (hdr ? hdr.offsetHeight : 0) + (phone && st ? st.offsetHeight : 0) + 10;
-      const top = head.getBoundingClientRect().top;
+      const off = (hdr ? hdr.offsetHeight : 0) + (phone && st ? st.offsetHeight : 0) + 8;
+      const top = card.getBoundingClientRect().top;
       if (top < off) window.scrollTo({ top: Math.max(0, top + window.scrollY - off), behavior: 'smooth' });
     }, 30);
   }
-  // Tap an answer: show it selected, then move on by itself.
+  // Tap an answer: show it selected, then move on by itself so the next question appears without another tap.
   pickThen(patch, nextStep, delay) {
     clearTimeout(this.timer);
     this.setState({ ...patch, still: true });
-    if (nextStep) this.timer = setTimeout(() => this.go(nextStep), delay || 420);
+    if (nextStep) this.timer = setTimeout(() => this.go(nextStep), delay || 560);
+  }
+  // Typing a name or city updates the drawing's title block in the 3D preview straight away.
+  live() {
+    const v = this.grab();
+    const p = { ...(window.__snmQuote || {}), name: v.name, loc: v.loc };
+    window.__snmQuote = p;
+    try { window.dispatchEvent(new CustomEvent('snm-quote', { detail: p })); } catch (e) {}
   }
   renderVals() {
     const s = this.state;
     const isCom = s.who === 'com';
-    const names = ['Your project', 'Timing and budget', 'Contact'];
+    const NAMES = ['Who', 'Project', 'Finish', 'Extras', 'Timing', 'Budget', 'Contact'];
     const needCom = [
-      { id: 'millwork', label: 'Millwork package', sub: 'Priced from your drawings' },
-      { id: 'reception', label: 'Reception or feature desk', sub: 'A one-off centrepiece' },
-      { id: 'feature', label: 'Feature wall', sub: 'Wood, resin or lit panels' },
-      { id: 'retail', label: 'Retail fixtures', sub: 'Displays, cash wraps, shelving' },
-      { id: 'fitout', label: 'Full interior fit-out', sub: 'Coordinated with your trades' },
-      { id: 'other', label: 'Something else', sub: 'Tell us on the last screen' }
+      { id: 'millwork', label: 'Millwork package', sub: 'Priced from your drawings', icon: 'M4 4h16v16H4zM4 9h16M9 9v11M15 9v11' },
+      { id: 'reception', label: 'Reception or feature desk', sub: 'A one-off centrepiece', icon: 'M3 11h18v9H3zM3 11l2-5h14l2 5' },
+      { id: 'feature', label: 'Feature wall', sub: 'Wood, resin or lit panels', icon: 'M6 3v18M10 3v18M14 3v18M18 3v18' },
+      { id: 'retail', label: 'Retail fixtures', sub: 'Displays, cash wraps, shelving', icon: 'M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6' },
+      { id: 'fitout', label: 'Full interior fit-out', sub: 'Coordinated with your trades', icon: 'M5 21V4l8-2v19M13 21h6V9l-6-2M8 8h2M8 12h2M8 16h2' },
+      { id: 'other', label: 'Something else', sub: 'Tell us on the last screen', icon: 'M5 12h.01M12 12h.01M19 12h.01' }
     ];
     const needRes = [
-      { id: 'kitchen', label: 'Kitchen', sub: 'Cabinets, island, counters' },
-      { id: 'vanity', label: 'Vanity or bath', sub: 'Made to your room' },
-      { id: 'closet', label: 'Closet', sub: 'Walk-in or reach-in' },
-      { id: 'builtin', label: 'Built-in or media wall', sub: 'Shelving, panelling, storage' },
-      { id: 'resin', label: 'Resin table or piece', sub: 'River tables and more' },
-      { id: 'other', label: 'Something else', sub: 'Tell us on the last screen' }
+      { id: 'kitchen', label: 'Kitchen', sub: 'Cabinets, island, counters', icon: 'M4 10h16v10H4zM4 14h16M8 6h8l1 4H7zM12 3v3' },
+      { id: 'vanity', label: 'Vanity or bath', sub: 'Made to your room', icon: 'M3 12h18M5 12v5a3 3 0 003 3h8a3 3 0 003-3v-5M12 12V6a2 2 0 012-2h1' },
+      { id: 'closet', label: 'Closet', sub: 'Walk-in or reach-in', icon: 'M12 6a2 2 0 100-4 2 2 0 000 4zM12 6v2.5L3 15h18l-9-6.5' },
+      { id: 'builtin', label: 'Built-in or media wall', sub: 'Shelving, panelling, storage', icon: 'M4 4h16v16H4zM4 10h16M10 10v10' },
+      { id: 'resin', label: 'Resin table or piece', sub: 'River tables and more', icon: 'M2 9h20M5 9v10M19 9v10M7 14c2-2 4 2 6 0s3 2 4 0' },
+      { id: 'other', label: 'Something else', sub: 'Tell us on the last screen', icon: 'M5 12h.01M12 12h.01M19 12h.01' }
     ];
+    // Extras per service. The ids must match the optional parts in q3d/models.js.
+    const EXTRAS = {
+      other: [['handles', 'Brass handles'], ['styling', 'Vase and books'], ['art', 'Wall art']],
+      kitchen: [['island', 'Island and stools'], ['hood', 'Range hood'], ['backsplash', 'Stone backsplash'], ['pendants', 'Pendant lights']],
+      vanity: [['sinks', 'Vessel sinks'], ['mirrors', 'Round mirrors'], ['styling', 'Styling']],
+      closet: [['drawers', 'Drawer bank'], ['rails', 'Hanging rails'], ['lighting', 'LED lighting'], ['styling', 'Folded stacks and shoes']],
+      builtin: [['tv', 'Wall TV'], ['lighting', 'Shelf lighting'], ['handles', 'Brass handles'], ['styling', 'Books and decor']],
+      resin: [['styling', 'Table styling'], ['pendants', 'Pendant lights'], ['bench', 'Matching bench']],
+      millwork: [['door', 'Feature door'], ['crown', 'Crown moulding'], ['sconces', 'Wall lights']],
+      reception: [['plate', 'Brass logo plate'], ['lighting', 'LED edge lighting'], ['ledge', 'Stone ledge']],
+      feature: [['lighting', 'LED lighting'], ['shelf', 'Floating shelf'], ['plate', 'Brass plate']],
+      retail: [['table', 'Display table'], ['products', 'Styled products'], ['lighting', 'Shelf lighting'], ['pendants', 'Pendant lights']],
+      fitout: [['partition', 'Glass partition'], ['bench', 'Seating bench'], ['pendants', 'Pendant lights']]
+    };
+    const FIN_STD = [['oak', 'Natural oak', '#d9b98a'], ['walnut', 'Walnut', '#6b4a33'], ['white', 'White', '#f2efe8'], ['sage', 'Sage', '#8aa08a'], ['navy', 'Navy', '#27384f'], ['black', 'Black', '#222428']];
+    const FIN_RES = [['ocean', 'Ocean', '#1fb5c0'], ['emerald', 'Emerald', '#1b9468'], ['sapphire', 'Sapphire', '#2457c5'], ['amber', 'Amber', '#e0911e'], ['smoke', 'Smoke', '#484c55']];
     const needList = isCom ? needCom : needRes;
     const needLabel = (needList.find((o) => o.id === s.need) || {}).label || '';
-    const opt = (list, key, kind) => list.map((o) => {
-      const label = typeof o === 'string' ? o : o.label;
-      const val = o.id || label;
+    const finList = s.need === 'resin' ? FIN_RES : FIN_STD;
+    const finLabel = (finList.find((f) => f[0] === s.finish) || [])[1] || '';
+    const exList = EXTRAS[s.need] || [];
+    const exLabels = exList.filter((e) => s.extras.includes(e[0])).map((e) => e[1]);
+    const cardOpt = (list, key) => list.map((o) => {
+      const on = s[key] === o.id;
+      return {
+        ...o, cls: 'qo' + (key === 'need' ? ' qo-v' : '') + (on ? ' on' : ''), pressed: on ? 'true' : 'false',
+        pick: () => {
+          const changed = o.id !== s[key];
+          const patch = { [key]: o.id };
+          if (key === 'who' && changed) Object.assign(patch, { need: '', finish: '', extras: [] });
+          if (key === 'need' && changed) Object.assign(patch, { finish: '', extras: [] });
+          // A beat after the tap, so the 3D visibly reacts before the next question slides in.
+          this.pickThen(patch, key === 'who' ? 2 : 3, key === 'need' ? 860 : 680);
+        }
+      };
+    });
+    // Single-answer pills: tap to choose and move on; tap a chosen one again to clear it.
+    const pillOpt = (list, key, next, cls) => list.map((o) => {
+      const label = typeof o === 'string' ? o : o[1];
+      const val = typeof o === 'string' ? o : o[0];
       const on = s[key] === val;
       return {
-        ...(typeof o === 'string' ? { label } : o),
-        cls: (kind === 'chip' ? 'q-chip' : 'tile') + (on ? ' on' : ''),
-        pressed: on ? 'true' : 'false',
-        pick: () => {
-          if (kind === 'chip') {
-            // Timing and budget are optional: tapping a chosen chip again clears it.
-            this.pickThen({ [key]: on ? '' : val }, 0);
-            return;
-          }
-          const patch = { [key]: val };
-          if (key === 'who' && val !== s.who) patch.need = '';
-          // Picking what they need moves on by itself, after a beat so the drawing visibly starts to take shape.
-          this.pickThen(patch, key === 'need' ? 2 : 0, 780);
-        }
+        label, style: typeof o === 'string' ? '' : 'background:' + o[2], cls: cls + (on ? ' on' : ''), pressed: on ? 'true' : 'false',
+        pick: () => (on ? this.pickThen({ [key]: '' }, 0) : this.pickThen({ [key]: val }, next, key === 'finish' ? 780 : 580))
+      };
+    });
+    const toggleOpt = exList.map((e) => {
+      const on = s.extras.includes(e[0]);
+      return {
+        label: e[1], cls: 'qx' + (on ? ' on' : ''), pressed: on ? 'true' : 'false',
+        pick: () => { clearTimeout(this.timer); this.setState({ extras: on ? s.extras.filter((x) => x !== e[0]) : [...s.extras, e[0]], still: true }); }
       };
     });
     const whoLabel = s.who === 'com' ? 'A business' : s.who === 'res' ? 'My home' : '';
     const picks = [
       whoLabel && { v: whoLabel, step: 1 },
-      needLabel && { v: needLabel, step: 1 },
-      s.when && { v: s.when, step: 2 },
-      s.budget && { v: s.budget, step: 2 }
+      needLabel && { v: needLabel, step: 2 },
+      finLabel && { v: finLabel, step: 3 },
+      exLabels.length && { v: exLabels.length === 1 ? exLabels[0] : exLabels.length + ' extras', step: 4 },
+      s.when && { v: s.when, step: 5 },
+      s.budget && { v: s.budget, step: 6 }
     ].filter(Boolean).filter((p) => p.step < s.step).map((p) => ({ v: p.v, aria: 'Change: ' + p.v, go: () => this.go(p.step) }));
     const err = s.err;
     const n = s.files.length;
+    const lv = this.grab();
     // What the 3D preview needs to know. q3d.js listens for 'snm-quote' and also reads window.__snmQuote when it loads late.
-    const payload = { who: s.who, need: s.need, step: s.step, sent: s.sent, label: needLabel };
+    const payload = { who: s.who, need: s.need, step: s.step, sent: s.sent, label: needLabel, finish: s.finish, finishLabel: finLabel, extras: s.extras, extraLabels: exLabels, when: s.when, budget: s.budget, name: lv.name, loc: lv.loc };
+    const QS = ['', 'Who is the project for', 'What do you need', 'Pick a finish', 'Add any extras', 'When do you need it', 'What budget range', 'How do we reach you'];
     return {
       showIntro: this._intro === undefined ? (this._intro = (() => { try { if (sessionStorage.getItem('snmIntro') === '1') return false; sessionStorage.setItem('snmIntro', '1'); } catch (e) { return false; } if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; setTimeout(() => { this._intro = false; }, 3200); return true; })()) : this._intro,
       skipIntro: () => { this._intro = false; this.setState({}); },
@@ -116,31 +158,39 @@ class Component extends DCLogic {
       menuOpenStr: s.menuOpen ? 'true' : 'false',
       toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
       sent: s.sent, editing: !s.sent,
-      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3,
+      flowCls: 'q-flow qs-' + s.step,
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6, s7: s.step === 7,
+      step: s.step,
       stepCls: s.still ? 'q-step' : 'q-step ' + (s.dir === 'back' ? 'q-in-back' : 'q-in') + (s.step % 2 ? '' : ' q-alt'),
-      stepNum: s.step, stepName: names[s.step - 1],
-      steps: ['Project', 'Timing', 'Contact'].map((name, i) => ({ n: i + 1 < s.step ? '✓' : String(i + 1), name, cls: 'q-st' + (i + 1 < s.step ? ' done' : i + 1 === s.step ? ' now' : '') })),
+      announce: 'Step ' + s.step + ' of 7: ' + QS[s.step],
+      steps: NAMES.map((name, i) => ({ cls: i + 1 < s.step ? 'done' : i + 1 === s.step ? 'now' : '' })),
       picks, hasPicks: picks.length > 0,
       isCom, v: s.v, err,
-      whoPicked: !!s.who,
-      whoOpts: opt([
+      whoOpts: cardOpt([
         { id: 'com', label: 'A business', sub: 'Contractor, designer, developer or owner.', icon: 'M5 22V6.5L13 3l8 3.5V22M3 22h20M9 9.5h2M15 9.5h2M9 13.5h2M15 13.5h2M11 22v-4h4v4' },
         { id: 'res', label: 'My home', sub: 'Kitchen, bath, closet, built-in or resin.', icon: 'M3 12.5L13 4l10 8.5M5.5 11v11h15V11M10.5 22v-6h5v6' }
       ], 'who'),
-      needOpts: opt(needList, 'need'),
-      whenOpts: opt(['Within 1 month', '1 to 3 months', '3 to 6 months', 'Just planning'], 'when', 'chip'),
-      budgetOpts: opt(['Not sure yet', '[Under $10,000]', '[$10,000 to $30,000]', '[$30,000 to $75,000]', '[Over $75,000]'], 'budget', 'chip'),
+      needOpts: cardOpt(needList, 'need'),
+      finishQ: s.need === 'resin' ? 'Pick a river colour' : 'Pick a finish',
+      finishHint: s.need === 'resin' ? 'The resin river is poured in this colour. Optional, and we can match a sample.' : 'Your piece takes this finish. Optional, and our team can adjust it with you.',
+      finishOpts: pillOpt(finList, 'finish', 4, 'qs'),
+      extraOpts: toggleOpt,
+      whenOpts: pillOpt(['Within 1 month', '1 to 3 months', '3 to 6 months', 'Just planning'], 'when', 6, 'qp'),
+      budgetOpts: pillOpt(['Not sure yet', '[Under $10,000]', '[$10,000 to $30,000]', '[$30,000 to $75,000]', '[Over $75,000]'], 'budget', 7, 'qp'),
+      live: () => this.live(),
       filesTitle: n ? n + (n === 1 ? ' file added' : ' files added') : 'Add drawings, photos or inspiration',
       filesSub: n ? s.files.slice(0, 3).join(', ') + (n > 3 ? ' and ' + (n - 3) + ' more' : '') : 'PDF, DWG, JPG or PNG, up to [25 MB] each. Tap to choose files.',
       pickFiles: (e) => this.setState({ v: this.grab(), still: true, files: Array.from(e.target.files || []).map((f) => f.name) }),
       nameCls: 'field' + (err.name ? ' bad' : ''), emailCls: 'field' + (err.email ? ' bad' : ''),
       nameInvalid: err.name ? 'true' : 'false', emailInvalid: err.email ? 'true' : 'false',
-      canBack: s.step > 1, noBack: s.step === 1,
-      showNext: (s.step === 1 && !!s.need) || s.step === 2,
-      nextLabel: s.step === 2 && !s.when && !s.budget ? 'Skip for now' : 'Continue',
-      isLast: s.step === 3,
-      back: () => this.go(Math.max(1, s.step - 1)),
-      next: () => this.go(Math.min(3, s.step + 1)),
+      canBack: s.step > 1,
+      showSkip: s.step === 3 || s.step === 5 || s.step === 6,
+      showNext: s.step === 4,
+      nextLabel: s.step === 4 && !s.extras.length ? 'Skip extras' : 'Continue',
+      isLast: s.step === 7,
+      back: () => this.go(s.step - 1),
+      skip: () => this.go(s.step + 1),
+      next: () => this.go(s.step + 1),
       submit: (e) => {
         e.preventDefault();
         const v = this.grab();
@@ -158,16 +208,16 @@ class Component extends DCLogic {
         const done = () => { this.setState({ sending: false, sent: true }); this.toForm(); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }); };
         if (!FORM_ENDPOINT) { this.setState({ v, err: e2, sendError: '' }); done(); return; }
         this.setState({ v, err: e2, sending: true, sendError: '', still: true });
-        // Same keys as before so a form service can take it as it is (pref is no longer asked, so it is sent empty).
+        // Same keys as before so a form service can take it as it is (pref is no longer asked, so it is sent empty). finish and extras are new.
         fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ who: s.who, need: needLabel, when: s.when, budget: s.budget, pref: '', files: s.files, ...v }) })
+          body: JSON.stringify({ who: s.who, need: needLabel, finish: finLabel, extras: exLabels, when: s.when, budget: s.budget, pref: '', files: s.files, ...v }) })
           .then((r) => { if (!r.ok) throw new Error('send failed'); done(); })
           .catch(() => this.setState({ sending: false, still: true, sendError: 'We couldn’t send your request just now. Please try again, or call us at (647) 832-6095.' }));
       },
       thanksName: s.v.name ? ', ' + s.v.name.split(' ')[0] : '',
       sentTo: s.v.email || 'your inbox',
       recap: [
-        { k: 'For', v: whoLabel }, { k: 'Project', v: needLabel }, { k: 'Timing', v: s.when }, { k: 'Budget', v: s.budget }
+        { k: 'For', v: whoLabel }, { k: 'Project', v: needLabel }, { k: 'Finish', v: finLabel }, { k: 'Extras', v: exLabels.join(', ') }, { k: 'Timing', v: s.when }, { k: 'Budget', v: s.budget }
       ].filter((r) => r.v)
     };
   }
@@ -258,82 +308,116 @@ class Component extends DCLogic {
         </sc-if>
 
         <sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
-          <div style="display: flex; flex-direction: column; gap: 30px">
-            <div class="q-head" style="display: flex; flex-direction: column; gap: 12px">
+          <div class="{{ flowCls }}">
+            <div class="q-head">
               <span class="meta q-eyebrow">Request a Quote</span>
               <h1 class="d1">Tell us about your <span class="sf">project.</span></h1>
-              <p class="lede" style="color: var(--ink-2)">Three short screens, about a minute. Watch your piece take shape as you answer.</p>
+              <p class="lede" style="color: var(--ink-2)">A few quick taps, one question at a time. Watch your piece take shape as you answer.</p>
             </div>
 
             <div class="q-prog" role="group" aria-label="Progress">
-              <div class="q-prog-top"><span class="meta num">Step {{ stepNum }} of 3</span><span class="q-prog-name">{{ stepName }}</span></div>
-              <ol class="q-steps" aria-hidden="true">
-                <sc-for list="{{ steps }}" as="t" hint-placeholder-count="3"><li class="{{ t.cls }}"><span class="q-dot">{{ t.n }}</span><span class="q-sn">{{ t.name }}</span></li></sc-for>
+              <div class="q-prog-top">
+                <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" class="q-back" onClick="{{ back }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg><span>Back</span></button></sc-if>
+                <span class="q-prog-n">Step {{ step }} of 7</span>
+              </div>
+              <ol class="q-bar" aria-hidden="true">
+                <sc-for list="{{ steps }}" as="t" hint-placeholder-count="7"><li class="{{ t.cls }}"></li></sc-for>
               </ol>
               <sc-if value="{{ hasPicks }}" hint-placeholder-val="{{ false }}">
                 <div class="q-picks" aria-label="Your answers so far">
-                  <sc-for list="{{ picks }}" as="k" hint-placeholder-count="2"><button type="button" class="q-pick" onClick="{{ k.go }}" aria-label="{{ k.aria }}">{{ k.v }}</button></sc-for>
+                  <sc-for list="{{ picks }}" as="k" hint-placeholder-count="2"><button type="button" class="q-pick" onClick="{{ k.go }}" aria-label="{{ k.aria }}"><span>{{ k.v }}</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10l.6-2.6L8.4 1.6a1.2 1.2 0 011.7 0l.3.3a1.2 1.2 0 010 1.7L4.6 9.4z"/></svg></button></sc-for>
                 </div>
               </sc-if>
             </div>
+            <p class="q-sr" aria-live="polite">{{ announce }}</p>
 
-            <form onSubmit="{{ submit }}" novalidate style="display: flex; flex-direction: column; gap: 28px">
+            <form onSubmit="{{ submit }}" novalidate class="q-form">
 
               <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
                 <fieldset class="{{ stepCls }}">
-                  <legend class="d3">Who is the project for?</legend>
-                  <div class="q-who">
+                  <legend class="q-leg">Who is the project for?</legend>
+                  <div class="q-opts q-opts-1">
                     <sc-for list="{{ whoOpts }}" as="o" hint-placeholder-count="2">
                       <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">
-                        <span class="q-wi" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{ o.icon }}"/></svg></span>
-                        <span class="tile-body"><span class="d5">{{ o.label }}</span><span class="p" style="font-size: 13.5px">{{ o.sub }}</span></span>
-                        <span class="mark"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
+                        <span class="qo-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ o.icon }}"/></svg></span>
+                        <span class="qo-t"><b>{{ o.label }}</b><span>{{ o.sub }}</span></span>
+                        <span class="qo-ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
                       </button>
                     </sc-for>
                   </div>
-                  <sc-if value="{{ whoPicked }}" hint-placeholder-val="{{ false }}">
-                    <div class="q-need q-rise">
-                      <span class="d3 q-need-t">What do you need?</span>
-                      <div class="q-grid q-needs">
-                        <sc-for list="{{ needOpts }}" as="o" hint-placeholder-count="6">
-                          <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">
-                            <span class="tile-body"><span class="d5">{{ o.label }}</span><span class="p" style="font-size: 13.5px">{{ o.sub }}</span></span>
-                            <span class="mark"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
-                          </button>
-                        </sc-for>
-                      </div>
-                    </div>
-                  </sc-if>
                 </fieldset>
               </sc-if>
 
               <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
                 <fieldset class="{{ stepCls }}">
-                  <legend class="d3">Timing and budget <span class="q-opt">Both optional</span></legend>
-                  <div class="q-group">
-                    <span class="meta q-label" id="q-when-l">When do you need it?</span>
-                    <div class="q-chips" role="group" aria-labelledby="q-when-l">
-                      <sc-for list="{{ whenOpts }}" as="o" hint-placeholder-count="4"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
-                    </div>
-                  </div>
-                  <div class="q-group">
-                    <span class="meta q-label" id="q-budget-l">Budget range</span>
-                    <div class="q-chips" role="group" aria-labelledby="q-budget-l">
-                      <sc-for list="{{ budgetOpts }}" as="o" hint-placeholder-count="5"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
-                    </div>
-                    <span class="hint">A range helps us suggest the right materials. It doesn't lock you in. Not sure? Skip ahead.</span>
+                  <legend class="q-leg">What do you need?</legend>
+                  <div class="q-opts q-opts-2">
+                    <sc-for list="{{ needOpts }}" as="o" hint-placeholder-count="6">
+                      <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">
+                        <span class="qo-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ o.icon }}"/></svg></span>
+                        <span class="qo-t"><b>{{ o.label }}</b><span>{{ o.sub }}</span></span>
+                        <span class="qo-ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
+                      </button>
+                    </sc-for>
                   </div>
                 </fieldset>
               </sc-if>
 
               <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
                 <fieldset class="{{ stepCls }}">
-                  <legend class="d3">How do we reach you?</legend>
+                  <legend class="q-leg">{{ finishQ }}</legend>
+                  <p class="q-hint">{{ finishHint }}</p>
+                  <div class="q-sw">
+                    <sc-for list="{{ finishOpts }}" as="o" hint-placeholder-count="6">
+                      <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">
+                        <span class="qs-dot" style="{{ o.style }}"></span>
+                        <span class="qs-l">{{ o.label }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </fieldset>
+              </sc-if>
+
+              <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+                <fieldset class="{{ stepCls }}">
+                  <legend class="q-leg">Add any extras?</legend>
+                  <p class="q-hint">Tap to add. Each one appears on your piece above. All optional.</p>
+                  <div class="q-ex">
+                    <sc-for list="{{ extraOpts }}" as="o" hint-placeholder-count="4">
+                      <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}"><span class="qx-i" aria-hidden="true"></span><span>{{ o.label }}</span></button>
+                    </sc-for>
+                  </div>
+                </fieldset>
+              </sc-if>
+
+              <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+                <fieldset class="{{ stepCls }}">
+                  <legend class="q-leg">When do you need it?</legend>
+                  <p class="q-hint">Optional. It helps us plan the workshop.</p>
+                  <div class="q-pl">
+                    <sc-for list="{{ whenOpts }}" as="o" hint-placeholder-count="4"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}"><span>{{ o.label }}</span><span class="qp-ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span></button></sc-for>
+                  </div>
+                </fieldset>
+              </sc-if>
+
+              <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+                <fieldset class="{{ stepCls }}">
+                  <legend class="q-leg">What budget range?</legend>
+                  <p class="q-hint">Optional. A range helps us suggest the right materials. It doesn't lock you in.</p>
+                  <div class="q-pl">
+                    <sc-for list="{{ budgetOpts }}" as="o" hint-placeholder-count="5"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}"><span>{{ o.label }}</span><span class="qp-ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span></button></sc-for>
+                  </div>
+                </fieldset>
+              </sc-if>
+
+              <sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+                <fieldset class="{{ stepCls }}">
+                  <legend class="q-leg">How do we reach you?</legend>
                   <div class="q-fields">
-                    <div class="{{ nameCls }}"><label for="q-name">Full name</label><input id="q-name" type="text" autocomplete="name" value="{{ v.name }}" aria-invalid="{{ nameInvalid }}" aria-describedby="q-name-e"><span class="q-err" id="q-name-e" role="alert">{{ err.name }}</span></div>
+                    <div class="{{ nameCls }}"><label for="q-name">Full name</label><input id="q-name" type="text" autocomplete="name" value="{{ v.name }}" onInput="{{ live }}" aria-invalid="{{ nameInvalid }}" aria-describedby="q-name-e"><span class="q-err" id="q-name-e" role="alert">{{ err.name }}</span></div>
                     <div class="{{ emailCls }}"><label for="q-email">Email</label><input id="q-email" type="email" autocomplete="email" value="{{ v.email }}" aria-invalid="{{ emailInvalid }}" aria-describedby="q-email-e"><span class="q-err" id="q-email-e" role="alert">{{ err.email }}</span></div>
                     <div class="field"><label for="q-phone">Phone <span class="q-opt">Optional</span></label><input id="q-phone" type="tel" autocomplete="tel" value="{{ v.phone }}"></div>
-                    <div class="field"><label for="q-loc">City <span class="q-opt">Optional</span></label><input id="q-loc" type="text" autocomplete="address-level2" placeholder="City or postal code" value="{{ v.loc }}"></div>
+                    <div class="field"><label for="q-loc">City <span class="q-opt">Optional</span></label><input id="q-loc" type="text" autocomplete="address-level2" placeholder="City or postal code" value="{{ v.loc }}" onInput="{{ live }}"></div>
                     <sc-if value="{{ isCom }}" hint-placeholder-val="{{ true }}"><div class="field q-wide"><label for="q-co">Company <span class="q-opt">Optional</span></label><input id="q-co" type="text" autocomplete="organization" value="{{ v.co }}"></div></sc-if>
                   </div>
                   <details class="q-more">
@@ -352,8 +436,7 @@ class Component extends DCLogic {
 
               <sc-if value="{{ hasSendError }}" hint-placeholder-val="{{ false }}"><p class="q-send-err" role="alert">{{ sendError }}</p></sc-if>
               <div class="q-nav">
-                <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" class="q-back" onClick="{{ back }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg><span>Back</span></button></sc-if>
-                <sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><span class="p" style="font-size: 14px">Takes about a minute.</span></sc-if>
+                <sc-if value="{{ showSkip }}" hint-placeholder-val="{{ false }}"><button type="button" class="q-skip" onClick="{{ skip }}">Skip this question</button></sc-if>
                 <sc-if value="{{ showNext }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn q-next" onClick="{{ next }}"><span>{{ nextLabel }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></sc-if>
                 <sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}"><button type="submit" class="btn q-next" disabled="{{ sending }}"><span>{{ sendLabel }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></sc-if>
               </div>

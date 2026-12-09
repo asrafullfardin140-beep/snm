@@ -82,14 +82,19 @@ export function stoneCanvases(seed = 8, tone = [219, 216, 211]) {
     return [tone[0] + k, tone[1] + k, tone[2] + k, 0.5 + (sp - 0.5) * 0.2];
   });
 }
-export function resinCanvases(seed = 6) {
+export const RESIN_PAL = {
+  ocean: { a: [4, 58, 78], b: [22, 158, 168], e: 0x0a5a62 }, emerald: { a: [6, 60, 40], b: [30, 160, 100], e: 0x0a5a38 },
+  sapphire: { a: [10, 30, 90], b: [40, 100, 200], e: 0x0a2a6a }, amber: { a: [100, 40, 4], b: [232, 152, 34], e: 0x7a3a0a }, smoke: { a: [16, 18, 22], b: [92, 100, 112], e: 0x1a1e24 }
+};
+export function resinCanvases(seed = 6, pal = RESIN_PAL.ocean) {
+  const [r0, g0, b0] = pal.a, [r1, g1, b1] = pal.b;
   return paint(512, 256, (u, v) => {
     const w = fbm(u, v, 2, 2, 4, seed), f = fbm(u, v, 3, 2, 3, seed + 4);
     const a = v * 2 + u + (w - 0.5) * 2.6;
     const sw = 0.5 + 0.5 * Math.sin(a * Math.PI * 2);
     const k = cl(sw * 0.55 + f * 0.5);
     const hi = Math.pow(1 - Math.abs(Math.sin(a * Math.PI * 2 + f * 5)), 12) * 0.55;
-    const R = mix(4, 22, k) + hi * 150, G = mix(58, 158, k) + hi * 150, B = mix(78, 168, k) + hi * 130;
+    const R = mix(r0, r1, k) + hi * 150, G = mix(g0, g1, k) + hi * 150, B = mix(b0, b1, k) + hi * 130;
     return [R, G, B, 0.5];
   });
 }

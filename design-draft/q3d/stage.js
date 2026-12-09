@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { build, KEY } from './models.js';
-import { getMat, SH, setAniso, isFinishable } from './mats.js';
+import { getMat, SH, setAniso, isFinishable, PAINT } from './mats.js';
 import * as T from './tex.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -26,7 +26,7 @@ export function createStage(slot) {
   const root = document.createElement('div');
   root.className = 'q3d'; root.setAttribute('role', 'img'); root.setAttribute('aria-label', 'Live 3D preview of your project');
   root.innerHTML = '<div class="q3d-bg q3d-bp"></div><div class="q3d-bg q3d-studio"></div><div class="q3d-bg q3d-warm"></div><canvas class="q3d-c" aria-hidden="true"></canvas>' +
-    '<div class="q3d-hud"><div class="q3d-top"><span class="q3d-step"><i>1</i><b>Concept</b></span><span class="q3d-tb"></span></div>' +
+    '<div class="q3d-frame" aria-hidden="true"></div><div class="q3d-hud"><div class="q3d-top"><span class="q3d-step"><i>1</i><b>Concept</b></span><span class="q3d-tb" aria-hidden="true"></span></div>' +
     '<div class="q3d-bot"><div class="q3d-txt"><b class="q3d-name">Your project</b><span class="q3d-cap"></span><span class="q3d-ill">Illustrative model. Yours is drawn to your measurements.</span></div>' +
     '<ol class="q3d-rail">' + STAGES.map((n) => '<li>' + n + '</li>').join('') + '</ol></div></div>';
   root.__keep = true;
@@ -71,7 +71,7 @@ export function createStage(slot) {
       mesh.position.set(p.x, p.y, p.z); mesh.rotation.set(p.rx, p.ry, p.rz);
       mesh.castShadow = !NOSHADOW.includes(p.m); mesh.receiveShadow = true; mesh.visible = false; mesh.matrixAutoUpdate = true;
       p.mesh = mesh; solids.add(mesh);
-      if (p.kind === 'decor') return;
+      if (p.kind === 'decor' || p.opt) return;
       M.compose(V.set(p.x, p.y, p.z), Q.setFromEuler(E.set(p.rx, p.ry, p.rz)), one);
       const boxEdges = (a) => { const [x0, y0, z0, x1, y1, z1] = a, P = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], out = []; [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([i, j]) => out.push(...P[i], ...P[j])); const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(out, 3)); return g2; };
       const ud = p.g.userData, add = (g2) => { g2.applyMatrix4(M); lines.push(g2.attributes.position.array); };
@@ -109,7 +109,7 @@ export function createStage(slot) {
       const at = new THREE.CanvasTexture(T.artCanvas()); at.colorSpace = THREE.SRGBColorSpace;
       const frame = new THREE.Mesh(new THREE.BoxGeometry(r.art.w + 0.07, r.art.h + 0.07, 0.035), getMat('walnut').clone()); frame.position.set(r.art.x, r.art.y, r.wallZ + 0.02);
       const pic = new THREE.Mesh(new THREE.PlaneGeometry(r.art.w, r.art.h), new THREE.MeshStandardMaterial({ map: at, roughness: 0.8 })); pic.position.set(r.art.x, r.art.y, r.wallZ + 0.0385);
-      frame.castShadow = true; extras.push(frame, pic); roomG.add(frame, pic);
+      frame.castShadow = true; frame.userData.opt = pic.userData.opt = r.art.opt || ''; extras.push(frame, pic); roomG.add(frame, pic);
     }
     const lamps = [];
     (r.pend || []).forEach((pd) => {
@@ -118,17 +118,20 @@ export function createStage(slot) {
       if (pd.dome) { const dome = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), getMat('brass').clone()); dome.material.side = THREE.DoubleSide; dome.castShadow = true; lg.add(dome); const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), getMat('led')); bulb.position.y = 0.02; lg.add(bulb); }
       else { const globe = new THREE.Mesh(new THREE.SphereGeometry(0.13, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xfff4e0, emissive: 0xffd9a0, emissiveIntensity: 0.9, roughness: 0.3 })); globe.position.y = -0.05; lg.add(globe); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 14), getMat('brass')); cap.position.y = 0.1; lg.add(cap); }
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, opacity: 0 })); glow.scale.set(0.62, 0.62, 1); glow.position.y = pd.dome ? -0.08 : -0.05; lg.add(glow);
-      lg.userData.glow = glow; lg.userData.y = pd.y; roomG.add(lg); lamps.push(lg);
+      lg.userData.glow = glow; lg.userData.y = pd.y; lg.userData.opt = pd.opt || ''; roomG.add(lg); lamps.push(lg);
     });
     const pour = def.parts.find((p) => p.kind === 'resin'); let pr = null;
     if (pour) { const ax = pour.pourAxis, bb = pour.g.boundingBox; pr = { ax: new THREE.Vector3(...ax), lo: bb.min.x * ax[0] + bb.min.y * ax[1] + bb.min.z * ax[2] - 0.03, hi: bb.max.x * ax[0] + bb.max.y * ax[1] + bb.max.z * ax[2] + 0.05 }; }
-    return { key: keyName, def, group: g, solids, wire, roomG, edgeMat, ghostMat, dimMat, sprites, fades, extras, lamps, pr, vis: 0, visT: 1, gone: false };
+    const optIds = new Set(); def.parts.forEach((p) => p.opt && optIds.add(p.opt)); (r.pend || []).forEach((pd) => pd.opt && optIds.add(pd.opt)); if (r.art && r.art.opt) optIds.add(r.art.opt);
+    return { key: keyName, def, group: g, solids, wire, roomG, edgeMat, ghostMat, dimMat, sprites, fades, extras, lamps, pr, pourPart: pour || null, finParts: def.parts.filter((p) => p.fin), optIds: [...optIds], optT: {}, vis: 0, visT: 1, gone: false };
   }
 
   // ----- state -----
   let cur = null, outgoing = [], S = 0, TS = 0, label = 'Your project', modelKey = 'credenza';
+  let info = {}, extrasOn = [], finishId = '', appliedFinish = '', pulse = 0, fitB = new THREE.Box3(), fitReady = false;
+  const FIN_MAT = { oak: 'oak', walnut: 'walnut', white: PAINT.white, sage: PAINT.sage, navy: PAINT.navy, black: PAINT.black };
   let dragAz = 0, dragging = false, lastDrag = 0, swayT = 0, running = true, last = performance.now(), dirty = true;
-  let W = 10, H = 10, hudTop = 40, hudBot = 90, frames = 0, acc = 0, shown = { idx: -1, label: '' };
+  let W = 10, H = 10, hudTop = 40, tbH = 0, hudBot = 90, frames = 0, acc = 0, shown = { idx: -1, label: '' };
 
   function attach(m) { scene.add(m.group); }
   function setModel(k) {
@@ -136,16 +139,34 @@ export function createStage(slot) {
     let m; try { m = make(k); } catch (e) { console.warn('q3d model', k, e); return; }
     if (cur) { cur.visT = 0; outgoing.push(cur); if (S > 1.05) { S = 1.0; } }
     cur = m; attach(m); m.vis = cur === m && outgoing.length ? 0 : 1; if (!outgoing.length) m.vis = 1;
+    fitReady = false; appliedFinish = ''; applyFinish(m);
+    if (k === 'resin') ['resin:emerald', 'resin:sapphire', 'resin:amber', 'resin:smoke'].forEach((id, i) => setTimeout(() => { try { getMat(id); } catch (e) {} }, 400 + i * 350));
     const sz = m.def.size, c = m.def.center;
     key.position.set(c.x + 2.6 + sz.x * 0.2, 4.6 + sz.y * 0.4, c.z + 3.6 + sz.z * 0.3); key.target.position.set(c.x, c.y * 0.6, c.z);
     const R = Math.max(sz.x, sz.y, sz.z) * 0.9 + 1.4, sc = key.shadow.camera; sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = 0.5; sc.far = 24; sc.updateProjectionMatrix(); key.shadow.needsUpdate = true;
     ao.scale.set(sz.x * 1.25, 1, sz.z * 1.35 + 0.3); ao.position.set(c.x, 0.003, c.z); aoMat.opacity = 0;
     dirty = true;
   }
-  function targetFor(p) { return p.sent ? 4 : p.step === 3 ? 3 : p.step === 2 ? 2 : p.need ? 1 : p.who ? 0.35 : 0; }
+  // The story position (0 concept ... 4 installed) follows the question being answered.
+  function targetFor(p) {
+    if (p.sent) return 4;
+    const st = p.step || 1;
+    if (st >= 7) return 3.85; if (st === 6) return 3.65; if (st === 5) return 3.4; if (st === 4) return 3;
+    if (st === 3) return p.finish ? 3 : 2;
+    return p.need ? 1 : p.who ? 0.35 : 0;
+  }
+  function applyFinish(m) {
+    if (!m || m.fin === finishId) return;
+    m.fin = finishId;
+    m.finParts.forEach((p) => { p.mesh.material = getMat(finishId && FIN_MAT[finishId] ? FIN_MAT[finishId] : p.m); });
+    if (m.pourPart) m.pourPart.mesh.material = getMat(finishId && /^(ocean|emerald|sapphire|amber|smoke)$/.test(finishId) ? 'resin:' + finishId : m.pourPart.m);
+  }
   function set(p) {
     if (!p) return;
-    label = p.label || 'Your project';
+    label = p.label || (p.who === 'res' ? 'Your home project' : p.who === 'com' ? 'Your business project' : 'Your project');
+    info = { who: p.who || '', need: p.label || '', finish: p.finishLabel || '', extras: p.extraLabels || [], when: p.when || '', budget: (p.budget || '').replace(/[\[\]]/g, ''), name: p.name || '', loc: p.loc || '' };
+    extrasOn = Array.isArray(p.extras) ? p.extras : [];
+    if ((p.finish || '') !== finishId) { finishId = p.finish || ''; pulse = 1; }
     setModel(p.need ? KEY[p.need] || 'credenza' : 'credenza');
     TS = targetFor(p);
     if (reduce) S = TS;
@@ -167,13 +188,22 @@ export function createStage(slot) {
     }
     return { D, dir: dirV.clone(), c: new THREE.Vector3(cx, cy, cz) };
   }
-  function placeCamera(t) {
+  const tbx = new THREE.Box3();
+  function fitTarget(m) {
+    tbx.copy(m.def.box);
+    m.def.parts.forEach((p) => { if (p.opt && p.kind !== 'decor' && (m.optT[p.opt] || 0) > 0.02) tbx.union(p.bb); });
+    const ar = m.def.room.art; if (ar && ar.opt && (m.optT[ar.opt] || 0) > 0.02) { tbx.expandByPoint(tmp.set(ar.x - ar.w / 2 - 0.05, ar.y - ar.h / 2, 0)); tbx.expandByPoint(tmp.set(ar.x + ar.w / 2 + 0.05, ar.y + ar.h / 2 + 0.05, tbx.max.z)); }
+    return tbx;
+  }
+  function placeCamera(t, dt) {
     if (!cur) return;
     const k4 = ss(3.2, 4, S), c0 = camAt(S); c0.el += (cur.def.cam.el || 0) * ss(0.5, 1, S); const sway = reduce ? 0 : Math.sin(t * 0.00032) * 2.4 + Math.sin(t * 0.00071 + 1) * 0.8;
-    fb.copy(cur.def.box); const zs = cur.wire.scale.z; fb.min.z *= zs; fb.max.z *= zs; fb.expandByVector(tmp.set(0.3 * k4, 0.15 * k4, 0.25 * k4)); fb.min.y = Math.min(fb.min.y, 0);
+    const tb2 = fitTarget(cur);
+    if (!fitReady) { fitB.copy(tb2); fitReady = true; } else { const k = 1 - Math.exp(-(dt || 0.016) * 3.2); fitB.min.lerp(tb2.min, k); fitB.max.lerp(tb2.max, k); }
+    fb.copy(fitB); const zs = cur.wire.scale.z; fb.min.z *= zs; fb.max.z *= zs; fb.expandByVector(tmp.set(0.3 * k4, 0.15 * k4, 0.25 * k4)); fb.min.y = Math.min(fb.min.y, 0);
     const kd = 1 - ss(0.8, 1.3, S); fb.min.y -= 0.42 * kd; fb.min.x -= 0.8 * kd;
     // keep the piece clear of the title strip (top) and the caption and progress bar (bottom)
-    const padT = hudTop * 0.55, padB = hudBot * 0.8, vFrac = clamp((H - padT - padB) / H, 0.42, 1);
+    const strip = H < 140, padT = strip ? 6 : Math.max(hudTop * 0.55, tbH + 8), padB = strip ? 12 : hudBot * 0.8, vFrac = clamp((H - padT - padB) / H, strip ? 0.62 : 0.42, 1);
     const f = fitDist(fb, c0.az + sway + dragAz, c0.el, W / H, vFrac);
     const dist = f.D;
     camera.position.copy(f.c).addScaledVector(f.dir, dist); camera.lookAt(f.c);
@@ -191,12 +221,23 @@ export function createStage(slot) {
     m.solids.scale.setScalar(sv); m.roomG.scale.setScalar(1);
     const room = ss(3.35, 3.95, S) * v;
     m.fades.forEach((f) => { f.opacity = room; });
-    m.roomG.visible = room > 0.002 || m.extras.length > 0;
-    m.extras.forEach((o) => { const t2 = ss(3.5, 3.95, S) * v; o.visible = t2 > 0.01; o.scale.setScalar(Math.max(0.001, backOut(t2))); });
+    m.roomG.visible = true;
+    m.extras.forEach((o) => { const oid = o.userData.opt; const t2 = oid ? clamp((m.optT[oid] || 0) * ss(1.9, 2.3, S) * v) : ss(3.5, 3.95, S) * v; o.visible = t2 > 0.01; o.scale.setScalar(Math.max(0.001, backOut(t2))); });
     m.roomG.children.forEach((c) => { if (c.isMesh && m.fades.includes(c.material)) c.visible = room > 0.002; });
-    m.lamps.forEach((lg, i) => { const t2 = clamp((S - 3.45 - i * 0.07) / 0.5) * v, e = easeOut(t2); lg.visible = t2 > 0.001; lg.position.y = lg.userData.y + (1 - e) * 1.4; lg.userData.glow.material.opacity = 0.5 * ss(3.7, 4, S) * v; });
+    m.lamps.forEach((lg, i) => {
+      const oid = lg.userData.opt;
+      if (oid) { const a = clamp((m.optT[oid] || 0) * ss(1.9, 2.3, S) * v), e = easeOut(a); lg.visible = a > 0.001; lg.position.y = lg.userData.y + (1 - e) * 1.6; lg.userData.glow.material.opacity = 0.5 * e * (0.45 + 0.55 * ss(3.5, 4, S)); return; }
+      const t2 = clamp((S - 3.45 - i * 0.07) / 0.5) * v, e = easeOut(t2); lg.visible = t2 > 0.001; lg.position.y = lg.userData.y + (1 - e) * 1.4; lg.userData.glow.material.opacity = 0.5 * ss(3.7, 4, S) * v;
+    });
     m.def.parts.forEach((p) => {
       const o = p.mesh;
+      if (p.opt) {
+        const a = clamp((m.optT[p.opt] || 0) * ss(1.9, 2.3, S) * v), e = easeOut(a);
+        if (!p.cen) { p.cen = p.bb.getCenter(new THREE.Vector3()); p.cen.x -= p.x; p.cen.y -= p.y; p.cen.z -= p.z; }
+        const sc = Math.max(0.001, backOut(a)), k = 1 - sc;
+        o.visible = a > 0.001; o.position.set(p.x + p.cen.x * k, p.y + p.cen.y * k + (1 - e) * 0.2, p.z + p.cen.z * k); o.rotation.set(p.rx, p.ry, p.rz); o.scale.setScalar(sc);
+        return;
+      }
       if (!p.late) {
         const a = 1.0 + 0.55 * p.o, t = clamp((S - a) / 0.45), e = easeOut(t);
         o.visible = t > 0.001;
@@ -212,20 +253,39 @@ export function createStage(slot) {
     });
   }
   function applyGlobal() {
-    SH.uFinish.value = ss(2.0, 3.0, S);
-    if (cur && cur.pr) { SH.uPourAxis.value.copy(cur.pr.ax); SH.uPour.value = lerp(cur.pr.lo, cur.pr.hi, ss(2.45, 3.3, S)); getMat('resin').emissiveIntensity = 0.4 + 0.7 * ss(3.0, 4, S); }
+    SH.uFinish.value = ss(2.0, 3.0, S) * (1 - 0.85 * Math.sin(Math.min(1, pulse) * Math.PI * 0.5) * (pulse > 0 ? 1 : 0));
+    if (cur && cur.pr) { SH.uPourAxis.value.copy(cur.pr.ax); SH.uPour.value = lerp(cur.pr.lo, cur.pr.hi, ss(2.45, 3.3, S)); if (cur.pourPart) cur.pourPart.mesh.material.emissiveIntensity = 0.4 + 0.7 * ss(3.0, 4, S); }
     aoMat.opacity = ss(1.0, 1.7, S) * (1 - ss(3.4, 3.9, S) * 0.4); ground.material.opacity = 0.3 * ss(1.0, 1.7, S);
     root.style.setProperty('--bp', (1 - ss(0.95, 1.9, S)).toFixed(3)); root.style.setProperty('--st', ss(0.9, 1.8, S).toFixed(3)); root.style.setProperty('--wm', ss(3.3, 3.95, S).toFixed(3));
     if ((S > 3.55) !== root.hasAttribute('data-warm')) S > 3.55 ? root.setAttribute('data-warm', '') : root.removeAttribute('data-warm');
   }
+  // The drawing's title block: every answer is written into it as a new line.
+  const esc = (t, n) => { t = String(t || '').trim(); return t.length > n ? t.slice(0, n - 1) + '\u2026' : t; };
+  let tbKey = '', tbSeen = new Set();
+  function titleBlock() {
+    const rows = [['sheet', 'SNM \u00b7 DWG 01']];
+    const whoT = info.who === 'res' ? 'Residential' : info.who === 'com' ? 'Commercial' : '';
+    if (whoT || info.need) rows.push(['type', [whoT, esc(info.need, 24)].filter(Boolean).join(' \u00b7 ')]);
+    const ex = info.extras.length, fin = info.finish ? esc(info.finish, 14) : '';
+    if (fin || ex) rows.push(['fin', [fin && 'Finish ' + fin, ex && (ex === 1 ? '1 extra' : ex + ' extras')].filter(Boolean).join(' \u00b7 ')]);
+    if (info.when) rows.push(['when', 'Needed \u00b7 ' + esc(info.when, 18)]);
+    if (info.budget) rows.push(['bud', /not sure/i.test(info.budget) ? 'Budget \u00b7 to discuss' : 'Budget \u00b7 ' + esc(info.budget, 22)]);
+    const nm = info.name.split(/\s+/).filter(Boolean), who = nm.length > 1 ? nm[0] + ' ' + nm[nm.length - 1][0] + '.' : nm[0] || '', loc = esc(info.loc, 16);
+    if (who || loc) rows.push(['for', ['For', [who, loc].filter(Boolean).join(' \u00b7 ')].join(' ')]);
+    const key = rows.map((r) => r[0] + ':' + r[1]).join('|');
+    if (key === tbKey) return; tbKey = key;
+    el.tb.textContent = '';
+    rows.forEach(([id, txt]) => { const sp = document.createElement('span'); sp.textContent = txt.toUpperCase(); const sig = id + ':' + txt; if (!tbSeen.has(sig) && id !== 'sheet') sp.className = 'new'; tbSeen.add(sig); el.tb.appendChild(sp); });
+    hudTop = el.top.getBoundingClientRect().height + 18; tbH = el.tb.getBoundingClientRect().height;
+  }
   function hud() {
     const idx = S < 0.5 ? 0 : S < 1.5 ? 1 : S < 2.5 ? 2 : S < 3.5 ? 3 : 4;
     el.rail.forEach((li, k) => { li.style.setProperty('--f', clamp(S - k + 1).toFixed(2)); li.className = k === idx ? 'on' : k < idx ? 'done' : ''; });
+    titleBlock();
     const lbl = label + '|' + idx;
     if (shown.label !== lbl) {
       shown.label = lbl; el.stepN.textContent = String(idx + 1); el.stepT.textContent = STAGES[idx];
       el.name.textContent = label; el.cap.textContent = idx === 3 && modelKey === 'resin' ? 'The resin is poured, cured and polished to a glass finish.' : CAPS[idx];
-      el.tb.innerHTML = 'SNM &middot; DWG 01<br>' + label.toUpperCase() + ' &middot; SCALE 1:20';
       root.setAttribute('aria-label', 'Live 3D preview: ' + label + ', ' + STAGES[idx].toLowerCase() + ' stage');
       slot.setAttribute('data-stage', String(idx));
     }
@@ -235,7 +295,7 @@ export function createStage(slot) {
     const r = root.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
     W = Math.round(r.width); H = Math.round(r.height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap)); renderer.setSize(W, H, false);
-    const tb = el.top.getBoundingClientRect(), bb = el.bot.getBoundingClientRect(); hudTop = tb.height + 18; hudBot = Math.max(60, bb.height + 18);
+    const tb = el.top.getBoundingClientRect(), bb = el.bot.getBoundingClientRect(); hudTop = tb.height + 18; tbH = el.tb.getBoundingClientRect().height; hudBot = Math.max(60, bb.height + 18);
     dirty = true;
   }
   const ro = new ResizeObserver(() => { resize(); }); ro.observe(root);
@@ -265,10 +325,12 @@ export function createStage(slot) {
     if (Math.abs(diff) > 0.0008) { if (reduce) S = TS; else { const st = clamp(diff * (1 - Math.exp(-dt * 2.4)), -1.5 * dt, 1.5 * dt); S += Math.abs(st) < Math.abs(diff) ? st : diff; } dirty = true; } else if (S !== TS) { S = TS; dirty = true; }
     if (!dragging && dragAz !== 0 && now - lastDrag > 1500) { dragAz *= Math.exp(-dt * 1.6); if (Math.abs(dragAz) < 0.05) dragAz = 0; dirty = true; }
     let busy = false;
+    if (pulse > 0) { pulse = Math.max(0, pulse - dt / 0.95); busy = true; if (pulse < 0.9 && cur && cur.fin !== finishId) applyFinish(cur); if (pulse === 0 && cur) applyFinish(cur); }
+    if (cur) cur.optIds.forEach((id) => { const tgt = extrasOn.includes(id) ? 1 : 0, t0 = cur.optT[id] || 0; if (t0 !== tgt) { const n = t0 + Math.sign(tgt - t0) * dt / 0.7; cur.optT[id] = (tgt - t0) * (tgt - n) <= 0 ? tgt : n; busy = true; dirty = true; } });
     if (cur) { cur.vis += (cur.visT - cur.vis) * (1 - Math.exp(-dt * 7)); if (Math.abs(cur.visT - cur.vis) < 0.004) cur.vis = cur.visT; else busy = true; }
     for (let i = outgoing.length - 1; i >= 0; i--) { const o = outgoing[i]; o.vis += (0 - o.vis) * (1 - Math.exp(-dt * 9)); busy = true; if (o.vis < 0.01) { disposeModel(o); outgoing.splice(i, 1); } }
     if (!reduce || dirty || busy) {
-      applyGlobal(); if (cur) applyModel(cur); outgoing.forEach(applyModel); hud(); placeCamera(now); renderer.render(scene, camera); dirty = false;
+      applyGlobal(); if (cur) applyModel(cur); outgoing.forEach(applyModel); hud(); placeCamera(now, dt); renderer.render(scene, camera); dirty = false;
     }
   }
   function disposeModel(m) { scene.remove(m.group); m.def.parts.forEach((p) => p.g.dispose()); m.wire.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map) o.material.map.dispose(); }); }

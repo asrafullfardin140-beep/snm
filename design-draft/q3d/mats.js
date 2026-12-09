@@ -59,7 +59,7 @@ const make = {
   quartz: () => { const c = T.stoneCanvases(); return new THREE.MeshPhysicalMaterial({ map: map(c.color, 1 / 0.6, 1 / 0.6), roughness: 0.32, clearcoat: 0.35, clearcoatRoughness: 0.2 }); },
   glass: () => new THREE.MeshPhysicalMaterial({ color: 0xd6ecf0, transparent: true, opacity: 0.2, roughness: 0.02, metalness: 0, envMapIntensity: 1.8, depthWrite: false }),
   mirror: () => new THREE.MeshStandardMaterial({ color: 0xe6edf1, metalness: 1, roughness: 0.05 }),
-  resin: () => { const c = T.resinCanvases(); return patchPour(new THREE.MeshPhysicalMaterial({ map: map(c.color, 1 / 0.9, 1 / 0.6), roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, emissive: new THREE.Color(0x0a5a62), emissiveIntensity: 0.55 })); },
+  resin: (id = 'ocean') => { const pal = T.RESIN_PAL[id] || T.RESIN_PAL.ocean, c = T.resinCanvases(6, pal); return patchPour(new THREE.MeshPhysicalMaterial({ map: map(c.color, 1 / 0.9, 1 / 0.6), roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, emissive: new THREE.Color(pal.e), emissiveIntensity: 0.55 })); },
   ceramic: () => new THREE.MeshPhysicalMaterial({ color: 0xf5f3ef, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }),
   tv: () => new THREE.MeshPhysicalMaterial({ color: 0x07090b, roughness: 0.07, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.03 }),
   led: () => new THREE.MeshBasicMaterial({ color: 0xffd9a2, toneMapped: false }),
@@ -78,6 +78,7 @@ export function getMat(key) {
   if (key === 'oak') m = make.wood('oak', { rough: 0.5, cc: 0.32 });
   else if (key === 'walnut') m = make.wood('walnut', { rough: 0.46, cc: 0.4 });
   else if (key.startsWith('paint:')) m = make.paint(key.slice(6));
+  else if (key.startsWith('resin:')) m = make.resin(key.slice(6));
   else m = make[key]();
   m.name = key;
   return (cache[key] = m);
