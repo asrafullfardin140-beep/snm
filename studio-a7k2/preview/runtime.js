@@ -81,7 +81,7 @@ function morph(oldP, newP) {
       if (o.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; } else patchEl(o, n);
     } else { bindAll(n); oldP.replaceChild(n, o); }
   });
-  for (let i = olds.length - 1; i >= news.length; i--) oldP.removeChild(olds[i]);
+  for (let i = olds.length - 1; i >= news.length; i--) { if (olds[i].__keep) continue; oldP.removeChild(olds[i]); }   // __keep: a node a page script put there (the 3D preview) stays
 }
 function bindAll(node) { if (node.nodeType !== 1) return; if (node.__on) bindHandlers(node, node.__on); node.childNodes.forEach(bindAll); }
 function runRefs(node) { if (node.nodeType !== 1) return; if (node.__ref) node.__ref(node); node.childNodes.forEach(runRefs); }

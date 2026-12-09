@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Request a Quote | SnM Millwork Manufacturing</title>
-<meta name="description" content="Tell us about your project in five quick steps. We reply with questions and a budget range.">
+<meta name="description" content="Request a quote in three short screens and watch your piece take shape. We reply with questions and a budget range.">
 <link rel="icon" type="image/png" href="/_blob/7eaae759c1a76744ae37e0861c5897d7">
 <link rel="apple-touch-icon" href="/_blob/93a0c92b99ffa8e064234a231ffa0a91">
 <script src="./support.js"></script>
@@ -51,7 +51,7 @@
       <a href="About.dc.html">About</a>
       <a class="btn" href="Quote.dc.html" aria-current="page">Request a Quote</a>
     </nav>
-    <a class="btn hdr-q" href="Quote.dc.html">Request <span class="hq-x">a </span>Quote</a>
+    <a class="btn hdr-q" href="Quote.dc.html"><span>Request <span class="hq-x">a </span>Quote</span></a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="{{ menuOpenStr }}" onClick="{{ toggleMenu }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button>
   </div>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
@@ -78,167 +78,153 @@
 </header>
 
 <main>
-<section class="s q-page" style="padding-top: 72px">
-  <div class="w g q-wrap" style="display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; align-items: start">
+<section class="s q-page">
+  <div class="w g q-wrap">
 
-    <div class="qf q-card" style="display: flex; flex-direction: column; gap: 40px">
+    <div class="q-main">
+      <div class="qf q-card">
 
-      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-        <div class="q-step" style="display: flex; flex-direction: column; gap: 28px; padding: 40px 0">
-          <span class="q-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
-          <h1 class="d1">Thank you{{ thanksName }}.</h1>
-          <p class="lede" style="color: var(--ink-2)">Your project is with us. A confirmation is on its way to {{ sentTo }}, and [Name] from our team will reply within [X business days] with questions and a budget range.</p>
-          <dl class="q-recap">
-            <sc-for list="{{ recap }}" as="r" hint-placeholder-count="4"><div><dt class="meta">{{ r.k }}</dt><dd>{{ r.v }}</dd></div></sc-for>
-          </dl>
-          <div class="stk" style="display: flex; gap: 14px; flex-wrap: wrap">
-            <a class="btn" href="Main.dc.html">Back to home</a>
-            <a class="btn btn-line" href="Epoxy.dc.html">Browse resin pieces</a>
-          </div>
-        </div>
-      </sc-if>
-
-      <sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
-        <div style="display: flex; flex-direction: column; gap: 40px">
-          <div style="display: flex; flex-direction: column; gap: 16px">
-            <h1 class="d1">Tell us about your <span class="sf">project.</span></h1>
-            <p class="lede" style="color: var(--ink-2)">Five quick steps, about two minutes. Tap an answer and we move you on.</p>
-          </div>
-
-          <div class="q-prog" role="group" aria-label="Progress">
-            <div class="q-prog-top"><span class="meta num">Step {{ stepNum }} of 5</span><span class="q-prog-name">{{ stepName }}</span></div>
-            <ol class="q-steps" aria-hidden="true">
-              <sc-for list="{{ steps }}" as="t" hint-placeholder-count="5"><li class="{{ t.cls }}"><span class="q-dot">{{ t.n }}</span><span class="q-sn">{{ t.name }}</span></li></sc-for>
-            </ol>
-            <sc-if value="{{ hasPicks }}" hint-placeholder-val="{{ false }}">
-              <div class="q-picks" aria-label="Your answers so far">
-                <sc-for list="{{ picks }}" as="k" hint-placeholder-count="2"><button type="button" class="q-pick" onClick="{{ k.go }}" aria-label="{{ k.aria }}">{{ k.v }}</button></sc-for>
-              </div>
-            </sc-if>
-          </div>
-
-          <form onSubmit="{{ submit }}" novalidate style="display: flex; flex-direction: column; gap: 36px">
-
-            <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
-              <fieldset class="{{ stepCls }}">
-                <legend class="d3">Who is the project for?</legend>
-                <div class="q-grid q-grid-2">
-                  <sc-for list="{{ whoOpts }}" as="o" hint-placeholder-count="2">
-                    <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">
-                      <span class="tile-img"><img src="{{ o.img }}" alt=""></span>
-                      <span class="tile-body"><span class="d4">{{ o.label }}</span><span class="p" style="font-size: 15px">{{ o.sub }}</span></span>
-                      <span class="mark"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
-                    </button>
-                  </sc-for>
-                </div>
-              </fieldset>
-            </sc-if>
-
-            <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
-              <fieldset class="{{ stepCls }}">
-                <legend class="d3">What do you need?</legend>
-                <div class="q-grid q-grid-3">
-                  <sc-for list="{{ needOpts }}" as="o" hint-placeholder-count="6">
-                    <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">
-                      <span class="tile-body"><span class="d5">{{ o.label }}</span><span class="p" style="font-size: 14px">{{ o.sub }}</span></span>
-                      <span class="mark"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
-                    </button>
-                  </sc-for>
-                </div>
-              </fieldset>
-            </sc-if>
-
-            <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
-              <fieldset class="{{ stepCls }}">
-                <legend class="d3">Timing and budget</legend>
-                <div class="q-group">
-                  <span class="meta q-label" id="q-when-l">When do you need it?</span>
-                  <div class="q-chips" role="group" aria-labelledby="q-when-l">
-                    <sc-for list="{{ whenOpts }}" as="o" hint-placeholder-count="4"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
-                  </div>
-                </div>
-                <div class="q-group">
-                  <span class="meta q-label" id="q-budget-l">Budget range</span>
-                  <div class="q-chips" role="group" aria-labelledby="q-budget-l">
-                    <sc-for list="{{ budgetOpts }}" as="o" hint-placeholder-count="5"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
-                  </div>
-                  <span class="hint">A range helps us suggest the right materials. It doesn't lock you in.</span>
-                </div>
-              </fieldset>
-            </sc-if>
-
-            <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
-              <fieldset class="{{ stepCls }}">
-                <legend class="d3">Details and files <span class="q-opt">Optional</span></legend>
-                <div class="field"><label for="q-desc">Describe the project</label><textarea id="q-desc" rows="4" placeholder="Sizes, materials you like, anything that matters to you">{{ v.desc }}</textarea></div>
-                <label class="q-drop" for="q-files">
-                  <input id="q-files" type="file" multiple accept=".pdf,.dwg,.jpg,.jpeg,.png" onChange="{{ pickFiles }}">
-                  <span class="d5">{{ filesTitle }}</span>
-                  <span class="p" style="font-size: 14px">{{ filesSub }}</span>
-                </label>
-                <sc-if value="{{ isCom }}" hint-placeholder-val="{{ true }}"><div class="field"><label for="q-tender">Tender closing date, if any</label><input id="q-tender" type="date" value="{{ v.tender }}"></div></sc-if>
-              </fieldset>
-            </sc-if>
-
-            <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
-              <fieldset class="{{ stepCls }}">
-                <legend class="d3">How do we reach you?</legend>
-                <div class="q-fields">
-                  <div class="{{ nameCls }}"><label for="q-name">Full name</label><input id="q-name" type="text" autocomplete="name" value="{{ v.name }}" aria-invalid="{{ nameInvalid }}" aria-describedby="q-name-e"><span class="q-err" id="q-name-e" role="alert">{{ err.name }}</span></div>
-                  <sc-if value="{{ isCom }}" hint-placeholder-val="{{ true }}"><div class="field"><label for="q-co">Company</label><input id="q-co" type="text" autocomplete="organization" value="{{ v.co }}"></div></sc-if>
-                  <div class="{{ emailCls }}"><label for="q-email">Email</label><input id="q-email" type="email" autocomplete="email" value="{{ v.email }}" aria-invalid="{{ emailInvalid }}" aria-describedby="q-email-e"><span class="q-err" id="q-email-e" role="alert">{{ err.email }}</span></div>
-                  <div class="field"><label for="q-phone">Phone</label><input id="q-phone" type="tel" autocomplete="tel" value="{{ v.phone }}"></div>
-                  <div class="field"><label for="q-loc">Project location</label><input id="q-loc" type="text" autocomplete="address-level2" placeholder="City or postal code" value="{{ v.loc }}"></div>
-                </div>
-                <div class="q-group">
-                  <span class="meta q-label" id="q-pref-l">Best way to reach you</span>
-                  <div class="q-chips" role="group" aria-labelledby="q-pref-l">
-                    <sc-for list="{{ prefOpts }}" as="o" hint-placeholder-count="3"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
-                  </div>
-                </div>
-              </fieldset>
-            </sc-if>
-
-            <sc-if value="{{ hasSendError }}" hint-placeholder-val="{{ false }}"><p class="q-send-err" role="alert">{{ sendError }}</p></sc-if>
-            <div class="q-nav">
-              <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" class="q-back" onClick="{{ back }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg><span>Back</span></button></sc-if>
-              <sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><span class="p" style="font-size: 14px">Takes about two minutes.</span></sc-if>
-              <sc-if value="{{ showNext }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn q-next" onClick="{{ next }}"><span>{{ nextLabel }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></sc-if>
-              <sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}"><button type="submit" class="btn q-next" disabled="{{ sending }}"><span>{{ sendLabel }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div class="q-step" style="display: flex; flex-direction: column; gap: 28px; padding: 24px 0 8px">
+            <span class="q-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
+            <h1 class="d1">Thank you{{ thanksName }}.</h1>
+            <p class="lede" style="color: var(--ink-2)">Your request is with us. A confirmation is on its way to {{ sentTo }}, and [Name] from our team will reply within [X business days] with questions and a budget range.</p>
+            <dl class="q-recap">
+              <sc-for list="{{ recap }}" as="r" hint-placeholder-count="4"><div><dt class="meta">{{ r.k }}</dt><dd>{{ r.v }}</dd></div></sc-for>
+            </dl>
+            <div class="stk" style="display: flex; gap: 14px; flex-wrap: wrap">
+              <a class="btn" href="Main.dc.html">Back to home</a>
+              <a class="btn btn-line" href="Epoxy.dc.html">Browse resin pieces</a>
             </div>
-          </form>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 30px">
+            <div class="q-head" style="display: flex; flex-direction: column; gap: 12px">
+              <span class="meta q-eyebrow">Request a Quote</span>
+              <h1 class="d1">Tell us about your <span class="sf">project.</span></h1>
+              <p class="lede" style="color: var(--ink-2)">Three short screens, about a minute. Watch your piece take shape as you answer.</p>
+            </div>
+
+            <div class="q-prog" role="group" aria-label="Progress">
+              <div class="q-prog-top"><span class="meta num">Step {{ stepNum }} of 3</span><span class="q-prog-name">{{ stepName }}</span></div>
+              <ol class="q-steps" aria-hidden="true">
+                <sc-for list="{{ steps }}" as="t" hint-placeholder-count="3"><li class="{{ t.cls }}"><span class="q-dot">{{ t.n }}</span><span class="q-sn">{{ t.name }}</span></li></sc-for>
+              </ol>
+              <sc-if value="{{ hasPicks }}" hint-placeholder-val="{{ false }}">
+                <div class="q-picks" aria-label="Your answers so far">
+                  <sc-for list="{{ picks }}" as="k" hint-placeholder-count="2"><button type="button" class="q-pick" onClick="{{ k.go }}" aria-label="{{ k.aria }}">{{ k.v }}</button></sc-for>
+                </div>
+              </sc-if>
+            </div>
+
+            <form onSubmit="{{ submit }}" novalidate style="display: flex; flex-direction: column; gap: 28px">
+
+              <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+                <fieldset class="{{ stepCls }}">
+                  <legend class="d3">Who is the project for?</legend>
+                  <div class="q-who">
+                    <sc-for list="{{ whoOpts }}" as="o" hint-placeholder-count="2">
+                      <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">
+                        <span class="q-wi" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{ o.icon }}"/></svg></span>
+                        <span class="tile-body"><span class="d5">{{ o.label }}</span><span class="p" style="font-size: 13.5px">{{ o.sub }}</span></span>
+                        <span class="mark"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ whoPicked }}" hint-placeholder-val="{{ false }}">
+                    <div class="q-need q-rise">
+                      <span class="d3 q-need-t">What do you need?</span>
+                      <div class="q-grid q-needs">
+                        <sc-for list="{{ needOpts }}" as="o" hint-placeholder-count="6">
+                          <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">
+                            <span class="tile-body"><span class="d5">{{ o.label }}</span><span class="p" style="font-size: 13.5px">{{ o.sub }}</span></span>
+                            <span class="mark"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </fieldset>
+              </sc-if>
+
+              <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+                <fieldset class="{{ stepCls }}">
+                  <legend class="d3">Timing and budget <span class="q-opt">Both optional</span></legend>
+                  <div class="q-group">
+                    <span class="meta q-label" id="q-when-l">When do you need it?</span>
+                    <div class="q-chips" role="group" aria-labelledby="q-when-l">
+                      <sc-for list="{{ whenOpts }}" as="o" hint-placeholder-count="4"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
+                    </div>
+                  </div>
+                  <div class="q-group">
+                    <span class="meta q-label" id="q-budget-l">Budget range</span>
+                    <div class="q-chips" role="group" aria-labelledby="q-budget-l">
+                      <sc-for list="{{ budgetOpts }}" as="o" hint-placeholder-count="5"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
+                    </div>
+                    <span class="hint">A range helps us suggest the right materials. It doesn't lock you in. Not sure? Skip ahead.</span>
+                  </div>
+                </fieldset>
+              </sc-if>
+
+              <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+                <fieldset class="{{ stepCls }}">
+                  <legend class="d3">How do we reach you?</legend>
+                  <div class="q-fields">
+                    <div class="{{ nameCls }}"><label for="q-name">Full name</label><input id="q-name" type="text" autocomplete="name" value="{{ v.name }}" aria-invalid="{{ nameInvalid }}" aria-describedby="q-name-e"><span class="q-err" id="q-name-e" role="alert">{{ err.name }}</span></div>
+                    <div class="{{ emailCls }}"><label for="q-email">Email</label><input id="q-email" type="email" autocomplete="email" value="{{ v.email }}" aria-invalid="{{ emailInvalid }}" aria-describedby="q-email-e"><span class="q-err" id="q-email-e" role="alert">{{ err.email }}</span></div>
+                    <div class="field"><label for="q-phone">Phone <span class="q-opt">Optional</span></label><input id="q-phone" type="tel" autocomplete="tel" value="{{ v.phone }}"></div>
+                    <div class="field"><label for="q-loc">City <span class="q-opt">Optional</span></label><input id="q-loc" type="text" autocomplete="address-level2" placeholder="City or postal code" value="{{ v.loc }}"></div>
+                    <sc-if value="{{ isCom }}" hint-placeholder-val="{{ true }}"><div class="field q-wide"><label for="q-co">Company <span class="q-opt">Optional</span></label><input id="q-co" type="text" autocomplete="organization" value="{{ v.co }}"></div></sc-if>
+                  </div>
+                  <details class="q-more">
+                    <summary><span>Add notes or drawings</span><span class="q-opt">Optional</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
+                    <div class="q-more-in">
+                      <div class="field"><label for="q-desc">Describe the project</label><textarea id="q-desc" rows="4" placeholder="Sizes, materials you like, anything that matters to you">{{ v.desc }}</textarea></div>
+                      <label class="q-drop" for="q-files">
+                        <input id="q-files" type="file" multiple accept=".pdf,.dwg,.jpg,.jpeg,.png" onChange="{{ pickFiles }}">
+                        <span class="d5">{{ filesTitle }}</span>
+                        <span class="p" style="font-size: 14px">{{ filesSub }}</span>
+                      </label>
+                    </div>
+                  </details>
+                </fieldset>
+              </sc-if>
+
+              <sc-if value="{{ hasSendError }}" hint-placeholder-val="{{ false }}"><p class="q-send-err" role="alert">{{ sendError }}</p></sc-if>
+              <div class="q-nav">
+                <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" class="q-back" onClick="{{ back }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg><span>Back</span></button></sc-if>
+                <sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><span class="p" style="font-size: 14px">Takes about a minute.</span></sc-if>
+                <sc-if value="{{ showNext }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn q-next" onClick="{{ next }}"><span>{{ nextLabel }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></sc-if>
+                <sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}"><button type="submit" class="btn q-next" disabled="{{ sending }}"><span>{{ sendLabel }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></sc-if>
+              </div>
+            </form>
+          </div>
+        </sc-if>
+      </div>
+
+      <div class="q-info">
+        <div class="q-box">
+          <h2 class="d4">What happens next</h2>
+          <ol class="q-next-l">
+            <li><span>1</span>We confirm we've received it the same day.</li>
+            <li><span>2</span>We reply within [X business days] with questions and a budget range.</li>
+            <li><span>3</span>We book a site visit or a call.</li>
+          </ol>
         </div>
-      </sc-if>
+        <div class="q-box q-talk">
+          <h2 class="d4">Prefer to talk?</h2>
+          <a href="tel:+16478326095" class="q-tel">(647) 832-6095</a>
+          <a href="mailto:[EMAIL]">[Email]</a>
+          <span class="p" style="font-size: 15px">[Weekday hours]</span>
+          <p class="p" style="font-size: 13px; margin: 6px 0 0">We only use your details to reply about this project.</p>
+        </div>
+      </div>
     </div>
 
-    <aside class="q-side">
-      <figure class="q-photo">
-        <img src="/_blob/b76a204a4ec0c190859eca95dac4e2ec" alt="A craftsperson planing a wooden board in the SnM workshop" loading="lazy">
-        <figcaption>
-          <span class="meta">SnM Millwork Manufacturing</span>
-          <span class="q-photo-t">From Concept to Completion.</span>
-          <ul class="q-trust">
-            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6"/></svg>Reply within [X business days]</li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6"/></svg>[Free site visit]</li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8.4l3.2 3.2L13 4.6"/></svg>[Licensed and insured]</li>
-          </ul>
-        </figcaption>
-      </figure>
-      <div class="q-box">
-        <h2 class="d4">What happens next</h2>
-        <ol class="q-next-l">
-          <li><span>1</span>We confirm we've received it the same day.</li>
-          <li><span>2</span>We reply within [X business days] with questions and a budget range.</li>
-          <li><span>3</span>We book a site visit or a call.</li>
-        </ol>
-      </div>
-      <div class="q-box q-talk">
-        <h2 class="d4">Prefer to talk?</h2>
-        <a href="tel:+16478326095" class="q-tel">(647) 832-6095</a>
-        <a href="mailto:[EMAIL]">[Email]</a>
-        <span class="p" style="font-size: 15px">[Weekday hours]</span>
-        <p class="p" style="font-size: 13px; margin: 6px 0 0">We only use your details to reply about this project.</p>
-      </div>
+    <aside class="q-side" aria-label="Live preview of your project">
+      <div class="q3d-slot" ref="{{ mount3d }}"><div class="q3d-skel" aria-hidden="true"></div></div>
     </aside>
 
   </div>
@@ -269,17 +255,22 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       menuOpen: false, step: 1, dir: 'fwd', sent: false,
-      who: '', need: '', when: '', budget: '', pref: 'Email',
-      v: { desc: '', tender: '', name: '', co: '', email: '', phone: '', loc: '' },
+      who: '', need: '', when: '', budget: '',
+      v: { desc: '', name: '', co: '', email: '', phone: '', loc: '' },
       files: [], err: { name: '', email: '' }
     };
     this.timer = null;
   }
+  componentDidMount() {
+    // The 3D preview is a separate script, loaded once the form is on screen so it never slows the first paint.
+    const load = () => { if (document.querySelector('script[data-q3d]')) return; const s = document.createElement('script'); s.src = 'q3d.js'; s.async = true; s.setAttribute('data-q3d', ''); document.head.appendChild(s); };
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 }); else setTimeout(load, 400);
+  }
   componentWillUnmount() { clearTimeout(this.timer); }
-  // Keep typed answers when moving between steps: read the current step's fields before it unmounts.
+  // Keep typed answers when moving between screens: read the current screen's fields before it unmounts.
   grab() {
     const v = { ...this.state.v };
-    ['desc', 'tender', 'name', 'co', 'email', 'phone', 'loc'].forEach((k) => {
+    ['desc', 'name', 'co', 'email', 'phone', 'loc'].forEach((k) => {
       const el = document.getElementById('q-' + k);
       if (el) v[k] = el.value.trim();
     });
@@ -289,97 +280,115 @@ class Component extends DCLogic {
     clearTimeout(this.timer);
     const s = this.state;
     this.setState({ v: this.grab(), step, dir: step < s.step ? 'back' : 'fwd', still: false });
-    if (typeof window !== 'undefined' && window.scrollY > 260) window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.toForm();
+  }
+  // After a screen change, bring the top of the form back under the sticky header (and the phone's sticky 3D stage).
+  toForm() {
+    if (typeof window === 'undefined') return;
+    setTimeout(() => {
+      const head = document.querySelector('.q-head'), hdr = document.querySelector('.hdr'), st = document.querySelector('.q-side');
+      if (!head) return;
+      const phone = window.matchMedia('(max-width: 900px)').matches;
+      const off = (hdr ? hdr.offsetHeight : 0) + (phone && st ? st.offsetHeight : 0) + 10;
+      const top = head.getBoundingClientRect().top;
+      if (top < off) window.scrollTo({ top: Math.max(0, top + window.scrollY - off), behavior: 'smooth' });
+    }, 30);
   }
   // Tap an answer: show it selected, then move on by itself.
-  pickThen(patch, nextStep) {
+  pickThen(patch, nextStep, delay) {
     clearTimeout(this.timer);
     this.setState({ ...patch, still: true });
-    if (nextStep) this.timer = setTimeout(() => this.go(nextStep), 420);
+    if (nextStep) this.timer = setTimeout(() => this.go(nextStep), delay || 420);
   }
   renderVals() {
     const s = this.state;
     const isCom = s.who === 'com';
-    const names = ['Who it’s for', 'What you need', 'Timing and budget', 'Details and files', 'Contact'];
-    const opt = (list, key, after) => list.map((o) => {
+    const names = ['Your project', 'Timing and budget', 'Contact'];
+    const needCom = [
+      { id: 'millwork', label: 'Millwork package', sub: 'Priced from your drawings' },
+      { id: 'reception', label: 'Reception or feature desk', sub: 'A one-off centrepiece' },
+      { id: 'feature', label: 'Feature wall', sub: 'Wood, resin or lit panels' },
+      { id: 'retail', label: 'Retail fixtures', sub: 'Displays, cash wraps, shelving' },
+      { id: 'fitout', label: 'Full interior fit-out', sub: 'Coordinated with your trades' },
+      { id: 'other', label: 'Something else', sub: 'Tell us on the last screen' }
+    ];
+    const needRes = [
+      { id: 'kitchen', label: 'Kitchen', sub: 'Cabinets, island, counters' },
+      { id: 'vanity', label: 'Vanity or bath', sub: 'Made to your room' },
+      { id: 'closet', label: 'Closet', sub: 'Walk-in or reach-in' },
+      { id: 'builtin', label: 'Built-in or media wall', sub: 'Shelving, panelling, storage' },
+      { id: 'resin', label: 'Resin table or piece', sub: 'River tables and more' },
+      { id: 'other', label: 'Something else', sub: 'Tell us on the last screen' }
+    ];
+    const needList = isCom ? needCom : needRes;
+    const needLabel = (needList.find((o) => o.id === s.need) || {}).label || '';
+    const opt = (list, key, kind) => list.map((o) => {
       const label = typeof o === 'string' ? o : o.label;
-      const on = s[key] === (o.id || label);
+      const val = o.id || label;
+      const on = s[key] === val;
       return {
         ...(typeof o === 'string' ? { label } : o),
-        cls: (after === 'chip' ? 'q-chip' : 'tile') + (on ? ' on' : ''),
+        cls: (kind === 'chip' ? 'q-chip' : 'tile') + (on ? ' on' : ''),
         pressed: on ? 'true' : 'false',
         pick: () => {
-          const val = o.id || label;
+          if (kind === 'chip') {
+            // Timing and budget are optional: tapping a chosen chip again clears it.
+            this.pickThen({ [key]: on ? '' : val }, 0);
+            return;
+          }
           const patch = { [key]: val };
           if (key === 'who' && val !== s.who) patch.need = '';
-          let nextStep = 0;
-          if (key === 'who') nextStep = 2;
-          if (key === 'need') nextStep = 3;
-          if (key === 'when' && s.budget) nextStep = 4;
-          if (key === 'budget' && s.when) nextStep = 4;
-          this.pickThen(patch, nextStep);
+          // Picking what they need moves on by itself, after a beat so the drawing visibly starts to take shape.
+          this.pickThen(patch, key === 'need' ? 2 : 0, 780);
         }
       };
     });
-    const needCom = [
-      { label: 'Millwork package', sub: 'Priced from your drawings' },
-      { label: 'Reception or feature desk', sub: 'A one-off centrepiece' },
-      { label: 'Feature wall', sub: 'Wood, resin or lit panels' },
-      { label: 'Retail fixtures', sub: 'Displays, cash wraps, shelving' },
-      { label: 'Full interior fit-out', sub: 'Coordinated with your trades' },
-      { label: 'Something else', sub: 'Tell us in the next steps' }
-    ];
-    const needRes = [
-      { label: 'Kitchen', sub: 'Cabinets, island, counters' },
-      { label: 'Vanity or bath', sub: 'Made to your room' },
-      { label: 'Closet', sub: 'Walk-in or reach-in' },
-      { label: 'Built-in or media wall', sub: 'Shelving, panelling, storage' },
-      { label: 'Resin table or piece', sub: 'River tables and more' },
-      { label: 'Something else', sub: 'Tell us in the next steps' }
-    ];
     const whoLabel = s.who === 'com' ? 'A business' : s.who === 'res' ? 'My home' : '';
     const picks = [
       whoLabel && { v: whoLabel, step: 1 },
-      s.need && { v: s.need, step: 2 },
-      s.when && { v: s.when, step: 3 },
-      s.budget && { v: s.budget, step: 3 }
+      needLabel && { v: needLabel, step: 1 },
+      s.when && { v: s.when, step: 2 },
+      s.budget && { v: s.budget, step: 2 }
     ].filter(Boolean).filter((p) => p.step < s.step).map((p) => ({ v: p.v, aria: 'Change: ' + p.v, go: () => this.go(p.step) }));
     const err = s.err;
     const n = s.files.length;
+    // What the 3D preview needs to know. q3d.js listens for 'snm-quote' and also reads window.__snmQuote when it loads late.
+    const payload = { who: s.who, need: s.need, step: s.step, sent: s.sent, label: needLabel };
     return {
       showIntro: this._intro === undefined ? (this._intro = (() => { try { if (sessionStorage.getItem('snmIntro') === '1') return false; sessionStorage.setItem('snmIntro', '1'); } catch (e) { return false; } if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; setTimeout(() => { this._intro = false; }, 3200); return true; })()) : this._intro,
       skipIntro: () => { this._intro = false; this.setState({}); },
+      mount3d: () => { window.__snmQuote = payload; try { window.dispatchEvent(new CustomEvent('snm-quote', { detail: payload })); } catch (e) {} },
       year: new Date().getFullYear(),
-      sending: !!s.sending, sendLabel: s.sending ? 'Sending\u2026' : 'Send my project', hasSendError: !!s.sendError, sendError: s.sendError || '',
+      sending: !!s.sending, sendLabel: s.sending ? 'Sending…' : 'Send my request', hasSendError: !!s.sendError, sendError: s.sendError || '',
       menuOpen: s.menuOpen,
       menuOpenStr: s.menuOpen ? 'true' : 'false',
       toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
       sent: s.sent, editing: !s.sent,
-      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5,
-      stepCls: s.still ? 'q-step' : 'q-step ' + (s.dir === 'back' ? 'q-in-back' : 'q-in'),
-      stepNum: s.step, stepName: names[s.step - 1], pct: Math.round((s.step - 1) / 5 * 100 + 10),
-      steps: ['Who', 'Need', 'Timing', 'Details', 'Contact'].map((name, i) => ({ n: i + 1 < s.step ? '\u2713' : String(i + 1), name, cls: 'q-st' + (i + 1 < s.step ? ' done' : i + 1 === s.step ? ' now' : '') })),
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3,
+      stepCls: s.still ? 'q-step' : 'q-step ' + (s.dir === 'back' ? 'q-in-back' : 'q-in') + (s.step % 2 ? '' : ' q-alt'),
+      stepNum: s.step, stepName: names[s.step - 1],
+      steps: ['Project', 'Timing', 'Contact'].map((name, i) => ({ n: i + 1 < s.step ? '✓' : String(i + 1), name, cls: 'q-st' + (i + 1 < s.step ? ' done' : i + 1 === s.step ? ' now' : '') })),
       picks, hasPicks: picks.length > 0,
       isCom, v: s.v, err,
+      whoPicked: !!s.who,
       whoOpts: opt([
-        { id: 'com', label: 'A business', sub: 'Contractor, designer, developer or business owner.', img: '/_blob/99990602ecc04e579e868394633d175c' },
-        { id: 'res', label: 'My home', sub: 'Kitchen, bath, closet, built-in or a resin piece.', img: '/_blob/56c65e64119f22c1036fce578f430f59' }
+        { id: 'com', label: 'A business', sub: 'Contractor, designer, developer or owner.', icon: 'M5 22V6.5L13 3l8 3.5V22M3 22h20M9 9.5h2M15 9.5h2M9 13.5h2M15 13.5h2M11 22v-4h4v4' },
+        { id: 'res', label: 'My home', sub: 'Kitchen, bath, closet, built-in or resin.', icon: 'M3 12.5L13 4l10 8.5M5.5 11v11h15V11M10.5 22v-6h5v6' }
       ], 'who'),
-      needOpts: opt(isCom ? needCom : needRes, 'need'),
+      needOpts: opt(needList, 'need'),
       whenOpts: opt(['Within 1 month', '1 to 3 months', '3 to 6 months', 'Just planning'], 'when', 'chip'),
       budgetOpts: opt(['Not sure yet', '[Under $10,000]', '[$10,000 to $30,000]', '[$30,000 to $75,000]', '[Over $75,000]'], 'budget', 'chip'),
-      prefOpts: opt(['Email', 'Phone call', 'Text message'], 'pref', 'chip'),
       filesTitle: n ? n + (n === 1 ? ' file added' : ' files added') : 'Add drawings, photos or inspiration',
       filesSub: n ? s.files.slice(0, 3).join(', ') + (n > 3 ? ' and ' + (n - 3) + ' more' : '') : 'PDF, DWG, JPG or PNG, up to [25 MB] each. Tap to choose files.',
       pickFiles: (e) => this.setState({ v: this.grab(), still: true, files: Array.from(e.target.files || []).map((f) => f.name) }),
       nameCls: 'field' + (err.name ? ' bad' : ''), emailCls: 'field' + (err.email ? ' bad' : ''),
       nameInvalid: err.name ? 'true' : 'false', emailInvalid: err.email ? 'true' : 'false',
       canBack: s.step > 1, noBack: s.step === 1,
-      showNext: (s.step === 2 && s.need) || (s.step === 3 && s.when && s.budget) || s.step === 4,
-      nextLabel: 'Continue',
-      isLast: s.step === 5,
+      showNext: (s.step === 1 && !!s.need) || s.step === 2,
+      nextLabel: s.step === 2 && !s.when && !s.budget ? 'Skip for now' : 'Continue',
+      isLast: s.step === 3,
       back: () => this.go(Math.max(1, s.step - 1)),
-      next: () => this.go(Math.min(5, s.step + 1)),
+      next: () => this.go(Math.min(3, s.step + 1)),
       submit: (e) => {
         e.preventDefault();
         const v = this.grab();
@@ -394,18 +403,19 @@ class Component extends DCLogic {
         }
         // Set FORM_ENDPOINT to the form service URL (e.g. Formspree) before launch. Empty = demo mode.
         const FORM_ENDPOINT = '';
-        const done = () => { this.setState({ sending: false, sent: true }); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        const done = () => { this.setState({ sending: false, sent: true }); this.toForm(); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }); };
         if (!FORM_ENDPOINT) { this.setState({ v, err: e2, sendError: '' }); done(); return; }
         this.setState({ v, err: e2, sending: true, sendError: '', still: true });
+        // Same keys as before so a form service can take it as it is (pref is no longer asked, so it is sent empty).
         fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ who: s.who, need: s.need, when: s.when, budget: s.budget, pref: s.pref, files: s.files, ...v }) })
+          body: JSON.stringify({ who: s.who, need: needLabel, when: s.when, budget: s.budget, pref: '', files: s.files, ...v }) })
           .then((r) => { if (!r.ok) throw new Error('send failed'); done(); })
-          .catch(() => this.setState({ sending: false, still: true, sendError: 'We couldn\u2019t send your project just now. Please try again, or call us at (647) 832-6095.' }));
+          .catch(() => this.setState({ sending: false, still: true, sendError: 'We couldn’t send your request just now. Please try again, or call us at (647) 832-6095.' }));
       },
       thanksName: s.v.name ? ', ' + s.v.name.split(' ')[0] : '',
       sentTo: s.v.email || 'your inbox',
       recap: [
-        { k: 'For', v: whoLabel }, { k: 'Project', v: s.need }, { k: 'Timing', v: s.when }, { k: 'Budget', v: s.budget }
+        { k: 'For', v: whoLabel }, { k: 'Project', v: needLabel }, { k: 'Timing', v: s.when }, { k: 'Budget', v: s.budget }
       ].filter((r) => r.v)
     };
   }
