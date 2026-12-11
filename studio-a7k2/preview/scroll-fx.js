@@ -55,7 +55,7 @@
   addEventListener('DOMContentLoaded', () => { run(); setInterval(run, 800); });
 })();
 
-// Phone quick-action bar (glass pill: hidden at the top, pops up after the first scroll (on the one-screen homepage: a moment after the first photo shows), then stays; tucks away at the quote band, menus and forms) and the homepage top bar that stays after the video.
+// Phone quick-action bar (glass pill: hidden at the top, pops up after the first scroll (on the one-screen homepage: right when the site opens), then stays; tucks away at the quote band, menus and forms) and the homepage top bar that stays after the video.
 (function () {
   const bar = () => document.querySelector('.mbar');
   let mbarReady = 0;
@@ -66,16 +66,16 @@
     const b = bar(); if (!b) return;
     let hide = false;
     const intro = root.querySelector('.intro');                   // the logo intro stays in the page (invisible) after it fades on inner pages, so only count it while it can still be seen
-    const introUp = !!intro && getComputedStyle(intro).visibility !== 'hidden';
+    const ics = intro && getComputedStyle(intro), introUp = !!intro && ics.visibility !== 'hidden' && parseFloat(ics.opacity) > 0.4;   // counts as gone as soon as it is mostly faded, so the bar rises while the logo dissolves
     if (document.documentElement.scrollHeight > innerHeight + 8) {
       // hidden at the very top of the page; pops up once the visitor has scrolled down a little, then stays (small gap so it never flickers at the edge)
       const y = window.scrollY || document.documentElement.scrollTop || 0;
       if (y < (b.hasAttribute('data-hide') ? 90 : 40)) hide = true;
     } else if (b.hasAttribute('data-hide')) {
-      // a one-screen page (the homepage) cannot be scrolled, so the bar pops up by itself a moment after the intro is gone and the first photo is showing
-      const ready = !introUp && (!root.querySelector('.hi-stack') || !!root.querySelector('.hi[data-on]'));
-      if (!ready) mbarReady = 0; else if (!mbarReady) { mbarReady = performance.now(); setTimeout(req, 1500); }
-      if (!mbarReady || performance.now() - mbarReady < 1450) hide = true;
+      // a one-screen page (the homepage) cannot be scrolled, so the bar pops up by itself the moment the site opens (right after the logo intro on a first visit)
+      const ready = !introUp;
+      if (!ready) mbarReady = 0; else if (!mbarReady) { mbarReady = performance.now(); setTimeout(req, 220); }
+      if (!mbarReady || performance.now() - mbarReady < 200) hide = true;
     }
     if (root.querySelector('.mnav, .lb')) hide = true;
     if (introUp) hide = true;
