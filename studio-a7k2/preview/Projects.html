@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects | SnM Millwork Manufacturing</title><meta name="description" content="Selected SnM projects by industry and by service: millwork, epoxy and resin, fabrication, installation and interior fit-outs."><link rel="icon" type="image/png" href="../../design-draft/media/favicon-64.png"><link rel="apple-touch-icon" href="../../design-draft/media/favicon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="snm.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects | SnM Millwork Manufacturing</title><meta name="description" content="Selected SnM projects by industry and by service: millwork, epoxy and resin, fabrication, installation and interior fit-outs."><link rel="icon" type="image/png" href="/design-draft/media/favicon-64.png"><link rel="apple-touch-icon" href="/design-draft/media/favicon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/studio-a7k2/preview/snm.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>body{margin:0;background:#FFFFFF}</style>
-<script src="runtime.js"></script><script>
+<script src="/studio-a7k2/preview/runtime.js"></script><script>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -12,30 +12,30 @@ class Component extends DCLogic {
     const IND = [['office', 'Offices'], ['hosp', 'Restaurants & hospitality'], ['retail', 'Retail'], ['health', 'Healthcare'], ['home', 'Homes']];
     const SVC = [['millwork', 'Millwork & cabinetry'], ['epoxy', 'Epoxy & resin'], ['fabrication', 'Fabrication'], ['install', 'Installation'], ['fitout', 'Interior fit-out'], ['design', 'Design & engineering']];
     const all = [
-      { n: 'Resin river feature wall', ind: 'hosp', svc: ['millwork', 'epoxy', 'fabrication', 'install'], src: '../../design-draft/media/wall-blue.webp', alt: 'Resin river feature wall lit with blue LEDs in a restaurant dining room', sample: false },
-      { n: 'River wall by day', ind: 'hosp', svc: ['millwork', 'epoxy', 'fabrication', 'install'], src: '../../design-draft/media/wall-day.webp', alt: 'Live-edge wood feature wall with a resin river, installed in a restaurant', sample: false },
-      { n: 'River wall, warm light', ind: 'hosp', svc: ['millwork', 'epoxy', 'fabrication', 'install'], src: '../../design-draft/media/wall-amber.webp', alt: 'Resin river wall lit with amber and blue LEDs', sample: false },
-      { n: 'Installing the river wall', ind: 'hosp', svc: ['install', 'fitout'], src: '../../design-draft/media/install-crew.webp', alt: 'SnM installers fitting a live-edge feature wall in a restaurant', sample: false },
-      { n: 'Blue river table', ind: 'home', svc: ['epoxy', 'fabrication'], src: '../../design-draft/media/table-blue-v2.webp', alt: 'Live-edge slabs with a blue resin river and bark inlays', sample: false },
-      { n: 'Red river table', ind: 'home', svc: ['epoxy', 'fabrication'], src: '../../design-draft/media/table-red-v2.webp', alt: 'Live-edge slabs with a deep red resin river and bark inlays', sample: false },
-      { n: 'Bark inlay before the pour', ind: 'home', svc: ['epoxy', 'fabrication'], src: '../../design-draft/media/resin-bark-v2.webp', alt: 'Bark pieces and live-edge strips laid in a mould before a resin pour', sample: false },
-      { n: 'Office reception desk', ind: 'office', svc: ['millwork', 'install'], src: '../../design-draft/media/rec1.webp', alt: 'Office reception desk with a wood-slat feature wall', sample: true },
-      { n: 'Reception lounge', ind: 'office', svc: ['millwork', 'fitout'], src: '../../design-draft/media/rec3.webp', alt: 'Wood reception area with a lit front', sample: true },
-      { n: 'Executive office', ind: 'office', svc: ['millwork', 'fitout'], src: '../../design-draft/media/off2.webp', alt: 'Executive office with walnut millwork and lit shelving', sample: true },
-      { n: 'Retail display wall', ind: 'retail', svc: ['millwork', 'fabrication'], src: '../../design-draft/media/ret1.webp', alt: 'Retail display wall with lit shelving', sample: true },
-      { n: 'Office fit-out', ind: 'office', svc: ['fitout', 'install'], src: '../../design-draft/media/reno1.webp', alt: 'Office interior being fitted out', sample: true },
-      { n: 'Wood feature wall', ind: 'office', svc: ['millwork'], src: '../../design-draft/media/w1.webp', alt: 'Vertical slatted wood wall panels', sample: true },
-      { n: 'Kitchen in oak', ind: 'home', svc: ['millwork', 'install'], src: '../../design-draft/media/kit1.webp', alt: 'Kitchen with wood and black cabinetry', sample: true },
-      { n: 'Kitchen with island', ind: 'home', svc: ['millwork'], src: '../../design-draft/media/kit2.webp', alt: 'Wood kitchen with an island', sample: true },
-      { n: 'Vanity', ind: 'home', svc: ['millwork'], src: '../../design-draft/media/van1.webp', alt: 'Bathroom vanity in wood and white', sample: true },
-      { n: 'Walk-in closet', ind: 'home', svc: ['millwork'], src: '../../design-draft/media/clo1.webp', alt: 'Walk-in closet with lit shelving', sample: true },
-      { n: 'Walnut closet', ind: 'home', svc: ['millwork'], src: '../../design-draft/media/clo2.webp', alt: 'Walnut-panelled walk-in closet', sample: true },
-      { n: 'Media wall', ind: 'home', svc: ['millwork', 'install'], src: '../../design-draft/media/tv2.webp', alt: 'Built-in wood media wall with lit shelves', sample: true },
-      { n: 'Kitchen installation', ind: 'home', svc: ['install'], src: '../../design-draft/media/inst3.webp', alt: 'Kitchen cabinets being installed', sample: true },
-      { n: 'CNC machining', ind: '', svc: ['fabrication'], src: '../../design-draft/media/cnc1.webp', alt: 'CNC machine cutting a wood panel', sample: true },
-      { n: 'Spray finishing', ind: '', svc: ['fabrication'], src: '../../design-draft/media/fin1.webp', alt: 'Spray finishing a wood panel', sample: true },
-      { n: '3D design', ind: '', svc: ['design'], src: '../../design-draft/media/cad1.webp', alt: 'Designer working on a 3D model in CAD', sample: true },
-      { n: 'Drawings at the workstation', ind: '', svc: ['design'], src: '../../design-draft/media/cad2.webp', alt: 'Drawings and a monitor at a design workstation', sample: true }
+      { n: 'Resin river feature wall', ind: 'hosp', svc: ['millwork', 'epoxy', 'fabrication', 'install'], src: '/design-draft/media/wall-blue.webp', alt: 'Resin river feature wall lit with blue LEDs in a restaurant dining room', sample: false },
+      { n: 'River wall by day', ind: 'hosp', svc: ['millwork', 'epoxy', 'fabrication', 'install'], src: '/design-draft/media/wall-day.webp', alt: 'Live-edge wood feature wall with a resin river, installed in a restaurant', sample: false },
+      { n: 'River wall, warm light', ind: 'hosp', svc: ['millwork', 'epoxy', 'fabrication', 'install'], src: '/design-draft/media/wall-amber.webp', alt: 'Resin river wall lit with amber and blue LEDs', sample: false },
+      { n: 'Installing the river wall', ind: 'hosp', svc: ['install', 'fitout'], src: '/design-draft/media/install-crew.webp', alt: 'SnM installers fitting a live-edge feature wall in a restaurant', sample: false },
+      { n: 'Blue river table', ind: 'home', svc: ['epoxy', 'fabrication'], src: '/design-draft/media/table-blue-v2.webp', alt: 'Live-edge slabs with a blue resin river and bark inlays', sample: false },
+      { n: 'Red river table', ind: 'home', svc: ['epoxy', 'fabrication'], src: '/design-draft/media/table-red-v2.webp', alt: 'Live-edge slabs with a deep red resin river and bark inlays', sample: false },
+      { n: 'Bark inlay before the pour', ind: 'home', svc: ['epoxy', 'fabrication'], src: '/design-draft/media/resin-bark-v2.webp', alt: 'Bark pieces and live-edge strips laid in a mould before a resin pour', sample: false },
+      { n: 'Office reception desk', ind: 'office', svc: ['millwork', 'install'], src: '/design-draft/media/rec1.webp', alt: 'Office reception desk with a wood-slat feature wall', sample: true },
+      { n: 'Reception lounge', ind: 'office', svc: ['millwork', 'fitout'], src: '/design-draft/media/rec3.webp', alt: 'Wood reception area with a lit front', sample: true },
+      { n: 'Executive office', ind: 'office', svc: ['millwork', 'fitout'], src: '/design-draft/media/off2.webp', alt: 'Executive office with walnut millwork and lit shelving', sample: true },
+      { n: 'Retail display wall', ind: 'retail', svc: ['millwork', 'fabrication'], src: '/design-draft/media/ret1.webp', alt: 'Retail display wall with lit shelving', sample: true },
+      { n: 'Office fit-out', ind: 'office', svc: ['fitout', 'install'], src: '/design-draft/media/reno1.webp', alt: 'Office interior being fitted out', sample: true },
+      { n: 'Wood feature wall', ind: 'office', svc: ['millwork'], src: '/design-draft/media/w1.webp', alt: 'Vertical slatted wood wall panels', sample: true },
+      { n: 'Kitchen in oak', ind: 'home', svc: ['millwork', 'install'], src: '/design-draft/media/kit1.webp', alt: 'Kitchen with wood and black cabinetry', sample: true },
+      { n: 'Kitchen with island', ind: 'home', svc: ['millwork'], src: '/design-draft/media/kit2.webp', alt: 'Wood kitchen with an island', sample: true },
+      { n: 'Vanity', ind: 'home', svc: ['millwork'], src: '/design-draft/media/van1.webp', alt: 'Bathroom vanity in wood and white', sample: true },
+      { n: 'Walk-in closet', ind: 'home', svc: ['millwork'], src: '/design-draft/media/clo1.webp', alt: 'Walk-in closet with lit shelving', sample: true },
+      { n: 'Walnut closet', ind: 'home', svc: ['millwork'], src: '/design-draft/media/clo2.webp', alt: 'Walnut-panelled walk-in closet', sample: true },
+      { n: 'Media wall', ind: 'home', svc: ['millwork', 'install'], src: '/design-draft/media/tv2.webp', alt: 'Built-in wood media wall with lit shelves', sample: true },
+      { n: 'Kitchen installation', ind: 'home', svc: ['install'], src: '/design-draft/media/inst3.webp', alt: 'Kitchen cabinets being installed', sample: true },
+      { n: 'CNC machining', ind: '', svc: ['fabrication'], src: '/design-draft/media/cnc1.webp', alt: 'CNC machine cutting a wood panel', sample: true },
+      { n: 'Spray finishing', ind: '', svc: ['fabrication'], src: '/design-draft/media/fin1.webp', alt: 'Spray finishing a wood panel', sample: true },
+      { n: '3D design', ind: '', svc: ['design'], src: '/design-draft/media/cad1.webp', alt: 'Designer working on a 3D model in CAD', sample: true },
+      { n: 'Drawings at the workstation', ind: '', svc: ['design'], src: '/design-draft/media/cad2.webp', alt: 'Drawings and a monitor at a design workstation', sample: true }
     ];
     const indLabel = Object.fromEntries(IND), svcLabel = Object.fromEntries(SVC);
     const match = (p, ind, svc) => (ind === 'all' || p.ind === ind) && (svc === 'all' || p.svc.includes(svc));
@@ -104,8 +104,8 @@ class Component extends DCLogic {
   <div class="intro" aria-hidden="true" onClick="{{ skipIntro }}">
     <div class="intro-stage">
       <div class="intro-logo">
-        <img src="../../design-draft/media/snm-logo-v3.webp" alt="">
-        <span class="intro-shine" style="-webkit-mask-image: url(../../design-draft/media/snm-logo-v3.webp); mask-image: url(../../design-draft/media/snm-logo-v3.webp)"></span>
+        <img src="/design-draft/media/snm-logo-v3.webp" alt="">
+        <span class="intro-shine" style="-webkit-mask-image: url(/design-draft/media/snm-logo-v3.webp); mask-image: url(/design-draft/media/snm-logo-v3.webp)"></span>
         <span class="intro-edge"></span>
       </div>
       <span class="intro-tag meta">From Concept to Completion.</span>
@@ -115,47 +115,47 @@ class Component extends DCLogic {
 
 <header class="hdr">
   <div class="w hdr-in">
-    <a class="logo" href="Main.html" aria-label="SnM Millwork Manufacturing Inc., home"><img src="../../design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="210" height="72"></a>
+    <a class="logo" href="/" aria-label="SnM Millwork Manufacturing Inc., home"><img src="/design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="210" height="72"></a>
     <nav class="nav" aria-label="Main">
-      <a href="Main.html">Home</a>
-      <a class="cur" aria-current="page" href="Projects.html">Projects</a>
+      <a href="/">Home</a>
+      <a class="cur" aria-current="page" href="/projects">Projects</a>
       <div class="dd">
-        <a href="Services.html" aria-haspopup="true">Services <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
+        <a href="/services" aria-haspopup="true">Services <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
         <div class="menu">
-          <a href="Millwork.html">Millwork &amp; Cabinetry</a>
-          <a class="sig" href="Epoxy.html">Epoxy &amp; Resin</a>
-          <a href="Design.html">Design &amp; Engineering</a>
-          <a href="FitOut.html">Interior Fit-Out</a>
-          <a href="Fabrication.html">Custom Fabrication</a>
-          <a href="Installation.html">Installation</a>
-          <a href="Trades.html">Trade Coordination</a>
+          <a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a>
+          <a class="sig" href="/epoxy-resin">Epoxy &amp; Resin</a>
+          <a href="/design-engineering">Design &amp; Engineering</a>
+          <a href="/interior-fit-out">Interior Fit-Out</a>
+          <a href="/custom-fabrication">Custom Fabrication</a>
+          <a href="/installation">Installation</a>
+          <a href="/trade-coordination">Trade Coordination</a>
         </div>
       </div>
-      <a href="About.html">About</a>
-      <a class="btn" href="Quote.html">Request a Quote</a>
+      <a href="/about">About</a>
+      <a class="btn" href="/request-a-quote">Request a Quote</a>
     </nav>
-    <a class="btn hdr-q" href="Quote.html"><span>Request <span class="hq-x">a </span>Quote</span></a>
+    <a class="btn hdr-q" href="/request-a-quote"><span>Request <span class="hq-x">a </span>Quote</span></a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="{{ menuOpenStr }}" onClick="{{ toggleMenu }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button>
   </div>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <nav class="mnav" aria-label="Mobile">
-      <a href="Main.html">Home</a>
-      <a href="Projects.html" aria-current="page">Projects</a>
+      <a href="/">Home</a>
+      <a href="/projects" aria-current="page">Projects</a>
       <details class="mnav-dd">
         <summary>Services<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
         <div class="mnav-sub">
-          <a href="Services.html">All services</a>
-        <a href="Millwork.html">Millwork &amp; Cabinetry</a>
-        <a href="Epoxy.html">Epoxy &amp; Resin</a>
-        <a href="Design.html">Design &amp; Engineering</a>
-        <a href="FitOut.html">Interior Fit-Out</a>
-        <a href="Fabrication.html">Custom Fabrication</a>
-        <a href="Installation.html">Installation</a>
-        <a href="Trades.html">Trade Coordination</a>
+          <a href="/services">All services</a>
+        <a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a>
+        <a href="/epoxy-resin">Epoxy &amp; Resin</a>
+        <a href="/design-engineering">Design &amp; Engineering</a>
+        <a href="/interior-fit-out">Interior Fit-Out</a>
+        <a href="/custom-fabrication">Custom Fabrication</a>
+        <a href="/installation">Installation</a>
+        <a href="/trade-coordination">Trade Coordination</a>
         </div>
       </details>
-      <a href="About.html">About</a>
-      <a class="btn" href="Quote.html">Request a Quote</a>
+      <a href="/about">About</a>
+      <a class="btn" href="/request-a-quote">Request a Quote</a>
     </nav>
   </sc-if>
 </header>
@@ -163,7 +163,7 @@ class Component extends DCLogic {
 <main>
 
 <section class="page-hero page-hero-sm">
-  <img class="cover" src="../../design-draft/media/wall-blue.webp" alt="">
+  <img class="cover" src="/design-draft/media/wall-blue.webp" alt="">
   <div class="w" style="display: flex; flex-direction: column; gap: 22px">
     <span class="meta" style="color: var(--accent)">Selected work</span>
     <h1 class="d1" style="max-width: 900px">Made once, for real <span class="sf">rooms.</span></h1>
@@ -182,8 +182,8 @@ class Component extends DCLogic {
       <p class="p" style="grid-column: 8 / span 5">A resin river feature wall for a restaurant dining room. Drawn, built in our shop and installed by our own crew.</p>
     </div>
     <div class="cmp" ref="{{ cmpRef }}" style="--pos: {{ cmpPos }}%">
-      <img class="cmp-after" src="../../design-draft/media/cmp-after.webp" alt="After: the finished resin river feature wall above the dining booths" loading="lazy">
-      <div class="cmp-before"><img src="../../design-draft/media/cmp-before-v2.webp" alt="Before: the bare dining room wall as our crew starts the install" loading="lazy"></div>
+      <img class="cmp-after" src="/design-draft/media/cmp-after.webp" alt="After: the finished resin river feature wall above the dining booths" loading="lazy">
+      <div class="cmp-before"><img src="/design-draft/media/cmp-before-v2.webp" alt="Before: the bare dining room wall as our crew starts the install" loading="lazy"></div>
       <span class="cmp-tag cmp-l meta">Before</span>
       <span class="cmp-tag cmp-r meta">After</span>
       <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 6l-5 5 5 5M14 6l5 5-5 5"/></svg></span></span>
@@ -229,13 +229,13 @@ class Component extends DCLogic {
 </section>
 
 <section class="s cta-band">
-  <div class="cta-bg" style="background-image: url(../../design-draft/media/stock/stock-tools.webp)"></div>
+  <div class="cta-bg" style="background-image: url(/design-draft/media/stock/stock-tools.webp)"></div>
   <div class="w stk" style="display: flex; justify-content: space-between; align-items: center; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 18px; max-width: 640px">
       <h2 class="d2"><span class="wd"><i style="--i:1">Have</i></span> <span class="wd"><i style="--i:2">a</i></span> <span class="wd"><i style="--i:3">room</i></span> <span class="wd"><i style="--i:4">in</i></span> <span class="sf"><span class="wd"><i style="--i:5">mind?</i></span></span></h2>
       <p class="p">Tell us about the space. We&rsquo;ll reply with questions and a budget range.</p>
     </div>
-    <a class="btn pulse" href="Quote.html">Request a Quote</a>
+    <a class="btn pulse" href="/request-a-quote">Request a Quote</a>
   </div>
 </section>
 
@@ -260,11 +260,11 @@ class Component extends DCLogic {
   <div class="ftr">
     <div class="w ftr-g">
       <div style="display: flex; flex-direction: column; gap: 16px">
-        <img src="../../design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="220" height="72" style="width: 220px; height: auto">
+        <img src="/design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="220" height="72" style="width: 220px; height: auto">
         <p style="margin: 0; max-width: 300px">Custom Millwork. Innovative Design. Complete Building Solutions. From Concept to Completion.</p>
       </div>
-      <nav aria-label="Footer"><h2 class="meta">Explore</h2><a href="Projects.html">Projects</a><a href="Commercial.html">Commercial</a><a href="Residential.html">Residential</a><a href="Services.html">Services</a><a href="About.html">About</a><a href="Quote.html">Request a Quote</a></nav>
-      <div><h2 class="meta">Services</h2><a href="Millwork.html">Millwork &amp; Cabinetry</a><a href="Epoxy.html">Epoxy &amp; Resin</a><a href="Design.html">Design &amp; Engineering</a><a href="FitOut.html">Interior Fit-Out</a><a href="Fabrication.html">Custom Fabrication</a><a href="Installation.html">Installation</a><a href="Trades.html">Trade Coordination</a></div>
+      <nav aria-label="Footer"><h2 class="meta">Explore</h2><a href="/projects">Projects</a><a href="/commercial-epoxy">Commercial</a><a href="/residential-epoxy">Residential</a><a href="/services">Services</a><a href="/about">About</a><a href="/request-a-quote">Request a Quote</a></nav>
+      <div><h2 class="meta">Services</h2><a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a><a href="/epoxy-resin">Epoxy &amp; Resin</a><a href="/design-engineering">Design &amp; Engineering</a><a href="/interior-fit-out">Interior Fit-Out</a><a href="/custom-fabrication">Custom Fabrication</a><a href="/installation">Installation</a><a href="/trade-coordination">Trade Coordination</a></div>
       <div><h2 class="meta">Contact</h2><a href="tel:+16478326095">(647) 832-6095</a><a href="mailto:[EMAIL]">[Email]</a><span style="display: block; padding: 5px 0">[Workshop address]</span><span style="display: block; padding: 5px 0">[Hours]</span></div>
     </div>
     <div class="w ftr-b"><span>© {{ year }} SnM Millwork Manufacturing Inc.</span><span>[Instagram] [LinkedIn]</span><a class="by-cyb" href="https://cybrometive.com/" target="_blank" rel="noopener">Website by Cybrometive</a></div>
@@ -272,4 +272,4 @@ class Component extends DCLogic {
 </footer>
 
 </div>
-</template><div id="root"></div><nav class="mbar" data-hide aria-label="Quick actions"><a class="mb-call" href="tel:+16478326095" aria-label="Call SnM Millwork"><svg width="21" height="21" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg></a><a class="mb-quote" href="Quote.html"><span>Request a Quote</span><i class="mb-go" aria-hidden="true">&rarr;</i></a></nav><script src="scroll-fx.js"></script></body></html>
+</template><div id="root"></div><nav class="mbar" data-hide aria-label="Quick actions"><a class="mb-call" href="tel:+16478326095" aria-label="Call SnM Millwork"><svg width="21" height="21" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg></a><a class="mb-quote" href="/request-a-quote"><span>Request a Quote</span><i class="mb-go" aria-hidden="true">&rarr;</i></a></nav><script src="/studio-a7k2/preview/scroll-fx.js"></script></body></html>

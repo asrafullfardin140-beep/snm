@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SnM Millwork Manufacturing | Custom Millwork, Cabinetry and Epoxy Resin</title><meta name="description" content="SnM Millwork Manufacturing designs, builds and installs custom millwork, cabinetry, epoxy resin pieces and interior fit-outs for businesses and homes. From Concept to Completion."><link rel="icon" type="image/png" href="../../design-draft/media/favicon-64.png"><link rel="apple-touch-icon" href="../../design-draft/media/favicon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="snm.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SnM Millwork Manufacturing | Custom Millwork, Cabinetry and Epoxy Resin</title><meta name="description" content="SnM Millwork Manufacturing designs, builds and installs custom millwork, cabinetry, epoxy resin pieces and interior fit-outs for businesses and homes. From Concept to Completion."><link rel="icon" type="image/png" href="/design-draft/media/favicon-64.png"><link rel="apple-touch-icon" href="/design-draft/media/favicon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/studio-a7k2/preview/snm.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>body{margin:0;background:#FFFFFF}</style>
-<script src="runtime.js"></script><script>
+<script src="/studio-a7k2/preview/runtime.js"></script><script>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -19,15 +19,15 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const slides = [
-      { src: '../../design-draft/media/wall-blue-slide.webp', alt: 'Resin river feature wall with blue LED lighting in a restaurant', kind: 'Commercial', name: 'Resin river feature wall' },
-      { src: '../../design-draft/media/library/ai-wall-staged.webp', alt: 'Resin river feature wall above red leather booths in a restaurant', kind: 'Commercial', name: 'Restaurant feature wall' },
-      { src: '../../design-draft/media/shop1.webp', alt: 'Woodworking shop with table saw and stacked lumber', kind: 'Our shop', name: '[Built in our own shop]' },
-      { src: '../../design-draft/media/rec1.webp', alt: 'Reception desk with a wood-slat feature wall', kind: 'Commercial', name: '[Office reception desk]' },
-      { src: '../../design-draft/media/table-blue-v2.webp', alt: 'Live-edge slabs with a blue resin river and bark inlays', kind: 'Epoxy & Resin', name: 'Blue river table' },
-      { src: '../../design-draft/media/table-red-v2.webp', alt: 'Live-edge slabs with a deep red resin river and bark inlays', kind: 'Epoxy & Resin', name: 'Red river table' },
-      { src: '../../design-draft/media/off2.webp', alt: 'Executive office with walnut millwork and lit shelving', kind: 'Commercial', name: '[Executive office millwork]' },
-      { src: '../../design-draft/media/kit1.webp', alt: 'Kitchen with wood and black cabinetry', kind: 'Residential', name: '[Wood and black kitchen]' },
-      { src: '../../design-draft/media/cnc1.webp', alt: 'CNC machine cutting a wood panel', kind: 'Fabrication', name: '[CNC precision cutting]' }
+      { src: '/design-draft/media/wall-blue-slide.webp', alt: 'Resin river feature wall with blue LED lighting in a restaurant', kind: 'Commercial', name: 'Resin river feature wall' },
+      { src: '/design-draft/media/library/ai-wall-staged.webp', alt: 'Resin river feature wall above red leather booths in a restaurant', kind: 'Commercial', name: 'Restaurant feature wall' },
+      { src: '/design-draft/media/shop1.webp', alt: 'Woodworking shop with table saw and stacked lumber', kind: 'Our shop', name: '[Built in our own shop]' },
+      { src: '/design-draft/media/rec1.webp', alt: 'Reception desk with a wood-slat feature wall', kind: 'Commercial', name: '[Office reception desk]' },
+      { src: '/design-draft/media/table-blue-v2.webp', alt: 'Live-edge slabs with a blue resin river and bark inlays', kind: 'Epoxy & Resin', name: 'Blue river table' },
+      { src: '/design-draft/media/table-red-v2.webp', alt: 'Live-edge slabs with a deep red resin river and bark inlays', kind: 'Epoxy & Resin', name: 'Red river table' },
+      { src: '/design-draft/media/off2.webp', alt: 'Executive office with walnut millwork and lit shelving', kind: 'Commercial', name: '[Executive office millwork]' },
+      { src: '/design-draft/media/kit1.webp', alt: 'Kitchen with wood and black cabinetry', kind: 'Residential', name: '[Wood and black kitchen]' },
+      { src: '/design-draft/media/cnc1.webp', alt: 'CNC machine cutting a wood panel', kind: 'Fabrication', name: '[CNC precision cutting]' }
     ].map((x, i) => ({ ...x, pos: (i + 1) + ' of 6', cls: 'slide ' + (i % 2 ? 'kb-out' : 'kb-in') + (i === s.slide ? ' on' : '') }));
     const reviews = [
       { q: 'They turned a rough sketch into a reception desk our whole office talks about. On time, on budget, and the install crew left the site spotless.', name: '[Sample: Daniel R.]', meta: 'Commercial, office reception' },
@@ -118,8 +118,8 @@ class Component extends DCLogic {
   <div class="intro" aria-hidden="true" onClick="{{ skipIntro }}">
     <div class="intro-stage">
       <div class="intro-logo">
-        <img src="../../design-draft/media/snm-logo-v3.webp" alt="">
-        <span class="intro-shine" style="-webkit-mask-image: url(../../design-draft/media/snm-logo-v3.webp); mask-image: url(../../design-draft/media/snm-logo-v3.webp)"></span>
+        <img src="/design-draft/media/snm-logo-v3.webp" alt="">
+        <span class="intro-shine" style="-webkit-mask-image: url(/design-draft/media/snm-logo-v3.webp); mask-image: url(/design-draft/media/snm-logo-v3.webp)"></span>
         <span class="intro-edge"></span>
       </div>
       <span class="intro-tag meta">From Concept to Completion.</span>
@@ -129,47 +129,47 @@ class Component extends DCLogic {
 
 <header class="hdr over">
   <div class="w hdr-in">
-    <a class="logo" href="Main.html" aria-label="SnM Millwork Manufacturing Inc., home"><img src="../../design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="210" height="72"></a>
+    <a class="logo" href="/" aria-label="SnM Millwork Manufacturing Inc., home"><img src="/design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="210" height="72"></a>
     <nav class="nav" aria-label="Main">
-      <a class="cur" aria-current="page" href="Main.html">Home</a>
-      <a href="Projects.html">Projects</a>
+      <a class="cur" aria-current="page" href="/">Home</a>
+      <a href="/projects">Projects</a>
       <div class="dd">
-        <a href="Services.html" aria-haspopup="true">Services <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
+        <a href="/services" aria-haspopup="true">Services <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
         <div class="menu">
-          <a href="Millwork.html">Millwork &amp; Cabinetry</a>
-          <a class="sig" href="Epoxy.html">Epoxy &amp; Resin</a>
-          <a href="Design.html">Design &amp; Engineering</a>
-          <a href="FitOut.html">Interior Fit-Out</a>
-          <a href="Fabrication.html">Custom Fabrication</a>
-          <a href="Installation.html">Installation</a>
-          <a href="Trades.html">Trade Coordination</a>
+          <a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a>
+          <a class="sig" href="/epoxy-resin">Epoxy &amp; Resin</a>
+          <a href="/design-engineering">Design &amp; Engineering</a>
+          <a href="/interior-fit-out">Interior Fit-Out</a>
+          <a href="/custom-fabrication">Custom Fabrication</a>
+          <a href="/installation">Installation</a>
+          <a href="/trade-coordination">Trade Coordination</a>
         </div>
       </div>
-      <a href="About.html">About</a>
-      <a class="btn" href="Quote.html">Request a Quote</a>
+      <a href="/about">About</a>
+      <a class="btn" href="/request-a-quote">Request a Quote</a>
     </nav>
-    <a class="btn hdr-q" href="Quote.html"><span>Request <span class="hq-x">a </span>Quote</span></a>
+    <a class="btn hdr-q" href="/request-a-quote"><span>Request <span class="hq-x">a </span>Quote</span></a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="{{ menuOpenStr }}" onClick="{{ toggleMenu }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button>
   </div>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <nav class="mnav" aria-label="Mobile">
-      <a href="Main.html">Home</a>
-      <a href="Projects.html">Projects</a>
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
       <details class="mnav-dd">
         <summary>Services<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
         <div class="mnav-sub">
-          <a href="Services.html">All services</a>
-        <a href="Millwork.html">Millwork &amp; Cabinetry</a>
-        <a href="Epoxy.html">Epoxy &amp; Resin</a>
-        <a href="Design.html">Design &amp; Engineering</a>
-        <a href="FitOut.html">Interior Fit-Out</a>
-        <a href="Fabrication.html">Custom Fabrication</a>
-        <a href="Installation.html">Installation</a>
-        <a href="Trades.html">Trade Coordination</a>
+          <a href="/services">All services</a>
+        <a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a>
+        <a href="/epoxy-resin">Epoxy &amp; Resin</a>
+        <a href="/design-engineering">Design &amp; Engineering</a>
+        <a href="/interior-fit-out">Interior Fit-Out</a>
+        <a href="/custom-fabrication">Custom Fabrication</a>
+        <a href="/installation">Installation</a>
+        <a href="/trade-coordination">Trade Coordination</a>
         </div>
       </details>
-      <a href="About.html">About</a>
-      <a class="btn" href="Quote.html">Request a Quote</a>
+      <a href="/about">About</a>
+      <a class="btn" href="/request-a-quote">Request a Quote</a>
     </nav>
   </sc-if>
 </header>
@@ -193,7 +193,7 @@ class Component extends DCLogic {
       <div class="stk" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
         <p class="lede" style="color: var(--ink)">Designed, built in our own shop and installed by one team, for commercial interiors and private homes across [service area].</p>
         <div class="stk" style="display: flex; gap: 14px; flex-wrap: wrap">
-          <a class="btn" href="Quote.html">Request a Quote</a>
+          <a class="btn" href="/request-a-quote">Request a Quote</a>
           <a class="btn btn-line" href="#work">See our work</a>
         </div>
       </div>
@@ -226,14 +226,14 @@ class Component extends DCLogic {
   <div class="w" style="display: flex; flex-direction: column; gap: 56px">
     <div class="sw-head">
       <div><span class="meta" style="color: var(--accent)">Selected work</span><h2 class="d2"><span class="wd"><i style="--i:1">Made</i></span> <span class="wd"><i style="--i:2">once,</i></span> <span class="wd"><i style="--i:3">for</i></span> <span class="wd"><i style="--i:4">one</i></span> <span class="wd"><i style="--i:5">room.</i></span></h2></div>
-      <a class="tl" href="Projects.html">See all projects</a>
+      <a class="tl" href="/projects">See all projects</a>
     </div>
     <div class="sw-grid">
-      <a class="sw-item big" href="Projects.html"><span class="sw-img"><img src="../../design-draft/media/wall-blue.webp" alt="Resin river feature wall lit with blue LEDs in a restaurant" loading="lazy"></span><span class="sw-cap"><span class="d5">Resin river feature wall</span><span class="meta">Restaurant &middot; Millwork, epoxy, installation</span></span></a>
-      <a class="sw-item" href="Projects.html"><span class="sw-img"><img src="../../design-draft/media/table-blue-v2.webp" alt="Blue resin river table" loading="lazy"></span><span class="sw-cap"><span class="d5">Blue river table</span><span class="meta">Epoxy &amp; resin</span></span></a>
-      <a class="sw-item" href="Projects.html"><span class="sw-img"><img src="../../design-draft/media/install-crew.webp" alt="SnM installers fitting the river wall" loading="lazy"></span><span class="sw-cap"><span class="d5">Installing the wall</span><span class="meta">Installation</span></span></a>
-      <a class="sw-item" href="Projects.html"><span class="sw-img"><img src="../../design-draft/media/table-red-v2.webp" alt="Red resin river table" loading="lazy"></span><span class="sw-cap"><span class="d5">Red river table</span><span class="meta">Epoxy &amp; resin</span></span></a>
-      <a class="sw-item" href="Projects.html"><span class="sw-img"><img src="../../design-draft/media/resin-bark-v2.webp" alt="Bark pieces laid in a mould before a pour" loading="lazy"></span><span class="sw-cap"><span class="d5">Before the pour</span><span class="meta">Fabrication</span></span></a>
+      <a class="sw-item big" href="/projects"><span class="sw-img"><img src="/design-draft/media/wall-blue.webp" alt="Resin river feature wall lit with blue LEDs in a restaurant" loading="lazy"></span><span class="sw-cap"><span class="d5">Resin river feature wall</span><span class="meta">Restaurant &middot; Millwork, epoxy, installation</span></span></a>
+      <a class="sw-item" href="/projects"><span class="sw-img"><img src="/design-draft/media/table-blue-v2.webp" alt="Blue resin river table" loading="lazy"></span><span class="sw-cap"><span class="d5">Blue river table</span><span class="meta">Epoxy &amp; resin</span></span></a>
+      <a class="sw-item" href="/projects"><span class="sw-img"><img src="/design-draft/media/install-crew.webp" alt="SnM installers fitting the river wall" loading="lazy"></span><span class="sw-cap"><span class="d5">Installing the wall</span><span class="meta">Installation</span></span></a>
+      <a class="sw-item" href="/projects"><span class="sw-img"><img src="/design-draft/media/table-red-v2.webp" alt="Red resin river table" loading="lazy"></span><span class="sw-cap"><span class="d5">Red river table</span><span class="meta">Epoxy &amp; resin</span></span></a>
+      <a class="sw-item" href="/projects"><span class="sw-img"><img src="/design-draft/media/resin-bark-v2.webp" alt="Bark pieces laid in a mould before a pour" loading="lazy"></span><span class="sw-cap"><span class="d5">Before the pour</span><span class="meta">Fabrication</span></span></a>
     </div>
   </div>
 </section>
@@ -241,23 +241,23 @@ class Component extends DCLogic {
 <!-- Slide story: three panels slide over each other as you scroll -->
 <section class="ss" aria-label="How we work">
   <div class="ss-stk">
-    <article class="ss-p"><img src="../../design-draft/media/stock/stock-blueprints.webp" alt="Shop drawings and floor plans on a table" loading="lazy"><div class="ss-t"><span class="meta">Step 1</span><h2 class="d2"><span class="wd"><i style="--i:1">Drawn</i></span> <span class="wd"><i style="--i:2">first.</i></span></h2><p>Every piece starts as a shop drawing, so sizes and details are agreed before anything is cut.</p></div></article>
-    <article class="ss-p"><img src="../../design-draft/media/cnc1.webp" alt="CNC machine cutting panels in the shop" loading="lazy"><div class="ss-t"><span class="meta">Step 2</span><h2 class="d2"><span class="wd"><i style="--i:1">Built</i></span> <span class="wd"><i style="--i:2">in</i></span> <span class="wd"><i style="--i:3">our</i></span> <span class="wd"><i style="--i:4">shop.</i></span></h2><p>Cut, assembled and finished in our own workshop, under one roof.</p></div></article>
-    <article class="ss-p"><img src="../../design-draft/media/install-crew.webp" alt="SnM installers fitting a feature wall" loading="lazy"><div class="ss-t"><span class="meta">Step 3</span><h2 class="d2"><span class="wd"><i style="--i:1">Installed</i></span> <span class="wd"><i style="--i:2">by</i></span> <span class="wd"><i style="--i:3">one</i></span> <span class="wd"><i style="--i:4">team.</i></span></h2><p>The people who built it fit it, so the finish you approved is the finish on site.</p></div></article>
+    <article class="ss-p"><img src="/design-draft/media/stock/stock-blueprints.webp" alt="Shop drawings and floor plans on a table" loading="lazy"><div class="ss-t"><span class="meta">Step 1</span><h2 class="d2"><span class="wd"><i style="--i:1">Drawn</i></span> <span class="wd"><i style="--i:2">first.</i></span></h2><p>Every piece starts as a shop drawing, so sizes and details are agreed before anything is cut.</p></div></article>
+    <article class="ss-p"><img src="/design-draft/media/cnc1.webp" alt="CNC machine cutting panels in the shop" loading="lazy"><div class="ss-t"><span class="meta">Step 2</span><h2 class="d2"><span class="wd"><i style="--i:1">Built</i></span> <span class="wd"><i style="--i:2">in</i></span> <span class="wd"><i style="--i:3">our</i></span> <span class="wd"><i style="--i:4">shop.</i></span></h2><p>Cut, assembled and finished in our own workshop, under one roof.</p></div></article>
+    <article class="ss-p"><img src="/design-draft/media/install-crew.webp" alt="SnM installers fitting a feature wall" loading="lazy"><div class="ss-t"><span class="meta">Step 3</span><h2 class="d2"><span class="wd"><i style="--i:1">Installed</i></span> <span class="wd"><i style="--i:2">by</i></span> <span class="wd"><i style="--i:3">one</i></span> <span class="wd"><i style="--i:4">team.</i></span></h2><p>The people who built it fit it, so the finish you approved is the finish on site.</p></div></article>
   </div>
 </section>
 
 <!-- 2. Two audiences -->
 <section id="work" class="s" style="padding-top: 0">
   <div class="w g" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px">
-    <a href="Commercial.html" style="grid-column: 1 / span 7; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 22px">
-      <img class="cover r-32" src="../../design-draft/media/rec1.webp" alt="Office reception desk with a wood-slat feature wall" style="height: auto">
+    <a href="/commercial-epoxy" style="grid-column: 1 / span 7; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 22px">
+      <img class="cover r-32" src="/design-draft/media/rec1.webp" alt="Office reception desk with a wood-slat feature wall" style="height: auto">
       <h2 class="d3"><span class="wd"><i style="--i:1">For</i></span> <span class="wd"><i style="--i:2">builders</i></span> <span class="wd"><i style="--i:3">and</i></span> <span class="sf"><span class="wd"><i style="--i:4">designers</i></span></span></h2>
       <p class="p">Shop drawings, tender pricing and installs that keep to your schedule, for offices, retail, hospitality, healthcare and institutions.</p>
       <span class="tl" style="align-self: flex-start">Commercial work</span>
     </a>
-    <a href="Residential.html" style="grid-column: 8 / span 5; margin-top: 160px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 22px">
-      <img class="cover r-45" src="../../design-draft/media/clo1.webp" alt="Walk-in dressing room with lit shelving" style="height: auto">
+    <a href="/residential-epoxy" style="grid-column: 8 / span 5; margin-top: 160px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 22px">
+      <img class="cover r-45" src="/design-draft/media/clo1.webp" alt="Walk-in dressing room with lit shelving" style="height: auto">
       <h2 class="d3"><span class="wd"><i style="--i:1">For</i></span> <span class="sf"><span class="wd"><i style="--i:2">homeowners</i></span></span></h2>
       <p class="p">Kitchens, vanities, closets and built-ins, measured and made for your home.</p>
       <span class="tl" style="align-self: flex-start">Residential work</span>
@@ -276,8 +276,8 @@ class Component extends DCLogic {
       <p class="p" style="grid-column: 8 / span 5">A resin river feature wall for a restaurant dining room. Drawn, built in our shop and installed by our own crew.</p>
     </div>
     <div class="cmp" ref="{{ cmpRef }}" style="--pos: {{ cmpPos }}%">
-      <img class="cmp-after" src="../../design-draft/media/cmp-after.webp" alt="After: the finished resin river feature wall above the dining booths" loading="lazy">
-      <div class="cmp-before"><img src="../../design-draft/media/cmp-before-v2.webp" alt="Before: the bare dining room wall as our crew starts the install" loading="lazy"></div>
+      <img class="cmp-after" src="/design-draft/media/cmp-after.webp" alt="After: the finished resin river feature wall above the dining booths" loading="lazy">
+      <div class="cmp-before"><img src="/design-draft/media/cmp-before-v2.webp" alt="Before: the bare dining room wall as our crew starts the install" loading="lazy"></div>
       <span class="cmp-tag cmp-l meta">Before</span>
       <span class="cmp-tag cmp-r meta">After</span>
       <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 6l-5 5 5 5M14 6l5 5-5 5"/></svg></span></span>
@@ -296,7 +296,7 @@ class Component extends DCLogic {
   <div class="x3d-stk">
     <div class="x3d-copy"><div class="w"><h2 class="d2"><span class="wd"><i style="--i:1">From</i></span> <span class="wd"><i style="--i:2">drawing</i></span> <span class="wd"><i style="--i:3">to</i></span> <span class="sf"><span class="wd"><i style="--i:4">finished</i></span> <span class="wd"><i style="--i:5">room.</i></span></span></h2><p class="p">Every kitchen, vanity and feature wall starts as a drawing you approve, and is built exactly as drawn.</p></div></div>
     <div class="x3d-fit"><div class="x3d-obj"><div class="p3 fl" style="width:520px;height:340px;margin:-170px 0 0 -260px;transform:rotateX(90deg)"></div><div class="piv" style="transform:translate3d(0px,0px,-170px) rotateX(calc((1 - var(--kw)) * 90deg))"><div class="p3 wl" style="width:520px;height:240px;margin:-240px 0 0 -260px;transform:none"></div></div><div class="piv" style="transform:translate3d(-260px,0px,0px) rotateZ(calc((1 - var(--kw)) * -90deg))"><div class="p3 wl" style="width:340px;height:240px;margin:-240px 0 0 -170px;transform:rotateY(90deg)"></div></div><div class="piv" style="transform:translate3d(260px,0px,0px) rotateZ(calc((1 - var(--kw)) * 90deg))"><div class="p3 wl" style="width:340px;height:240px;margin:-240px 0 0 -170px;transform:rotateY(90deg)"></div></div><div class="p3 bx f" style="width:92px;height:100px;margin:-50px 0 0 -46px;transform:translate3d(-176px,calc(var(--kc) * -44px),-108px) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(-222px,calc(var(--kc) * -44px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(-130px,calc(var(--kc) * -44px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx t" style="width:92px;height:62px;margin:-31px 0 0 -46px;transform:translate3d(-176px,calc(var(--kc) * -88px),-139.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:92px;height:100px;margin:-50px 0 0 -46px;transform:translate3d(-176px,calc(var(--kc) * -175px),-135px) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx s" style="width:34px;height:100px;margin:-50px 0 0 -17px;transform:translate3d(-222px,calc(var(--kc) * -175px),-152.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx s" style="width:34px;height:100px;margin:-50px 0 0 -17px;transform:translate3d(-130px,calc(var(--kc) * -175px),-152.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx t" style="width:92px;height:34px;margin:-17px 0 0 -46px;transform:translate3d(-176px,calc(var(--kc) * -210px),-152.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:92px;height:100px;margin:-50px 0 0 -46px;transform:translate3d(-80px,calc(var(--kc) * -44px),-108px) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(-126px,calc(var(--kc) * -44px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(-34px,calc(var(--kc) * -44px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx t" style="width:92px;height:62px;margin:-31px 0 0 -46px;transform:translate3d(-80px,calc(var(--kc) * -88px),-139.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:92px;height:100px;margin:-50px 0 0 -46px;transform:translate3d(-80px,calc(var(--kc) * -175px),-135px) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx s" style="width:34px;height:100px;margin:-50px 0 0 -17px;transform:translate3d(-126px,calc(var(--kc) * -175px),-152.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx s" style="width:34px;height:100px;margin:-50px 0 0 -17px;transform:translate3d(-34px,calc(var(--kc) * -175px),-152.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx t" style="width:92px;height:34px;margin:-17px 0 0 -46px;transform:translate3d(-80px,calc(var(--kc) * -210px),-152.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:92px;height:100px;margin:-50px 0 0 -46px;transform:translate3d(16px,calc(var(--kc) * -44px),-108px) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(-30px,calc(var(--kc) * -44px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(62px,calc(var(--kc) * -44px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx t" style="width:92px;height:62px;margin:-31px 0 0 -46px;transform:translate3d(16px,calc(var(--kc) * -88px),-139.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:92px;height:100px;margin:-50px 0 0 -46px;transform:translate3d(16px,calc(var(--kc) * -175px),-135px) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx s" style="width:34px;height:100px;margin:-50px 0 0 -17px;transform:translate3d(-30px,calc(var(--kc) * -175px),-152.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx s" style="width:34px;height:100px;margin:-50px 0 0 -17px;transform:translate3d(62px,calc(var(--kc) * -175px),-152.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx t" style="width:92px;height:34px;margin:-17px 0 0 -46px;transform:translate3d(16px,calc(var(--kc) * -210px),-152.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:92px;height:100px;margin:-50px 0 0 -46px;transform:translate3d(112px,calc(var(--kc) * -44px),-108px) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(66px,calc(var(--kc) * -44px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(158px,calc(var(--kc) * -44px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx t" style="width:92px;height:62px;margin:-31px 0 0 -46px;transform:translate3d(112px,calc(var(--kc) * -88px),-139.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:92px;height:100px;margin:-50px 0 0 -46px;transform:translate3d(112px,calc(var(--kc) * -175px),-135px) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx s" style="width:34px;height:100px;margin:-50px 0 0 -17px;transform:translate3d(66px,calc(var(--kc) * -175px),-152.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx s" style="width:34px;height:100px;margin:-50px 0 0 -17px;transform:translate3d(158px,calc(var(--kc) * -175px),-152.0px) rotateY(90deg) scaleY(calc(var(--kc) * 0.7 + .002))"></div><div class="p3 bx t" style="width:92px;height:34px;margin:-17px 0 0 -46px;transform:translate3d(112px,calc(var(--kc) * -210px),-152.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:84px;height:100px;margin:-50px 0 0 -42px;transform:translate3d(212px,calc(var(--kc) * -105px),-108px) scaleY(calc(var(--kc) * 2.1 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(170px,calc(var(--kc) * -105px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 2.1 + .002))"></div><div class="p3 bx s" style="width:62px;height:100px;margin:-50px 0 0 -31px;transform:translate3d(254px,calc(var(--kc) * -105px),-139.0px) rotateY(90deg) scaleY(calc(var(--kc) * 2.1 + .002))"></div><div class="p3 bx t" style="width:84px;height:62px;margin:-31px 0 0 -42px;transform:translate3d(212px,calc(var(--kc) * -210px),-139.0px) rotateX(90deg)"></div><div class="p3 bx f" style="width:200px;height:100px;margin:-50px 0 0 -100px;transform:translate3d(-20px,calc(var(--kc) * -44px),88px) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:76px;height:100px;margin:-50px 0 0 -38px;transform:translate3d(-120px,calc(var(--kc) * -44px),50px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx s" style="width:76px;height:100px;margin:-50px 0 0 -38px;transform:translate3d(80px,calc(var(--kc) * -44px),50px) rotateY(90deg) scaleY(calc(var(--kc) * 0.88 + .002))"></div><div class="p3 bx t" style="width:200px;height:76px;margin:-38px 0 0 -100px;transform:translate3d(-20px,calc(var(--kc) * -88px),50px) rotateX(90deg)"></div></div></div>
-    <div class="x3d-photo" style="background-image: url(../../design-draft/media/kit1.webp)"></div>
+    <div class="x3d-photo" style="background-image: url(/design-draft/media/kit1.webp)"></div>
     <div class="x3d-cap w"><span class="x3d-c c0"><b>The drawing</b><span>A flat floor plan, straight from the shop drawing.</span></span><span class="x3d-c c1"><b>The walls fold up</b><span>The room takes shape from the plan.</span></span><span class="x3d-c c2"><b>The cabinets rise</b><span>Every unit built to the drawing you approved.</span></span><span class="x3d-c c3"><b>The finished room</b><span>What was drawn is what gets installed.</span></span></div>
   </div>
 </section>
@@ -306,13 +306,13 @@ class Component extends DCLogic {
   <div class="w" style="display: flex; flex-direction: column; gap: 48px">
     <h2 class="d2" style="max-width: 760px"><span class="wd"><i style="--i:1">Everything</i></span> <span class="wd"><i style="--i:2">from</i></span> <span class="wd"><i style="--i:3">the</i></span> <span class="wd"><i style="--i:4">first</i></span> <span class="wd"><i style="--i:5">sketch</i></span> <span class="wd"><i style="--i:6">to</i></span> <span class="wd"><i style="--i:7">the</i></span> <span class="wd"><i style="--i:8">last</i></span> <span class="sf"><span class="wd"><i style="--i:9">hinge.</i></span></span></h2>
     <div class="svc-list">
-      <a class="svc-r" href="Millwork.html"><span class="svc-t">Millwork &amp; Cabinetry</span><span class="svc-d">Cabinets, panelling, counters and architectural woodwork.</span><span class="svc-i"><img src="../../design-draft/media/kit1.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
-      <a class="svc-r" href="Epoxy.html"><span class="svc-t">Epoxy &amp; Resin</span><span class="svc-d">River tables, bar tops and one-of-one feature pieces.</span><span class="svc-i"><img src="../../design-draft/media/table-blue-v2.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
-      <a class="svc-r" href="Design.html"><span class="svc-t">Design &amp; Engineering</span><span class="svc-d">Concepts, 3D models and shop drawings you approve first.</span><span class="svc-i"><img src="../../design-draft/media/cad1.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
-      <a class="svc-r" href="FitOut.html"><span class="svc-t">Interior Fit-Out</span><span class="svc-d">Complete interiors, coordinated with your other trades.</span><span class="svc-i"><img src="../../design-draft/media/off2.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
-      <a class="svc-r" href="Fabrication.html"><span class="svc-t">Custom Fabrication</span><span class="svc-d">One-off and repeat pieces made in our own workshop.</span><span class="svc-i"><img src="../../design-draft/media/cnc1.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
-      <a class="svc-r" href="Installation.html"><span class="svc-t">Installation</span><span class="svc-d">Our own crew fits what we build, from site measure to sign-off.</span><span class="svc-i"><img src="../../design-draft/media/inst1.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
-      <a class="svc-r" href="Trades.html"><span class="svc-t">Trade Coordination</span><span class="svc-d">One schedule and one site lead across your other trades.</span><span class="svc-i"><img src="../../design-draft/media/stock/stock-crew.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
+      <a class="svc-r" href="/millwork-cabinetry"><span class="svc-t">Millwork &amp; Cabinetry</span><span class="svc-d">Cabinets, panelling, counters and architectural woodwork.</span><span class="svc-i"><img src="/design-draft/media/kit1.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
+      <a class="svc-r" href="/epoxy-resin"><span class="svc-t">Epoxy &amp; Resin</span><span class="svc-d">River tables, bar tops and one-of-one feature pieces.</span><span class="svc-i"><img src="/design-draft/media/table-blue-v2.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
+      <a class="svc-r" href="/design-engineering"><span class="svc-t">Design &amp; Engineering</span><span class="svc-d">Concepts, 3D models and shop drawings you approve first.</span><span class="svc-i"><img src="/design-draft/media/cad1.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
+      <a class="svc-r" href="/interior-fit-out"><span class="svc-t">Interior Fit-Out</span><span class="svc-d">Complete interiors, coordinated with your other trades.</span><span class="svc-i"><img src="/design-draft/media/off2.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
+      <a class="svc-r" href="/custom-fabrication"><span class="svc-t">Custom Fabrication</span><span class="svc-d">One-off and repeat pieces made in our own workshop.</span><span class="svc-i"><img src="/design-draft/media/cnc1.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
+      <a class="svc-r" href="/installation"><span class="svc-t">Installation</span><span class="svc-d">Our own crew fits what we build, from site measure to sign-off.</span><span class="svc-i"><img src="/design-draft/media/inst1.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
+      <a class="svc-r" href="/trade-coordination"><span class="svc-t">Trade Coordination</span><span class="svc-d">One schedule and one site lead across your other trades.</span><span class="svc-i"><img src="/design-draft/media/stock/stock-crew.webp" alt="" loading="lazy"></span><span class="svc-a" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h11M10 5l4 4-4 4"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -321,7 +321,7 @@ class Component extends DCLogic {
 <section class="x3d slabs" data-x3d="slabs" aria-label="Finishes">
   <div class="x3d-stk">
     <div class="x3d-copy"><div class="w"><h2 class="d2"><span class="wd"><i style="--i:1">Finishes</i></span> <span class="wd"><i style="--i:2">you</i></span> <span class="wd"><i style="--i:3">can</i></span> <span class="wd"><i style="--i:4">almost</i></span> <span class="sf"><span class="wd"><i style="--i:5">feel.</i></span></span></h2><p class="p">Hardwoods, veneers, lacquer and resin, each finished in our own shop and checked in the light before it leaves.</p></div></div>
-    <div class="x3d-fit"><div class="x3d-obj"><figure class="slab" style="--x: -240"><img src="../../design-draft/media/fin1.webp" alt="Edges and joints" loading="lazy"><figcaption>Edges and joints</figcaption></figure><figure class="slab" style="--x: 0"><img src="../../design-draft/media/resin-bark.webp" alt="Resin and bark" loading="lazy"><figcaption>Resin and bark</figcaption></figure><figure class="slab" style="--x: 240"><img src="../../design-draft/media/table-red.webp" alt="Red resin" loading="lazy"><figcaption>Red resin</figcaption></figure></div></div>
+    <div class="x3d-fit"><div class="x3d-obj"><figure class="slab" style="--x: -240"><img src="/design-draft/media/fin1.webp" alt="Edges and joints" loading="lazy"><figcaption>Edges and joints</figcaption></figure><figure class="slab" style="--x: 0"><img src="/design-draft/media/resin-bark.webp" alt="Resin and bark" loading="lazy"><figcaption>Resin and bark</figcaption></figure><figure class="slab" style="--x: 240"><img src="/design-draft/media/table-red.webp" alt="Red resin" loading="lazy"><figcaption>Red resin</figcaption></figure></div></div>
   </div>
 </section>
 
@@ -353,14 +353,14 @@ class Component extends DCLogic {
 
 <!-- 9. Closing CTA -->
 <section class="s cta-band">
-  <div class="cta-bg" style="background-image: url(../../design-draft/media/wall-day.webp)"></div>
+  <div class="cta-bg" style="background-image: url(/design-draft/media/wall-day.webp)"></div>
   <div class="w stk" style="display: flex; justify-content: space-between; align-items: center; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 18px; max-width: 640px">
       <h2 class="d2"><span class="wd"><i style="--i:1">Tell</i></span> <span class="wd"><i style="--i:2">us</i></span> <span class="wd"><i style="--i:3">what</i></span> <span class="wd"><i style="--i:4">you're</i></span> <span class="sf"><span class="wd"><i style="--i:5">building.</i></span></span></h2>
       <p class="p">Send drawings, photos or a rough idea. We reply within [X business days] with next steps and a budget range.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
-      <a class="btn pulse" href="Quote.html">Request a Quote</a>
+      <a class="btn pulse" href="/request-a-quote">Request a Quote</a>
       <span class="p" style="font-size: 15px">Or call <a class="call" href="tel:+16478326095">(647) 832-6095</a></span>
     </div>
   </div>
@@ -373,11 +373,11 @@ class Component extends DCLogic {
   <div class="ftr">
     <div class="w ftr-g">
       <div style="display: flex; flex-direction: column; gap: 16px">
-        <img src="../../design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="220" height="72" style="width: 220px; height: auto">
+        <img src="/design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="220" height="72" style="width: 220px; height: auto">
         <p style="margin: 0; max-width: 300px">Custom Millwork. Innovative Design. Complete Building Solutions. From Concept to Completion.</p>
       </div>
-      <nav aria-label="Footer"><h2 class="meta">Explore</h2><a href="Projects.html">Projects</a><a href="Commercial.html">Commercial</a><a href="Residential.html">Residential</a><a href="Services.html">Services</a><a href="About.html">About</a><a href="Quote.html">Request a Quote</a></nav>
-      <div><h2 class="meta">Services</h2><a href="Millwork.html">Millwork &amp; Cabinetry</a><a href="Epoxy.html">Epoxy &amp; Resin</a><a href="Design.html">Design &amp; Engineering</a><a href="FitOut.html">Interior Fit-Out</a><a href="Fabrication.html">Custom Fabrication</a><a href="Installation.html">Installation</a><a href="Trades.html">Trade Coordination</a></div>
+      <nav aria-label="Footer"><h2 class="meta">Explore</h2><a href="/projects">Projects</a><a href="/commercial-epoxy">Commercial</a><a href="/residential-epoxy">Residential</a><a href="/services">Services</a><a href="/about">About</a><a href="/request-a-quote">Request a Quote</a></nav>
+      <div><h2 class="meta">Services</h2><a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a><a href="/epoxy-resin">Epoxy &amp; Resin</a><a href="/design-engineering">Design &amp; Engineering</a><a href="/interior-fit-out">Interior Fit-Out</a><a href="/custom-fabrication">Custom Fabrication</a><a href="/installation">Installation</a><a href="/trade-coordination">Trade Coordination</a></div>
       <div><h2 class="meta">Contact</h2><a href="tel:+16478326095">(647) 832-6095</a><a href="mailto:[EMAIL]">[Email]</a><span style="display: block; padding: 5px 0">[Workshop address]</span><span style="display: block; padding: 5px 0">[Hours]</span></div>
     </div>
     <div class="w ftr-b"><span>© {{ year }} SnM Millwork Manufacturing Inc.</span><span></span></div>
@@ -387,9 +387,9 @@ class Component extends DCLogic {
 <!-- Demo only: switch between the two homepage versions -->
 <nav class="demo-switch" aria-label="Homepage version">
   <span>Homepage:</span>
-  <a href="Main.html">A · Video</a>
-  <a class="on" href="Home-Slider.html" aria-current="page">B · Slider</a>
+  <a href="/">A · Video</a>
+  <a class="on" href="/home-slider" aria-current="page">B · Slider</a>
 </nav>
 
 </div>
-</template><div id="root"></div><nav class="mbar" data-hide aria-label="Quick actions"><a class="mb-call" href="tel:+16478326095" aria-label="Call SnM Millwork"><svg width="21" height="21" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg></a><a class="mb-quote" href="Quote.html"><span>Request a Quote</span><i class="mb-go" aria-hidden="true">&rarr;</i></a></nav><script src="scroll-fx.js"></script></body></html>
+</template><div id="root"></div><nav class="mbar" data-hide aria-label="Quick actions"><a class="mb-call" href="tel:+16478326095" aria-label="Call SnM Millwork"><svg width="21" height="21" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg></a><a class="mb-quote" href="/request-a-quote"><span>Request a Quote</span><i class="mb-go" aria-hidden="true">&rarr;</i></a></nav><script src="/studio-a7k2/preview/scroll-fx.js"></script></body></html>

@@ -1,6 +1,62 @@
 {
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/studio-a7k2/preview/Main.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/studio-a7k2/preview/Projects.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/studio-a7k2/preview/Services.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/studio-a7k2/preview/About.html"
+    },
+    {
+      "source": "/millwork-cabinetry",
+      "destination": "/studio-a7k2/preview/Millwork.html"
+    },
+    {
+      "source": "/epoxy-resin",
+      "destination": "/studio-a7k2/preview/Epoxy.html"
+    },
+    {
+      "source": "/design-engineering",
+      "destination": "/studio-a7k2/preview/Design.html"
+    },
+    {
+      "source": "/interior-fit-out",
+      "destination": "/studio-a7k2/preview/FitOut.html"
+    },
+    {
+      "source": "/custom-fabrication",
+      "destination": "/studio-a7k2/preview/Fabrication.html"
+    },
+    {
+      "source": "/installation",
+      "destination": "/studio-a7k2/preview/Installation.html"
+    },
+    {
+      "source": "/trade-coordination",
+      "destination": "/studio-a7k2/preview/Trades.html"
+    },
+    {
+      "source": "/request-a-quote",
+      "destination": "/studio-a7k2/preview/Quote.html"
+    },
+    {
+      "source": "/residential-epoxy",
+      "destination": "/studio-a7k2/preview/Residential.html"
+    },
+    {
+      "source": "/commercial-epoxy",
+      "destination": "/studio-a7k2/preview/Commercial.html"
+    },
+    {
       "source": "/design-draft/preview/:path*",
       "destination": "/studio-a7k2/preview/:path*"
     }
@@ -27,8 +83,73 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "destination": "/design-draft/preview/Main.html",
+      "source": "/design-draft/preview/Main.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Projects.html",
+      "destination": "/projects",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Services.html",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/About.html",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Millwork.html",
+      "destination": "/millwork-cabinetry",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Epoxy.html",
+      "destination": "/epoxy-resin",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Design.html",
+      "destination": "/design-engineering",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/FitOut.html",
+      "destination": "/interior-fit-out",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Fabrication.html",
+      "destination": "/custom-fabrication",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Installation.html",
+      "destination": "/installation",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Trades.html",
+      "destination": "/trade-coordination",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Quote.html",
+      "destination": "/request-a-quote",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Residential.html",
+      "destination": "/residential-epoxy",
+      "permanent": false
+    },
+    {
+      "source": "/design-draft/preview/Commercial.html",
+      "destination": "/commercial-epoxy",
       "permanent": false
     }
   ]

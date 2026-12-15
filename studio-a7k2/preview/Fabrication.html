@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custom Fabrication and CNC Manufacturing | SnM Millwork</title><meta name="description" content="Made-to-measure fabrication, components, prototypes and production runs, machined, assembled and finished in our own shop."><link rel="icon" type="image/png" href="../../design-draft/media/favicon-64.png"><link rel="apple-touch-icon" href="../../design-draft/media/favicon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="snm.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custom Fabrication and CNC Manufacturing | SnM Millwork</title><meta name="description" content="Made-to-measure fabrication, components, prototypes and production runs, machined, assembled and finished in our own shop."><link rel="icon" type="image/png" href="/design-draft/media/favicon-64.png"><link rel="apple-touch-icon" href="/design-draft/media/favicon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/studio-a7k2/preview/snm.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>body{margin:0;background:#FFFFFF}</style>
-<script src="runtime.js"></script><script>
+<script src="/studio-a7k2/preview/runtime.js"></script><script>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -36,8 +36,8 @@ class Component extends DCLogic {
   <div class="intro" aria-hidden="true" onClick="{{ skipIntro }}">
     <div class="intro-stage">
       <div class="intro-logo">
-        <img src="../../design-draft/media/snm-logo-v3.webp" alt="">
-        <span class="intro-shine" style="-webkit-mask-image: url(../../design-draft/media/snm-logo-v3.webp); mask-image: url(../../design-draft/media/snm-logo-v3.webp)"></span>
+        <img src="/design-draft/media/snm-logo-v3.webp" alt="">
+        <span class="intro-shine" style="-webkit-mask-image: url(/design-draft/media/snm-logo-v3.webp); mask-image: url(/design-draft/media/snm-logo-v3.webp)"></span>
         <span class="intro-edge"></span>
       </div>
       <span class="intro-tag meta">From Concept to Completion.</span>
@@ -47,47 +47,47 @@ class Component extends DCLogic {
 
 <header class="hdr">
   <div class="w hdr-in">
-    <a class="logo" href="Main.html" aria-label="SnM Millwork Manufacturing Inc., home"><img src="../../design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="210" height="72"></a>
+    <a class="logo" href="/" aria-label="SnM Millwork Manufacturing Inc., home"><img src="/design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="210" height="72"></a>
     <nav class="nav" aria-label="Main">
-      <a href="Main.html">Home</a>
-      <a href="Projects.html">Projects</a>
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
       <div class="dd">
-        <a class="cur" href="Services.html" aria-haspopup="true">Services <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
+        <a class="cur" href="/services" aria-haspopup="true">Services <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
         <div class="menu">
-          <a href="Millwork.html">Millwork &amp; Cabinetry</a>
-          <a class="sig" href="Epoxy.html">Epoxy &amp; Resin</a>
-          <a href="Design.html">Design &amp; Engineering</a>
-          <a href="FitOut.html">Interior Fit-Out</a>
-          <a href="Fabrication.html" aria-current="page">Custom Fabrication</a>
-          <a href="Installation.html">Installation</a>
-          <a href="Trades.html">Trade Coordination</a>
+          <a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a>
+          <a class="sig" href="/epoxy-resin">Epoxy &amp; Resin</a>
+          <a href="/design-engineering">Design &amp; Engineering</a>
+          <a href="/interior-fit-out">Interior Fit-Out</a>
+          <a href="/custom-fabrication" aria-current="page">Custom Fabrication</a>
+          <a href="/installation">Installation</a>
+          <a href="/trade-coordination">Trade Coordination</a>
         </div>
       </div>
-      <a href="About.html">About</a>
-      <a class="btn" href="Quote.html">Request a Quote</a>
+      <a href="/about">About</a>
+      <a class="btn" href="/request-a-quote">Request a Quote</a>
     </nav>
-    <a class="btn hdr-q" href="Quote.html"><span>Request <span class="hq-x">a </span>Quote</span></a>
+    <a class="btn hdr-q" href="/request-a-quote"><span>Request <span class="hq-x">a </span>Quote</span></a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="{{ menuOpenStr }}" onClick="{{ toggleMenu }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button>
   </div>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <nav class="mnav" aria-label="Mobile">
-      <a href="Main.html">Home</a>
-      <a href="Projects.html">Projects</a>
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
       <details class="mnav-dd">
         <summary>Services<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
         <div class="mnav-sub">
-          <a href="Services.html">All services</a>
-        <a href="Millwork.html">Millwork &amp; Cabinetry</a>
-        <a href="Epoxy.html">Epoxy &amp; Resin</a>
-        <a href="Design.html">Design &amp; Engineering</a>
-        <a href="FitOut.html">Interior Fit-Out</a>
-        <a href="Fabrication.html" aria-current="page">Custom Fabrication</a>
-        <a href="Installation.html">Installation</a>
-        <a href="Trades.html">Trade Coordination</a>
+          <a href="/services">All services</a>
+        <a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a>
+        <a href="/epoxy-resin">Epoxy &amp; Resin</a>
+        <a href="/design-engineering">Design &amp; Engineering</a>
+        <a href="/interior-fit-out">Interior Fit-Out</a>
+        <a href="/custom-fabrication" aria-current="page">Custom Fabrication</a>
+        <a href="/installation">Installation</a>
+        <a href="/trade-coordination">Trade Coordination</a>
         </div>
       </details>
-      <a href="About.html">About</a>
-      <a class="btn" href="Quote.html">Request a Quote</a>
+      <a href="/about">About</a>
+      <a class="btn" href="/request-a-quote">Request a Quote</a>
     </nav>
   </sc-if>
 </header>
@@ -96,12 +96,12 @@ class Component extends DCLogic {
 
 <section class="page-hero">
   <div class="w" style="display: flex; flex-direction: column; gap: 28px">
-    <nav aria-label="Breadcrumb" style="font-size: 15px"><a href="Services.html" style="color: var(--ink-2)">Services</a> <span aria-hidden="true" style="color: var(--ink-2)">/</span> <span>Custom Fabrication</span></nav>
+    <nav aria-label="Breadcrumb" style="font-size: 15px"><a href="/services" style="color: var(--ink-2)">Services</a> <span aria-hidden="true" style="color: var(--ink-2)">/</span> <span>Custom Fabrication</span></nav>
     <div class="stk" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
       <h1 class="d1" style="max-width: 720px">Custom <span class="sf">Fabrication</span></h1>
       <p class="lede" style="max-width: 440px">Drawings in, finished pieces out. Our shop turns concepts and technical drawings into made-to-measure work, from a single prototype to production runs for commercial projects.</p>
     </div>
-    <img class="cover r-219" src="../../design-draft/media/shop1.webp" alt="Woodworking shop with a table saw and stacked lumber" style="margin-top: 32px; margin-bottom: -120px; height: auto">
+    <img class="cover r-219" src="/design-draft/media/shop1.webp" alt="Woodworking shop with a table saw and stacked lumber" style="margin-top: 32px; margin-bottom: -120px; height: auto">
   </div>
 </section>
 
@@ -133,11 +133,11 @@ class Component extends DCLogic {
 
 <section class="s">
   <div class="w g" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center">
-    <img class="cover r-32" src="../../design-draft/media/resin-bark-v2.webp" alt="Bark pieces and live-edge strips laid in a mould before a resin pour" loading="lazy" style="grid-column: 1 / span 7; height: auto">
+    <img class="cover r-32" src="/design-draft/media/resin-bark-v2.webp" alt="Bark pieces and live-edge strips laid in a mould before a resin pour" loading="lazy" style="grid-column: 1 / span 7; height: auto">
     <div style="grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 20px">
       <h2 class="d3"><span class="wd"><i style="--i:1">Made</i></span> <span class="wd"><i style="--i:2">in</i></span> <span class="wd"><i style="--i:3">our</i></span> <span class="wd"><i style="--i:4">own</i></span> <span class="sf"><span class="wd"><i style="--i:5">shop</i></span></span></h2>
       <p class="p">Every SnM piece is fabricated under one roof, so quality, timing and changes stay in our hands.</p>
-      <a class="tl" href="Epoxy.html" style="align-self: flex-start">See our resin work</a>
+      <a class="tl" href="/epoxy-resin" style="align-self: flex-start">See our resin work</a>
     </div>
   </div>
 </section>
@@ -160,21 +160,21 @@ class Component extends DCLogic {
 <section class="s" aria-label="Photos">
   <div class="w">
     <div class="ph-strip">
-      <figure class="ph-i"><img src="../../design-draft/media/stock/stock-cnc.webp" alt="CNC spindle cutting with coolant" loading="lazy"><figcaption class="meta">[CNC cutting]</figcaption></figure>
-      <figure class="ph-i"><img src="../../design-draft/media/stock/stock-router.webp" alt="CNC router head" loading="lazy"><figcaption class="meta">[Routing]</figcaption></figure>
-      <figure class="ph-i"><img src="../../design-draft/media/stock/stock-workshop.webp" alt="Hands planing wood in a workshop" loading="lazy"><figcaption class="meta">[Workshop]</figcaption></figure>
+      <figure class="ph-i"><img src="/design-draft/media/stock/stock-cnc.webp" alt="CNC spindle cutting with coolant" loading="lazy"><figcaption class="meta">[CNC cutting]</figcaption></figure>
+      <figure class="ph-i"><img src="/design-draft/media/stock/stock-router.webp" alt="CNC router head" loading="lazy"><figcaption class="meta">[Routing]</figcaption></figure>
+      <figure class="ph-i"><img src="/design-draft/media/stock/stock-workshop.webp" alt="Hands planing wood in a workshop" loading="lazy"><figcaption class="meta">[Workshop]</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="s cta-band">
-  <div class="cta-bg" style="background-image: url(../../design-draft/media/stock/stock-cnc.webp)"></div>
+  <div class="cta-bg" style="background-image: url(/design-draft/media/stock/stock-cnc.webp)"></div>
   <div class="w stk" style="display: flex; justify-content: space-between; align-items: center; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 18px; max-width: 640px">
       <h2 class="d2"><span class="wd"><i style="--i:1">Have</i></span> <span class="wd"><i style="--i:2">drawings</i></span> <span class="sf"><span class="wd"><i style="--i:3">ready?</i></span></span></h2>
       <p class="p">Send the set and quantities. We'll reply with a price and lead time within [X business days].</p>
     </div>
-    <a class="btn pulse" href="Quote.html">Send your drawings</a>
+    <a class="btn pulse" href="/request-a-quote">Send your drawings</a>
   </div>
 </section>
 <div style="height: 64px" aria-hidden="true"></div>
@@ -186,11 +186,11 @@ class Component extends DCLogic {
   <div class="ftr">
     <div class="w ftr-g">
       <div style="display: flex; flex-direction: column; gap: 16px">
-        <img src="../../design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="220" height="72" style="width: 220px; height: auto">
+        <img src="/design-draft/media/snm-logo-v3.webp" alt="SnM Millwork Manufacturing Inc." width="220" height="72" style="width: 220px; height: auto">
         <p style="margin: 0; max-width: 300px">Custom Millwork. Innovative Design. Complete Building Solutions. From Concept to Completion.</p>
       </div>
-      <nav aria-label="Footer"><h2 class="meta">Explore</h2><a href="Projects.html">Projects</a><a href="Commercial.html">Commercial</a><a href="Residential.html">Residential</a><a href="Services.html">Services</a><a href="About.html">About</a><a href="Quote.html">Request a Quote</a></nav>
-      <div><h2 class="meta">Services</h2><a href="Millwork.html">Millwork &amp; Cabinetry</a><a href="Epoxy.html">Epoxy &amp; Resin</a><a href="Design.html">Design &amp; Engineering</a><a href="FitOut.html">Interior Fit-Out</a><a href="Fabrication.html">Custom Fabrication</a><a href="Installation.html">Installation</a><a href="Trades.html">Trade Coordination</a></div>
+      <nav aria-label="Footer"><h2 class="meta">Explore</h2><a href="/projects">Projects</a><a href="/commercial-epoxy">Commercial</a><a href="/residential-epoxy">Residential</a><a href="/services">Services</a><a href="/about">About</a><a href="/request-a-quote">Request a Quote</a></nav>
+      <div><h2 class="meta">Services</h2><a href="/millwork-cabinetry">Millwork &amp; Cabinetry</a><a href="/epoxy-resin">Epoxy &amp; Resin</a><a href="/design-engineering">Design &amp; Engineering</a><a href="/interior-fit-out">Interior Fit-Out</a><a href="/custom-fabrication">Custom Fabrication</a><a href="/installation">Installation</a><a href="/trade-coordination">Trade Coordination</a></div>
       <div><h2 class="meta">Contact</h2><a href="tel:+16478326095">(647) 832-6095</a><a href="mailto:[EMAIL]">[Email]</a><span style="display: block; padding: 5px 0">[Workshop address]</span><span style="display: block; padding: 5px 0">[Hours]</span></div>
     </div>
     <div class="w ftr-b"><span>© {{ year }} SnM Millwork Manufacturing Inc.</span><span>[Instagram] [LinkedIn]</span><a class="by-cyb" href="https://cybrometive.com/" target="_blank" rel="noopener">Website by Cybrometive</a></div>
@@ -198,4 +198,4 @@ class Component extends DCLogic {
 </footer>
 
 </div>
-</template><div id="root"></div><nav class="mbar" data-hide aria-label="Quick actions"><a class="mb-call" href="tel:+16478326095" aria-label="Call SnM Millwork"><svg width="21" height="21" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg></a><a class="mb-quote" href="Quote.html"><span>Request a Quote</span><i class="mb-go" aria-hidden="true">&rarr;</i></a></nav><script src="scroll-fx.js"></script></body></html>
+</template><div id="root"></div><nav class="mbar" data-hide aria-label="Quick actions"><a class="mb-call" href="tel:+16478326095" aria-label="Call SnM Millwork"><svg width="21" height="21" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg></a><a class="mb-quote" href="/request-a-quote"><span>Request a Quote</span><i class="mb-go" aria-hidden="true">&rarr;</i></a></nav><script src="/studio-a7k2/preview/scroll-fx.js"></script></body></html>

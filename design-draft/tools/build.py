@@ -114,6 +114,14 @@ def split_headings(html):
         return open_tag + re.sub(r"(?<=>)[^<]+|^[^<]+", txt, inner) + close
     return re.sub(r'(<h2 class="d[23]"[^>]*>)(.*?)(</h2>)', words, html, flags=re.S)
 
+# Clean web addresses: pages link to /about instead of About.html, and the scripts/styles are found from any address (vercel.json maps each clean address to its file).
+SLUGS = {"Main": "/", "Projects": "/projects", "Services": "/services", "About": "/about", "Millwork": "/millwork-cabinetry", "Epoxy": "/epoxy-resin", "Design": "/design-engineering", "FitOut": "/interior-fit-out", "Fabrication": "/custom-fabrication", "Installation": "/installation", "Trades": "/trade-coordination", "Quote": "/request-a-quote", "Residential": "/residential-epoxy", "Commercial": "/commercial-epoxy", "Home-Slider": "/home-slider", "Library": "/library"}
+def clean_urls(page):
+    page = re.sub(r'href="([A-Za-z-]+)\.html((?:#[^"]*)?)"', lambda m: f'href="{SLUGS[m.group(1)]}{m.group(2)}"' if m.group(1) in SLUGS else m.group(0), page)
+    for f in ("snm.css", "runtime.js", "scroll-fx.js"):
+        page = page.replace(f'href="{f}"', f'href="/studio-a7k2/preview/{f}"').replace(f'src="{f}"', f'src="/studio-a7k2/preview/{f}"')
+    return page.replace("s.src = 'q3d.js'", "s.src = '/studio-a7k2/preview/q3d.js'")
+
 for name in PAGES:
     src = (SRC / f"{name}.dc.html").read_text()
     helmet = re.search(r"<helmet>(.*?)</helmet>", src, re.S).group(1)
@@ -131,5 +139,6 @@ for name in PAGES:
         extra = '<script src="scroll-fx.js"></script>' + ''  # sound.js (Sounds demo button) is no longer added; the file is kept
         call = '' if name == "Quote" else '<nav class="mbar" data-hide aria-label="Quick actions"><a class="mb-call" href="tel:+16478326095" aria-label="Call SnM Millwork"><svg width="21" height="21" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5h3l1.4 3.6-1.8 1.2a8 8 0 0 0 4.1 4.1l1.2-1.8 3.6 1.4v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5z"/></svg></a><a class="mb-quote" href="Quote.html"><span>Request a Quote</span><i class="mb-go" aria-hidden="true">&rarr;</i></a></nav>'
         page = page.replace("</body>", call + extra + "</body>")
+    page = clean_urls(page)
     (OUT / f"{name}.html").write_text(page)
     print("built", name)
