@@ -1223,3 +1223,4 @@ html[data-fx] .x3d{height:240svh}
 .hi-foot p a.by-cyb{font-weight:400;font-size:12px;letter-spacing:.06em;color:#E4E1DB}
 .hi-foot p a.by-cyb:hover{color:#8EDADB}
 @media (max-width:768px){.ftr-b .by-cyb{flex-basis:100%}.hi-foot p{flex-direction:column;gap:4px}.hi-foot p .hi-dot{display:none}}
+.hi-one{font-weight:600;letter-spacing:.04em}
